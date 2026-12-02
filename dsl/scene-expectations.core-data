@@ -1,0 +1,54 @@
+TOOL {id: get_scene_tree effect: RO args: [{name: depth type: int default: -1}]}
+TOOL {id: find_nodes effect: RO args: [{name: pattern type: string}]}
+TOOL {id: create_node effect: RW args: [{name: node_type type: string} {name: name type: string} {name: parent_path type: string default: "/"}]}
+TOOL {id: delete_node effect: DEL args: [{name: path type: string}]}
+TOOL {id: instance_scene effect: RW args: [{name: path type: string} {name: parent_path type: string default: "/"}]}
+TOOL {id: open_scene effect: RW args: [{name: path type: string}]}
+TOOL {id: save_scene effect: RW_IDEM args: [{name: path type: string default: ""}]}
+TOOL {id: rename_node effect: RW_IDEM args: [{name: path type: string} {name: new_name type: string}]}
+TOOL {id: reparent_node effect: RW args: [{name: path type: string} {name: new_parent type: string}]}
+TOOL {id: duplicate_node effect: RW args: [{name: path type: string} {name: new_name type: string default: ""}]}
+TOOL {id: describe_node effect: RO args: [{name: path type: string}]}
+TOOL {id: call_method effect: RO args: [{name: path type: string} {name: method type: string} {name: target_path type: string default: ""}]}
+TOOL {id: get_node_path effect: RO args: [{name: path type: string}]}
+TOOL {id: resolve_node_path effect: RO args: [{name: path type: string}]}
+TOOL {id: get_node_ancestors effect: RO args: [{name: path type: string}]}
+TOOL {id: get_node_children effect: RO args: [{name: path type: string}]}
+TOOL {id: get_node_descendants effect: RO args: [{name: path type: string} {name: depth type: int default: -1}]}
+TOOL {id: find_nodes_by_type effect: RO args: [{name: class_name type: string}]}
+TOOL {id: get_scene_statistics effect: RO args: []}
+TOOL {id: get_scene_fingerprint effect: RO args: []}
+TOOL {id: capture_scene_snapshot effect: RO args: []}
+TOOL {id: diff_scene_snapshot effect: RO args: [{name: snapshot type: dict}]}
+TOOL {id: hit_test effect: RO args: [{name: point type: list} {name: touchable type: bool default: true}]}
+TOOL {id: set_node_z_index effect: RW_IDEM args: [{name: path type: string} {name: index type: int}]}
+TOOL {id: set_node_visible effect: RW_IDEM args: [{name: path type: string} {name: visible type: bool}]}
+TOOL {id: get_stage_focus effect: RO args: []}
+TOOL {id: get_scene_info effect: RO args: []}
+TOOL {id: get_node_properties effect: RO args: [{name: path type: string}]}
+TOOL {id: set_node_property effect: RW_IDEM args: [{name: path type: string} {name: prop type: string} {name: value type: any}]}
+TOOL {id: get_node_property effect: RO args: [{name: path type: string} {name: prop type: string}]}
+TOOL {id: get_local_transform effect: RO args: [{name: path type: string}]}
+TOOL {id: get_spatial_context effect: RO args: [{name: path type: string}]}
+TOOL {id: set_transform effect: RW_IDEM args: [{name: path type: string} {name: transform type: dict}]}
+TOOL {id: reset_node_transform effect: RW_IDEM args: [{name: path type: string}]}
+TOOL {id: transform_point_to_local effect: RO args: [{name: path type: string} {name: point type: list}]}
+TOOL {id: transform_point_to_world effect: RO args: [{name: path type: string} {name: point type: list}]}
+TOOL {id: validate_references effect: RO args: []}
+TOOL {id: scan_scene effect: RO args: []}
+TOOL {id: verify_after_change effect: RO args: []}
+TOOL {id: verify_node_exists effect: RO args: [{name: path type: string}]}
+TOOL {id: verify_scene_contract effect: RO args: [{name: contract type: dict}]}
+TOOL {id: run_tests effect: RW args: [{name: contract type: any default: null} {name: filter type: string default: ""} {name: mode type: string default: "editor"}]}
+TOOL {id: get_test_run effect: RO args: [{name: run_id type: string}]}
+TOOL {id: list_scene_test_runs effect: RO args: []}
+TOOL {id: undo effect: RW args: []}
+TOOL {id: redo effect: RW args: []}
+TOOL {id: get_selection effect: RO args: []}
+TOOL {id: select_node effect: RW_IDEM args: [{name: path type: string}]}
+TOOL {id: clear_selection effect: RW_IDEM args: []}
+TOOL {id: describe_class effect: RO args: [{name: class_name type: string}]}
+TOOL {id: execute_batch effect: RW args: [{name: commands type: list}]}
+TOOL {id: add_actor_action effect: RW args: [{name: path type: string} {name: action type: string} {name: value type: any} {name: duration type: float}]}
+TOOL {id: get_actor_actions effect: RO args: [{name: path type: string}]}
+TOOL {id: clear_actor_actions effect: RW_IDEM args: [{name: path type: string}]}

@@ -1,0 +1,10 @@
+{
+  "allowTool": [
+    "access.effect",
+    "access.override",
+    "access.preset",
+    "access.recovery",
+    "access.security",
+    "access.visual"
+  ]
+}

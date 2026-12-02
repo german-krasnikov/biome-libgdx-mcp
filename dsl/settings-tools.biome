@@ -1,0 +1,93 @@
+SURFACE tools
+
+TOOL get_mcp_port EDITOR RO "Read the configured and active project MCP bridge ports."
+  FORWARD
+  TAG recovery
+  LEVEL ALWAYS
+  IFACE editor_settings
+  FUNC get_port
+END
+
+TOOL set_mcp_port EDITOR RW_IDEM "Persist the port for the next libGDX bridge restart."
+  FORWARD
+  TAG recovery
+  LEVEL ALWAYS
+  IFACE editor_settings
+  FUNC set_port
+  ARG port int "TCP port or 0 for automatic allocation"
+END
+
+TOOL get_mcp_security_level EDITOR RO "Read the project MCP tool access level."
+  FORWARD
+  TAG recovery
+  LEVEL ALWAYS
+  IFACE editor_settings
+  FUNC get_security_level
+END
+
+TOOL set_mcp_security_level EDITOR RW_IDEM "Set the project MCP tool access level."
+  FORWARD
+  TAG recovery
+  LEVEL ALWAYS
+  IFACE editor_settings
+  FUNC set_security_level
+  ARG level str "Strict, Standard or AllowAll"
+END
+
+TOOL is_mcp_tool_enabled EDITOR RO "Read effective access for a libGDX MCP tool."
+  FORWARD
+  TAG recovery
+  LEVEL ALWAYS
+  IFACE editor_settings
+  FUNC is_tool_enabled
+  ARG tool_name str "Name of a libGDX MCP tool"
+END
+
+TOOL set_mcp_tool_enabled EDITOR RW_IDEM "Set a project MCP tool enable override."
+  FORWARD
+  TAG recovery
+  LEVEL ALWAYS
+  IFACE editor_settings
+  FUNC set_tool_enabled
+  ARG tool_name str "Name of a libGDX MCP tool"
+  ARG enabled bool "Whether the tool should be enabled"
+END
+
+TOOL get_mcp_tool_names EDITOR RO "List libGDX MCP tool names."
+  FORWARD
+  TAG recovery
+  LEVEL ALWAYS
+  IFACE editor_settings
+  FUNC get_tool_names
+END
+
+TOOL get_mcp_catalog_categories EDITOR RO "List libGDX MCP tools grouped by category."
+  FORWARD
+  TAG recovery
+  LEVEL ALWAYS
+  IFACE editor_settings
+  FUNC get_catalog_categories
+END
+
+TOOL apply_mcp_tool_preset EDITOR RW_IDEM "Apply a project MCP tool preset and reset individual tool overrides."
+  FORWARD
+  TAG recovery
+  LEVEL ALWAYS
+  IFACE editor_settings
+  FUNC apply_preset
+  ARG preset str "Minimal, Full or NoVisuals"
+END
+
+
+TOOL get_capabilities EDITOR RO "List available tools and their engine-core contract bindings."
+  FORWARD
+  LEVEL ALWAYS
+  TAG recovery
+END
+
+TOOL describe_tool EDITOR RO "Inspect the DSL contract for a tool by its public name."
+  FORWARD
+  LEVEL ALWAYS
+  TAG recovery
+  ARG tool_name str "Public tool name"
+END

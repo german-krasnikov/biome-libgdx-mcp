@@ -1,0 +1,9 @@
+DECISION allowTool DEFAULT true
+  recovery AT 10 WHEN access.recovery -> true
+  strictWrites AT 20 WHEN access.security == Strict AND access.effect != RO -> false
+  protectedDelete AT 30 WHEN access.security == Standard AND access.effect == DEL AND access.override == inherit -> false
+  overrideAllow AT 40 WHEN access.override == allow -> true
+  overrideDeny AT 50 WHEN access.override == deny -> false
+  minimalWrites AT 60 WHEN access.preset == Minimal AND access.effect != RO -> false
+  hideVisuals AT 70 WHEN access.preset != Full AND access.visual -> false
+END

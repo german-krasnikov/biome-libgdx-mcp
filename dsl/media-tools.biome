@@ -1,0 +1,413 @@
+SURFACE tools
+
+TOOL create_material MATERIALS RW "Create a project material recipe for the libGDX DefaultShader."
+  FORWARD
+  LEVEL ALWAYS
+  IFACE material_system
+  FUNC create_material
+  ARG path str "Assets-relative path ending in .material.json"
+  ARG shader str DEFAULT 'default' "The libGDX shader adapter, currently default"
+END
+
+TOOL get_material MATERIALS RO "Read a material recipe or inspect a live ModelInstance material slot."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE material_system
+  FUNC get_material
+  ARG path str DEFAULT '' "Assets-relative material recipe path, or empty for a model slot"
+  ARG object_path str DEFAULT '' "Actor ID or exact stage path for a bound model"
+  ARG slot int DEFAULT 0 "Zero-based index in ModelInstance.materials"
+END
+
+TOOL set_material_property MATERIALS RW_IDEM "Set a libGDX material attribute in a recipe and refresh assigned model slots."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE material_system
+  FUNC set_material_property
+  ARG path str "Assets-relative material recipe path"
+  ARG prop str "Attribute such as diffuseColor, shininess, opacity or diffuseTexture"
+  ARG value Any "JSON attribute value, with four normalized components for colors"
+END
+
+TOOL assign_material MATERIALS RW_IDEM "Apply a recipe to a live ModelInstance material slot."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE material_system
+  FUNC assign_material
+  ARG object_path str "Actor ID or exact stage path for a bound model"
+  ARG material_path str "Assets-relative material recipe path"
+  ARG slot int DEFAULT 0 "Zero-based index in ModelInstance.materials"
+END
+
+TOOL list_material_properties MATERIALS RO "List attributes configured in a material recipe."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE material_system
+  FUNC list_material_properties
+  ARG path str "Assets-relative material recipe path"
+END
+
+TOOL list_animations ANIMATION RO "List native animations attached to a live ModelInstance."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE animation_system
+  FUNC list_animations
+  ARG object_path str "Actor ID or exact stage path"
+END
+
+TOOL get_animation ANIMATION RO "Inspect a native model animation and current controller state."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE animation_system
+  FUNC get_animation
+  ARG object_path str "Actor ID or exact stage path"
+  ARG name str "Native ModelInstance animation identifier"
+END
+
+TOOL play_animation ANIMATION RW "Play a native model animation using the bound AnimationController."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE animation_system
+  FUNC play_animation
+  ARG object_path str "Actor ID or exact stage path"
+  ARG name str "Native ModelInstance animation identifier"
+  ARG speed float DEFAULT 1.0 "Playback speed multiplier"
+END
+
+TOOL stop_animation ANIMATION RW_IDEM "Stop a bound model animation and recalculate the base pose."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE animation_system
+  FUNC stop_animation
+  ARG object_path str "Actor ID or exact stage path"
+END
+
+TOOL set_animation_property ANIMATION RW_IDEM "Set clip speed or loop_count on a live model binding."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE animation_system
+  FUNC set_animation_property
+  ARG object_path str "Actor ID or exact stage path"
+  ARG name str "Native ModelInstance animation identifier"
+  ARG prop str "speed or loop_count, with -1 for continuous playback"
+  ARG value Any "JSON property value"
+END
+
+TOOL get_particle_system VFX RO "Inspect a bound libGDX ParticleEffect and its emitters."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE vfx_system
+  FUNC get_particle_system
+  ARG object_path str "Actor ID or exact stage path"
+END
+
+TOOL set_particle_property VFX RW_IDEM "Edit a native property on the first bound particle emitter."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE vfx_system
+  FUNC set_particle_property
+  ARG object_path str "Actor ID or exact stage path"
+  ARG prop str "continuous, additive, attached, min_count, max_count, duration_ms, emission_rate or life_ms"
+  ARG value Any "Boolean, count, scalar or two-element range according to the property"
+END
+
+TOOL play_particles VFX RW "Restart the live ParticleEffect and update it during game frames."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE vfx_system
+  FUNC play_particles
+  ARG object_path str "Actor ID or exact stage path"
+END
+
+TOOL stop_particles VFX RW_IDEM "Allow the native emitters to complete while existing particles fade."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE vfx_system
+  FUNC stop_particles
+  ARG object_path str "Actor ID or exact stage path"
+END
+
+TOOL list_tracks TIMELINE RO "List runtime keyframe tracks on a live actor."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE timeline_system
+  FUNC list_tracks
+  ARG object_path str "Actor ID or exact stage path"
+END
+
+TOOL add_track TIMELINE RW "Create a typed runtime track targeting a live Scene2D actor or model."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE timeline_system
+  FUNC add_track
+  ARG object_path str "Actor ID or exact stage path"
+  ARG track_type str "real, vector2, vector3 or color"
+  ARG target str "x, y, rotation, alpha, position, scale, color, or model_position, optionally prefixed with actorPath#"
+END
+
+TOOL set_keyframe TIMELINE RW_IDEM "Insert or replace a keyframe on a runtime track."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE timeline_system
+  FUNC set_keyframe
+  ARG object_path str "Actor ID or exact stage path"
+  ARG track str "Track ID from list_tracks"
+  ARG time float "Time in seconds"
+  ARG value Any "Numeric scalar or vector matching the track type"
+END
+
+TOOL get_keyframes TIMELINE RO "Read the ordered keyframes on a runtime track."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE timeline_system
+  FUNC get_keyframes
+  ARG object_path str "Actor ID or exact stage path"
+  ARG track str "Track ID from list_tracks"
+END
+
+TOOL remove_track TIMELINE DEL "Remove a runtime keyframe track from an actor."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE timeline_system
+  FUNC remove_track
+  ARG object_path str "Actor ID or exact stage path"
+  ARG track str "Track ID from list_tracks"
+END
+
+TOOL play_timeline TIMELINE RW "Play tracks against their live targets from a specified time."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE timeline_system
+  FUNC play_timeline
+  ARG object_path str "Actor ID or exact stage path"
+  ARG from_time float DEFAULT 0.0 "Start time in seconds"
+END
+
+TOOL stop_timeline TIMELINE RW_IDEM "Stop runtime timeline playback at its current time."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE timeline_system
+  FUNC stop_timeline
+  ARG object_path str "Actor ID or exact stage path"
+END
+
+TOOL list_signals SIGNALS RO "List native Scene2D change and click signals plus application-declared signals."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE signal_system
+  FUNC list_signals
+  ARG node_path str "Actor ID or exact stage path"
+END
+
+TOOL connect_signal SIGNALS RW_IDEM "Install a Scene2D listener that invokes a registered application callback."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE signal_system
+  FUNC connect_signal
+  ARG source str "Actor ID or exact stage path"
+  ARG signal str "Event name from list_signals"
+  ARG target str "Actor ID or exact stage path"
+  ARG method str "Callback name from list_signal_callbacks"
+END
+
+TOOL disconnect_signal SIGNALS RW_IDEM "Remove a registered Scene2D signal listener."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE signal_system
+  FUNC disconnect_signal
+  ARG source str "Actor ID or exact stage path"
+  ARG signal str "Event name from list_signals"
+  ARG target str "Actor ID or exact stage path"
+  ARG method str "Registered application callback name"
+END
+
+TOOL get_connections SIGNALS RO "List runtime Scene2D listeners registered through the media domain."
+  FORWARD
+  TAG scene_ready
+  LEVEL ALWAYS
+  IFACE signal_system
+  FUNC get_connections
+  ARG node_path str "Actor ID or exact stage path"
+  ARG signal str "Event name from list_signals"
+END
+
+TOOL remove_material_property MATERIALS DEL "Remove an attribute from the recipe and refresh assigned slots."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG path str "Assets-relative material recipe path"
+  ARG prop str "Configured attribute name"
+END
+
+TOOL list_model_materials MATERIALS RO "Inspect all native material slots on a bound model."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG object_path str "Actor ID or exact stage path"
+END
+
+TOOL list_material_assets MATERIALS RO "List project material recipes under the assets root."
+  FORWARD
+  LEVEL ALWAYS
+END
+
+TOOL get_animation_state ANIMATION RO "Read the live model AnimationController state."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG object_path str "Actor ID or exact stage path"
+END
+
+TOOL set_animation_paused ANIMATION RW_IDEM "Pause or resume the current model animation."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG object_path str "Actor ID or exact stage path"
+  ARG paused bool "Whether the controller is paused"
+END
+
+TOOL seek_animation ANIMATION RW_IDEM "Sample the current native model animation at a precise time."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG object_path str "Actor ID or exact stage path"
+  ARG time float "Time in seconds"
+END
+
+TOOL crossfade_animation ANIMATION RW "Blend from the current clip to another native model animation."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG object_path str "Actor ID or exact stage path"
+  ARG name str "Native ModelInstance animation identifier"
+  ARG duration float "Crossfade duration in seconds"
+  ARG speed float DEFAULT 1.0 "Playback speed multiplier"
+END
+
+TOOL list_particle_emitters VFX RO "List native emitters and inspect their configured ranges and playback counts."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG object_path str "Actor ID or exact stage path"
+END
+
+TOOL clear_particles VFX RW_IDEM "Stop the effect immediately and clear all active native particles."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG object_path str "Actor ID or exact stage path"
+END
+
+TOOL set_particles_paused VFX RW_IDEM "Pause or resume native particle simulation updates."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG object_path str "Actor ID or exact stage path"
+  ARG paused bool "Whether particle simulation is paused"
+END
+
+TOOL set_particle_position VFX RW_IDEM "Set a bound effect position in application drawing coordinates."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG object_path str "Actor ID or exact stage path"
+  ARG x float "Horizontal position"
+  ARG y float "Vertical position"
+END
+
+TOOL emit_particles VFX RW "Emit a burst from one native emitter in a running ParticleEffect."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG object_path str "Actor ID or exact stage path"
+  ARG count int "Requested burst size, limited by available emitter capacity"
+  ARG emitter int DEFAULT 0 "Zero-based index of the native emitter"
+END
+
+TOOL set_particle_emitter_property VFX RW_IDEM "Edit one native emitter property by emitter index."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG object_path str "Actor ID or exact stage path"
+  ARG prop str "Property name from set_particle_property"
+  ARG value Any "Typed value for the emitter property"
+  ARG emitter int DEFAULT 0 "Zero-based index of the native emitter"
+END
+
+TOOL remove_keyframe TIMELINE DEL "Remove a keyframe at the specified time."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG object_path str "Actor ID or exact stage path"
+  ARG track str "Track ID from list_tracks"
+  ARG time float "Time in seconds"
+END
+
+TOOL seek_timeline TIMELINE RW_IDEM "Sample runtime tracks on their live targets at a specified time."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG object_path str "Actor ID or exact stage path"
+  ARG time float "Time in seconds"
+END
+
+TOOL get_timeline_state TIMELINE RO "Read runtime timeline playhead, duration and playback settings."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG object_path str "Actor ID or exact stage path"
+END
+
+TOOL set_timeline_loop TIMELINE RW_IDEM "Set whether the runtime playhead loops at the end."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG object_path str "Actor ID or exact stage path"
+  ARG loop bool "Whether the timeline loops"
+END
+
+TOOL set_timeline_speed TIMELINE RW_IDEM "Set a positive runtime timeline playback multiplier."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG object_path str "Actor ID or exact stage path"
+  ARG speed float "Positive playback multiplier"
+END
+
+TOOL list_signal_callbacks SIGNALS RO "List callbacks explicitly registered by the application for an actor."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG node_path str "Actor ID or exact stage path"
+END
+
+TOOL emit_signal SIGNALS RW "Fire a change or declared application signal through Scene2D."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG node_path str "Actor ID or exact stage path"
+  ARG signal str "A dispatchable name from list_signals"
+END

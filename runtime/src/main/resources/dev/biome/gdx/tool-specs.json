@@ -1,0 +1,2189 @@
+{
+  "get_editor_status": {
+    "category": "EDITOR",
+    "effect": "RO",
+    "tags": [
+      "recovery"
+    ],
+    "summary": "Check the live libGDX bridge, project and Stage readiness.",
+    "args": {},
+    "contract": null
+  },
+  "get_runtime_info": {
+    "category": "EDITOR",
+    "effect": "RO",
+    "tags": [],
+    "summary": "Inspect the active libGDX graphics backend, dimensions, renderer and preview state.",
+    "args": {},
+    "contract": null
+  },
+  "list_assets": {
+    "category": "ASSETS",
+    "effect": "RO",
+    "tags": [],
+    "summary": "List the project's asset files and report their libGDX loading state.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": false,
+        "default": "assets"
+      },
+      "filter_pattern": {
+        "type": "string",
+        "required": false,
+        "default": ""
+      }
+    },
+    "contract": "asset_manager.list_assets"
+  },
+  "get_asset_info": {
+    "category": "ASSETS",
+    "effect": "RO",
+    "tags": [],
+    "summary": "Inspect a project asset and its current libGDX texture metadata.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "asset_manager.get_asset_info"
+  },
+  "load_asset": {
+    "category": "ASSETS",
+    "effect": "RW",
+    "tags": [],
+    "summary": "Load a project PNG or JPEG as a libGDX Texture and acquire one reference.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "unload_asset": {
+    "category": "ASSETS",
+    "effect": "RW",
+    "tags": [],
+    "summary": "Release one bridge-held libGDX Texture reference.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "get_logs": {
+    "category": "EDITOR",
+    "effect": "RO",
+    "tags": [],
+    "summary": "Read recent entries from the libGDX application logger.",
+    "args": {
+      "count": {
+        "type": "int",
+        "required": false,
+        "default": 50
+      },
+      "level": {
+        "type": "string",
+        "required": false,
+        "default": "all"
+      }
+    },
+    "contract": "console_log.get_logs"
+  },
+  "mark_logs": {
+    "category": "EDITOR",
+    "effect": "RO",
+    "tags": [],
+    "summary": "Capture the current position in the libGDX application log.",
+    "args": {},
+    "contract": "console_log.mark"
+  },
+  "get_logs_since": {
+    "category": "EDITOR",
+    "effect": "RO",
+    "tags": [],
+    "summary": "Read libGDX application log entries newer than a mark.",
+    "args": {
+      "mark_id": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "console_log.get_since"
+  },
+  "play_enter": {
+    "category": "PLAY",
+    "effect": "RW_IDEM",
+    "tags": [],
+    "summary": "Start or resume the simulation in the bound libGDX application.",
+    "args": {},
+    "contract": "play_mode.enter"
+  },
+  "play_exit": {
+    "category": "PLAY",
+    "effect": "RW_IDEM",
+    "tags": [],
+    "summary": "Stop the bound libGDX application's simulation.",
+    "args": {},
+    "contract": "play_mode.exit"
+  },
+  "get_play_state": {
+    "category": "PLAY",
+    "effect": "RO",
+    "tags": [],
+    "summary": "Read current simulation state.",
+    "args": {},
+    "contract": "play_mode.get_state"
+  },
+  "is_playing": {
+    "category": "PLAY",
+    "effect": "RO",
+    "tags": [],
+    "summary": "Check whether the bound application is simulating.",
+    "args": {},
+    "contract": "play_mode.is_playing"
+  },
+  "play_pause": {
+    "category": "PLAY",
+    "effect": "RW_IDEM",
+    "tags": [],
+    "summary": "Pause the bound libGDX application's running simulation.",
+    "args": {},
+    "contract": null
+  },
+  "screenshot": {
+    "category": "VIEWPORT",
+    "effect": "RO",
+    "tags": [
+      "visual",
+      "after_draw"
+    ],
+    "summary": "Capture the painted Stage framebuffer as a base64-encoded PNG.",
+    "args": {
+      "camera": {
+        "type": "string",
+        "required": false,
+        "default": "scene"
+      }
+    },
+    "contract": "viewport_capture.screenshot"
+  },
+  "screenshot_game": {
+    "category": "VIEWPORT",
+    "effect": "RO",
+    "tags": [
+      "visual",
+      "after_draw"
+    ],
+    "summary": "Capture the current game view of the same libGDX framebuffer.",
+    "args": {
+      "camera": {
+        "type": "string",
+        "required": false,
+        "default": "game"
+      }
+    },
+    "contract": "viewport_capture.screenshot_game"
+  },
+  "read_file": {
+    "category": "ASSETS",
+    "effect": "RO",
+    "tags": [],
+    "summary": "Read a project-relative UTF-8 text file up to 128 KiB.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "filesystem.read_file"
+  },
+  "write_file": {
+    "category": "ASSETS",
+    "effect": "RW_IDEM",
+    "tags": [],
+    "summary": "Write a project asset text file atomically.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      },
+      "content": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "filesystem.write_file"
+  },
+  "list_dir": {
+    "category": "ASSETS",
+    "effect": "RO",
+    "tags": [],
+    "summary": "List direct children of a visible project directory.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": false,
+        "default": "."
+      }
+    },
+    "contract": "filesystem.list_dir"
+  },
+  "search_files": {
+    "category": "ASSETS",
+    "effect": "RO",
+    "tags": [],
+    "summary": "Search visible project files by filename glob.",
+    "args": {
+      "pattern": {
+        "type": "string",
+        "required": true
+      },
+      "in_path": {
+        "type": "string",
+        "required": false,
+        "default": "."
+      }
+    },
+    "contract": "filesystem.search_files"
+  },
+  "get_project_setting": {
+    "category": "EDITOR",
+    "effect": "RO",
+    "tags": [],
+    "summary": "Read a supported libGDX application setting.",
+    "args": {
+      "key": {
+        "type": "string",
+        "required": true
+      },
+      "default": {
+        "type": "any",
+        "required": false,
+        "default": null
+      }
+    },
+    "contract": "project_settings.get_setting"
+  },
+  "set_project_setting": {
+    "category": "EDITOR",
+    "effect": "RW_IDEM",
+    "tags": [],
+    "summary": "Persist and apply a supported libGDX application setting.",
+    "args": {
+      "key": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "any",
+        "required": true
+      }
+    },
+    "contract": "project_settings.set_setting"
+  },
+  "compile_errors": {
+    "category": "COMPILE",
+    "effect": "RO",
+    "tags": [],
+    "summary": "Read errors reported by the last javac diagnostics pass.",
+    "args": {},
+    "contract": "compile_system.get_errors"
+  },
+  "compile_status": {
+    "category": "COMPILE",
+    "effect": "RO",
+    "tags": [],
+    "summary": "Read whether the Java diagnostics pass is currently compiling.",
+    "args": {},
+    "contract": "compile_system.is_compiling"
+  },
+  "compile_sync": {
+    "category": "COMPILE",
+    "effect": "RW",
+    "tags": [
+      "async_wait"
+    ],
+    "summary": "Wait for a compile-only javac diagnostics pass over src/main/java.",
+    "args": {
+      "timeout": {
+        "type": "float",
+        "required": false,
+        "default": 60.0
+      }
+    },
+    "contract": "compile_system.sync"
+  },
+  "create_material": {
+    "category": "MATERIALS",
+    "effect": "RW",
+    "tags": [],
+    "summary": "Create a project material recipe for the libGDX DefaultShader.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      },
+      "shader": {
+        "type": "string",
+        "required": false,
+        "default": "default"
+      }
+    },
+    "contract": "material_system.create_material"
+  },
+  "get_material": {
+    "category": "MATERIALS",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Read a material recipe or inspect a live ModelInstance material slot.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": false,
+        "default": ""
+      },
+      "object_path": {
+        "type": "string",
+        "required": false,
+        "default": ""
+      },
+      "slot": {
+        "type": "int",
+        "required": false,
+        "default": 0
+      }
+    },
+    "contract": "material_system.get_material"
+  },
+  "set_material_property": {
+    "category": "MATERIALS",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Set a libGDX material attribute in a recipe and refresh assigned model slots.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      },
+      "prop": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "any",
+        "required": true
+      }
+    },
+    "contract": "material_system.set_material_property"
+  },
+  "assign_material": {
+    "category": "MATERIALS",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Apply a recipe to a live ModelInstance material slot.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      },
+      "material_path": {
+        "type": "string",
+        "required": true
+      },
+      "slot": {
+        "type": "int",
+        "required": false,
+        "default": 0
+      }
+    },
+    "contract": "material_system.assign_material"
+  },
+  "list_material_properties": {
+    "category": "MATERIALS",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "List attributes configured in a material recipe.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "material_system.list_material_properties"
+  },
+  "list_animations": {
+    "category": "ANIMATION",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "List native animations attached to a live ModelInstance.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "animation_system.list_animations"
+  },
+  "get_animation": {
+    "category": "ANIMATION",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Inspect a native model animation and current controller state.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      },
+      "name": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "animation_system.get_animation"
+  },
+  "play_animation": {
+    "category": "ANIMATION",
+    "effect": "RW",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Play a native model animation using the bound AnimationController.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      },
+      "name": {
+        "type": "string",
+        "required": true
+      },
+      "speed": {
+        "type": "float",
+        "required": false,
+        "default": 1.0
+      }
+    },
+    "contract": "animation_system.play_animation"
+  },
+  "stop_animation": {
+    "category": "ANIMATION",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Stop a bound model animation and recalculate the base pose.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "animation_system.stop_animation"
+  },
+  "set_animation_property": {
+    "category": "ANIMATION",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Set clip speed or loop_count on a live model binding.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      },
+      "name": {
+        "type": "string",
+        "required": true
+      },
+      "prop": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "any",
+        "required": true
+      }
+    },
+    "contract": "animation_system.set_animation_property"
+  },
+  "get_particle_system": {
+    "category": "VFX",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Inspect a bound libGDX ParticleEffect and its emitters.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "vfx_system.get_particle_system"
+  },
+  "set_particle_property": {
+    "category": "VFX",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Edit a native property on the first bound particle emitter.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      },
+      "prop": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "any",
+        "required": true
+      }
+    },
+    "contract": "vfx_system.set_particle_property"
+  },
+  "play_particles": {
+    "category": "VFX",
+    "effect": "RW",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Restart the live ParticleEffect and update it during game frames.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "vfx_system.play_particles"
+  },
+  "stop_particles": {
+    "category": "VFX",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Allow the native emitters to complete while existing particles fade.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "vfx_system.stop_particles"
+  },
+  "list_tracks": {
+    "category": "TIMELINE",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "List runtime keyframe tracks on a live actor.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "timeline_system.list_tracks"
+  },
+  "add_track": {
+    "category": "TIMELINE",
+    "effect": "RW",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Create a typed runtime track targeting a live Scene2D actor or model.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      },
+      "track_type": {
+        "type": "string",
+        "required": true
+      },
+      "target": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "timeline_system.add_track"
+  },
+  "set_keyframe": {
+    "category": "TIMELINE",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Insert or replace a keyframe on a runtime track.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      },
+      "track": {
+        "type": "string",
+        "required": true
+      },
+      "time": {
+        "type": "float",
+        "required": true
+      },
+      "value": {
+        "type": "any",
+        "required": true
+      }
+    },
+    "contract": "timeline_system.set_keyframe"
+  },
+  "get_keyframes": {
+    "category": "TIMELINE",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Read the ordered keyframes on a runtime track.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      },
+      "track": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "timeline_system.get_keyframes"
+  },
+  "remove_track": {
+    "category": "TIMELINE",
+    "effect": "DEL",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Remove a runtime keyframe track from an actor.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      },
+      "track": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "timeline_system.remove_track"
+  },
+  "play_timeline": {
+    "category": "TIMELINE",
+    "effect": "RW",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Play tracks against their live targets from a specified time.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      },
+      "from_time": {
+        "type": "float",
+        "required": false,
+        "default": 0.0
+      }
+    },
+    "contract": "timeline_system.play_timeline"
+  },
+  "stop_timeline": {
+    "category": "TIMELINE",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Stop runtime timeline playback at its current time.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "timeline_system.stop_timeline"
+  },
+  "list_signals": {
+    "category": "SIGNALS",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "List native Scene2D change and click signals plus application-declared signals.",
+    "args": {
+      "node_path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "signal_system.list_signals"
+  },
+  "connect_signal": {
+    "category": "SIGNALS",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Install a Scene2D listener that invokes a registered application callback.",
+    "args": {
+      "source": {
+        "type": "string",
+        "required": true
+      },
+      "signal": {
+        "type": "string",
+        "required": true
+      },
+      "target": {
+        "type": "string",
+        "required": true
+      },
+      "method": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "signal_system.connect_signal"
+  },
+  "disconnect_signal": {
+    "category": "SIGNALS",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Remove a registered Scene2D signal listener.",
+    "args": {
+      "source": {
+        "type": "string",
+        "required": true
+      },
+      "signal": {
+        "type": "string",
+        "required": true
+      },
+      "target": {
+        "type": "string",
+        "required": true
+      },
+      "method": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "signal_system.disconnect_signal"
+  },
+  "get_connections": {
+    "category": "SIGNALS",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "List runtime Scene2D listeners registered through the media domain.",
+    "args": {
+      "node_path": {
+        "type": "string",
+        "required": true
+      },
+      "signal": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "signal_system.get_connections"
+  },
+  "remove_material_property": {
+    "category": "MATERIALS",
+    "effect": "DEL",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Remove an attribute from the recipe and refresh assigned slots.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      },
+      "prop": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "list_model_materials": {
+    "category": "MATERIALS",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Inspect all native material slots on a bound model.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "list_material_assets": {
+    "category": "MATERIALS",
+    "effect": "RO",
+    "tags": [],
+    "summary": "List project material recipes under the assets root.",
+    "args": {},
+    "contract": null
+  },
+  "get_animation_state": {
+    "category": "ANIMATION",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Read the live model AnimationController state.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "set_animation_paused": {
+    "category": "ANIMATION",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Pause or resume the current model animation.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      },
+      "paused": {
+        "type": "bool",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "seek_animation": {
+    "category": "ANIMATION",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Sample the current native model animation at a precise time.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      },
+      "time": {
+        "type": "float",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "crossfade_animation": {
+    "category": "ANIMATION",
+    "effect": "RW",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Blend from the current clip to another native model animation.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      },
+      "name": {
+        "type": "string",
+        "required": true
+      },
+      "duration": {
+        "type": "float",
+        "required": true
+      },
+      "speed": {
+        "type": "float",
+        "required": false,
+        "default": 1.0
+      }
+    },
+    "contract": null
+  },
+  "list_particle_emitters": {
+    "category": "VFX",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "List native emitters and inspect their configured ranges and playback counts.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "clear_particles": {
+    "category": "VFX",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Stop the effect immediately and clear all active native particles.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "set_particles_paused": {
+    "category": "VFX",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Pause or resume native particle simulation updates.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      },
+      "paused": {
+        "type": "bool",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "set_particle_position": {
+    "category": "VFX",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Set a bound effect position in application drawing coordinates.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      },
+      "x": {
+        "type": "float",
+        "required": true
+      },
+      "y": {
+        "type": "float",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "emit_particles": {
+    "category": "VFX",
+    "effect": "RW",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Emit a burst from one native emitter in a running ParticleEffect.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      },
+      "count": {
+        "type": "int",
+        "required": true
+      },
+      "emitter": {
+        "type": "int",
+        "required": false,
+        "default": 0
+      }
+    },
+    "contract": null
+  },
+  "set_particle_emitter_property": {
+    "category": "VFX",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Edit one native emitter property by emitter index.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      },
+      "prop": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "any",
+        "required": true
+      },
+      "emitter": {
+        "type": "int",
+        "required": false,
+        "default": 0
+      }
+    },
+    "contract": null
+  },
+  "remove_keyframe": {
+    "category": "TIMELINE",
+    "effect": "DEL",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Remove a keyframe at the specified time.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      },
+      "track": {
+        "type": "string",
+        "required": true
+      },
+      "time": {
+        "type": "float",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "seek_timeline": {
+    "category": "TIMELINE",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Sample runtime tracks on their live targets at a specified time.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      },
+      "time": {
+        "type": "float",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "get_timeline_state": {
+    "category": "TIMELINE",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Read runtime timeline playhead, duration and playback settings.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "set_timeline_loop": {
+    "category": "TIMELINE",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Set whether the runtime playhead loops at the end.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      },
+      "loop": {
+        "type": "bool",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "set_timeline_speed": {
+    "category": "TIMELINE",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Set a positive runtime timeline playback multiplier.",
+    "args": {
+      "object_path": {
+        "type": "string",
+        "required": true
+      },
+      "speed": {
+        "type": "float",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "list_signal_callbacks": {
+    "category": "SIGNALS",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "List callbacks explicitly registered by the application for an actor.",
+    "args": {
+      "node_path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "emit_signal": {
+    "category": "SIGNALS",
+    "effect": "RW",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Fire a change or declared application signal through Scene2D.",
+    "args": {
+      "node_path": {
+        "type": "string",
+        "required": true
+      },
+      "signal": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "get_scene_tree": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Read the live Stage root and Actor hierarchy.",
+    "args": {
+      "depth": {
+        "type": "int",
+        "required": false,
+        "default": -1
+      }
+    },
+    "contract": "scene_graph.get_tree"
+  },
+  "find_nodes": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Find Stage actors whose names match a glob.",
+    "args": {
+      "pattern": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "scene_graph.find_nodes"
+  },
+  "create_node": {
+    "category": "SCENE",
+    "effect": "RW",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Add a managed Actor or Group to the live Stage.",
+    "args": {
+      "node_type": {
+        "type": "string",
+        "required": true
+      },
+      "name": {
+        "type": "string",
+        "required": true
+      },
+      "parent_path": {
+        "type": "string",
+        "required": false,
+        "default": "/"
+      }
+    },
+    "contract": "scene_graph.create_node"
+  },
+  "delete_node": {
+    "category": "SCENE",
+    "effect": "DEL",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Detach a managed actor from its parent Group.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "scene_graph.delete_node"
+  },
+  "instance_scene": {
+    "category": "SCENE",
+    "effect": "RW",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Instantiate a managed Scene2D document as a Group inside the Stage.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      },
+      "parent_path": {
+        "type": "string",
+        "required": false,
+        "default": "/"
+      }
+    },
+    "contract": "scene_graph.instance_scene"
+  },
+  "open_scene": {
+    "category": "SCENE",
+    "effect": "RW",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Replace managed Stage content with a project Scene2D document.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "scene_graph.open_scene"
+  },
+  "save_scene": {
+    "category": "SCENE",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Persist managed Stage content as a project Scene2D document.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": false,
+        "default": ""
+      }
+    },
+    "contract": "scene_graph.save_scene"
+  },
+  "rename_node": {
+    "category": "SCENE",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Set an actor's name.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      },
+      "new_name": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "node_ops.rename"
+  },
+  "reparent_node": {
+    "category": "SCENE",
+    "effect": "RW",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Move a managed actor, retaining its local transform.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      },
+      "new_parent": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "node_ops.reparent"
+  },
+  "duplicate_node": {
+    "category": "SCENE",
+    "effect": "RW",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Copy a plain Actor or Group subtree into managed Stage content.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      },
+      "new_name": {
+        "type": "string",
+        "required": false,
+        "default": ""
+      }
+    },
+    "contract": "node_ops.duplicate"
+  },
+  "describe_node": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Inspect an actor's hierarchy, properties and Stage attachment.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "node_ops.describe"
+  },
+  "call_method": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Invoke an allowlisted Scene2D query on an Actor.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      },
+      "method": {
+        "type": "string",
+        "required": true
+      },
+      "target_path": {
+        "type": "string",
+        "required": false,
+        "default": ""
+      }
+    },
+    "contract": "node_ops.call_method"
+  },
+  "get_node_path": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Read the exact stage path for an actor ID.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "resolve_node_path": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Resolve a stage path to an actor ID.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "get_node_ancestors": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "List ancestor Groups starting with the immediate parent.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "get_node_children": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "List the direct children of an actor in draw order.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "get_node_descendants": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "List descendants in hierarchy order.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      },
+      "depth": {
+        "type": "int",
+        "required": false,
+        "default": -1
+      }
+    },
+    "contract": null
+  },
+  "find_nodes_by_type": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Find actors with an exact runtime class name.",
+    "args": {
+      "class_name": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "get_scene_statistics": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Count actors, groups, depth and runtime actor classes.",
+    "args": {},
+    "contract": null
+  },
+  "get_scene_fingerprint": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Hash the current stage snapshot.",
+    "args": {},
+    "contract": null
+  },
+  "capture_scene_snapshot": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Capture hierarchy and Actor properties for later comparison.",
+    "args": {},
+    "contract": null
+  },
+  "diff_scene_snapshot": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Compare a captured snapshot with the live Stage.",
+    "args": {
+      "snapshot": {
+        "type": "dict",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "hit_test": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Hit-test a point through Stage.hit.",
+    "args": {
+      "point": {
+        "type": "list",
+        "required": true
+      },
+      "touchable": {
+        "type": "bool",
+        "required": false,
+        "default": true
+      }
+    },
+    "contract": null
+  },
+  "set_node_z_index": {
+    "category": "SCENE",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Set an actor's native position in sibling draw order.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      },
+      "index": {
+        "type": "int",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "set_node_visible": {
+    "category": "SCENE",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Set an actor's own visibility.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      },
+      "visible": {
+        "type": "bool",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "get_stage_focus": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Read native Stage keyboard and scroll focus.",
+    "args": {},
+    "contract": null
+  },
+  "get_scene_info": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Read the active managed scene document path and dirty state.",
+    "args": {},
+    "contract": null
+  },
+  "get_node_properties": {
+    "category": "PROPERTIES",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Read allowlisted native Actor properties.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "property_system.get_properties"
+  },
+  "set_node_property": {
+    "category": "PROPERTIES",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Set one allowlisted property through its Scene2D setter.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      },
+      "prop": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "any",
+        "required": true
+      }
+    },
+    "contract": "property_system.set_property"
+  },
+  "get_node_property": {
+    "category": "PROPERTIES",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Read a single allowlisted Actor property.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      },
+      "prop": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "get_local_transform": {
+    "category": "TRANSFORM",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Return local position, rotation in degrees, scale and origin.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "get_spatial_context": {
+    "category": "TRANSFORM",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Return local transforms and the actual Stage-space basis vectors.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "transform_system.get_spatial_context"
+  },
+  "set_transform": {
+    "category": "TRANSFORM",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Set any supplied local transform fields.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      },
+      "transform": {
+        "type": "dict",
+        "required": true
+      }
+    },
+    "contract": "transform_system.set_transform"
+  },
+  "reset_node_transform": {
+    "category": "TRANSFORM",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Reset local position, scale and rotation.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "transform_point_to_local": {
+    "category": "TRANSFORM",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Convert a Stage point to actor-local coordinates.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      },
+      "point": {
+        "type": "list",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "transform_point_to_world": {
+    "category": "TRANSFORM",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Convert an actor-local point to Stage coordinates.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      },
+      "point": {
+        "type": "list",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "validate_references": {
+    "category": "VERIFY",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Count missing project asset references registered by the host.",
+    "args": {},
+    "contract": "verify_system.validate_references"
+  },
+  "scan_scene": {
+    "category": "VERIFY",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Scan actors for hierarchy, geometry and reference issues.",
+    "args": {},
+    "contract": "verify_system.scan_scene"
+  },
+  "verify_after_change": {
+    "category": "VERIFY",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Check registered asset references and the latest host compilation status.",
+    "args": {},
+    "contract": "verify_system.verify_after_change"
+  },
+  "verify_node_exists": {
+    "category": "VERIFY",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Check whether an actor ID or stage path resolves.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "verify_scene_contract": {
+    "category": "VERIFY",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Evaluate named Actor property assertions against the live Stage.",
+    "args": {
+      "contract": {
+        "type": "dict",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "run_tests": {
+    "category": "TESTING",
+    "effect": "RW",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Run built-in or named Scene2D assertions and retain the result.",
+    "args": {
+      "contract": {
+        "type": "any",
+        "required": false,
+        "default": null
+      },
+      "filter": {
+        "type": "string",
+        "required": false,
+        "default": ""
+      },
+      "mode": {
+        "type": "string",
+        "required": false,
+        "default": "editor"
+      }
+    },
+    "contract": "testing_system.run_tests"
+  },
+  "get_test_run": {
+    "category": "TESTING",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Read a retained scene test run.",
+    "args": {
+      "run_id": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "testing_system.get_test_run"
+  },
+  "list_scene_test_runs": {
+    "category": "TESTING",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "List recent scene test runs in execution order.",
+    "args": {},
+    "contract": null
+  },
+  "undo": {
+    "category": "EDITOR",
+    "effect": "RW",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Reverse the most recent managed Stage edit.",
+    "args": {},
+    "contract": "editor_ops.undo"
+  },
+  "redo": {
+    "category": "EDITOR",
+    "effect": "RW",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Reapply the most recently undone Stage edit.",
+    "args": {},
+    "contract": null
+  },
+  "get_selection": {
+    "category": "EDITOR",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Read the bridge's current Actor selection.",
+    "args": {},
+    "contract": "editor_ops.get_selection"
+  },
+  "select_node": {
+    "category": "EDITOR",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Select a live actor by ID or exact stage path.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "editor_ops.select_node"
+  },
+  "clear_selection": {
+    "category": "EDITOR",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Clear the bridge's Actor selection.",
+    "args": {},
+    "contract": null
+  },
+  "describe_class": {
+    "category": "EDITOR",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Describe an allowlisted Scene2D class and its properties.",
+    "args": {
+      "class_name": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "editor_ops.describe_class"
+  },
+  "execute_batch": {
+    "category": "BATCH",
+    "effect": "RW",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Run Stage queries and Actor property edits as one transaction.",
+    "args": {
+      "commands": {
+        "type": "list",
+        "required": true
+      }
+    },
+    "contract": "batch_system.execute_batch"
+  },
+  "add_actor_action": {
+    "category": "SCENE",
+    "effect": "RW",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Attach a native Scene2D action that advances through Stage.act.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      },
+      "action": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "any",
+        "required": true
+      },
+      "duration": {
+        "type": "float",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "get_actor_actions": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "List actions currently attached to the actor.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "clear_actor_actions": {
+    "category": "SCENE",
+    "effect": "RW_IDEM",
+    "tags": [
+      "scene_ready"
+    ],
+    "summary": "Remove all attached actions from a managed actor.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "get_mcp_port": {
+    "category": "EDITOR",
+    "effect": "RO",
+    "tags": [
+      "recovery"
+    ],
+    "summary": "Read the configured and active project MCP bridge ports.",
+    "args": {},
+    "contract": "editor_settings.get_port"
+  },
+  "set_mcp_port": {
+    "category": "EDITOR",
+    "effect": "RW_IDEM",
+    "tags": [
+      "recovery"
+    ],
+    "summary": "Persist the port for the next libGDX bridge restart.",
+    "args": {
+      "port": {
+        "type": "int",
+        "required": true
+      }
+    },
+    "contract": "editor_settings.set_port"
+  },
+  "get_mcp_security_level": {
+    "category": "EDITOR",
+    "effect": "RO",
+    "tags": [
+      "recovery"
+    ],
+    "summary": "Read the project MCP tool access level.",
+    "args": {},
+    "contract": "editor_settings.get_security_level"
+  },
+  "set_mcp_security_level": {
+    "category": "EDITOR",
+    "effect": "RW_IDEM",
+    "tags": [
+      "recovery"
+    ],
+    "summary": "Set the project MCP tool access level.",
+    "args": {
+      "level": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "editor_settings.set_security_level"
+  },
+  "is_mcp_tool_enabled": {
+    "category": "EDITOR",
+    "effect": "RO",
+    "tags": [
+      "recovery"
+    ],
+    "summary": "Read effective access for a libGDX MCP tool.",
+    "args": {
+      "tool_name": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "editor_settings.is_tool_enabled"
+  },
+  "set_mcp_tool_enabled": {
+    "category": "EDITOR",
+    "effect": "RW_IDEM",
+    "tags": [
+      "recovery"
+    ],
+    "summary": "Set a project MCP tool enable override.",
+    "args": {
+      "tool_name": {
+        "type": "string",
+        "required": true
+      },
+      "enabled": {
+        "type": "bool",
+        "required": true
+      }
+    },
+    "contract": "editor_settings.set_tool_enabled"
+  },
+  "get_mcp_tool_names": {
+    "category": "EDITOR",
+    "effect": "RO",
+    "tags": [
+      "recovery"
+    ],
+    "summary": "List libGDX MCP tool names.",
+    "args": {},
+    "contract": "editor_settings.get_tool_names"
+  },
+  "get_mcp_catalog_categories": {
+    "category": "EDITOR",
+    "effect": "RO",
+    "tags": [
+      "recovery"
+    ],
+    "summary": "List libGDX MCP tools grouped by category.",
+    "args": {},
+    "contract": "editor_settings.get_catalog_categories"
+  },
+  "apply_mcp_tool_preset": {
+    "category": "EDITOR",
+    "effect": "RW_IDEM",
+    "tags": [
+      "recovery"
+    ],
+    "summary": "Apply a project MCP tool preset and reset individual tool overrides.",
+    "args": {
+      "preset": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": "editor_settings.apply_preset"
+  },
+  "get_capabilities": {
+    "category": "EDITOR",
+    "effect": "RO",
+    "tags": [
+      "recovery"
+    ],
+    "summary": "List available tools and their engine-core contract bindings.",
+    "args": {},
+    "contract": null
+  },
+  "describe_tool": {
+    "category": "EDITOR",
+    "effect": "RO",
+    "tags": [
+      "recovery"
+    ],
+    "summary": "Inspect the DSL contract for a tool by its public name.",
+    "args": {
+      "tool_name": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  }
+}

@@ -1,0 +1,2 @@
+Biome Desktop Fixture
+The world group contains a title and a texture-backed marker. The status actor reflects live bridge connectivity.

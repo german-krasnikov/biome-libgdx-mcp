@@ -1,0 +1,46 @@
+# Live material, animation, particle, timeline and signal tool contracts.
+TOOL {id: create_material effect: RW args: [{name: path type: string} {name: shader type: string default: "default"}]}
+TOOL {id: get_material effect: RO args: [{name: path type: string default: ""} {name: object_path type: string default: ""} {name: slot type: int default: 0}]}
+TOOL {id: set_material_property effect: RW_IDEM args: [{name: path type: string} {name: prop type: string} {name: value type: any}]}
+TOOL {id: assign_material effect: RW_IDEM args: [{name: object_path type: string} {name: material_path type: string} {name: slot type: int default: 0}]}
+TOOL {id: list_material_properties effect: RO args: [{name: path type: string}]}
+TOOL {id: list_animations effect: RO args: [{name: object_path type: string}]}
+TOOL {id: get_animation effect: RO args: [{name: object_path type: string} {name: name type: string}]}
+TOOL {id: play_animation effect: RW args: [{name: object_path type: string} {name: name type: string} {name: speed type: float default: 1.0}]}
+TOOL {id: stop_animation effect: RW_IDEM args: [{name: object_path type: string}]}
+TOOL {id: set_animation_property effect: RW_IDEM args: [{name: object_path type: string} {name: name type: string} {name: prop type: string} {name: value type: any}]}
+TOOL {id: get_particle_system effect: RO args: [{name: object_path type: string}]}
+TOOL {id: set_particle_property effect: RW_IDEM args: [{name: object_path type: string} {name: prop type: string} {name: value type: any}]}
+TOOL {id: play_particles effect: RW args: [{name: object_path type: string}]}
+TOOL {id: stop_particles effect: RW_IDEM args: [{name: object_path type: string}]}
+TOOL {id: list_tracks effect: RO args: [{name: object_path type: string}]}
+TOOL {id: add_track effect: RW args: [{name: object_path type: string} {name: track_type type: string} {name: target type: string}]}
+TOOL {id: set_keyframe effect: RW_IDEM args: [{name: object_path type: string} {name: track type: string} {name: time type: float} {name: value type: any}]}
+TOOL {id: get_keyframes effect: RO args: [{name: object_path type: string} {name: track type: string}]}
+TOOL {id: remove_track effect: DEL args: [{name: object_path type: string} {name: track type: string}]}
+TOOL {id: play_timeline effect: RW args: [{name: object_path type: string} {name: from_time type: float default: 0.0}]}
+TOOL {id: stop_timeline effect: RW_IDEM args: [{name: object_path type: string}]}
+TOOL {id: list_signals effect: RO args: [{name: node_path type: string}]}
+TOOL {id: connect_signal effect: RW_IDEM args: [{name: source type: string} {name: signal type: string} {name: target type: string} {name: method type: string}]}
+TOOL {id: disconnect_signal effect: RW_IDEM args: [{name: source type: string} {name: signal type: string} {name: target type: string} {name: method type: string}]}
+TOOL {id: get_connections effect: RO args: [{name: node_path type: string} {name: signal type: string}]}
+TOOL {id: remove_material_property effect: DEL args: [{name: path type: string} {name: prop type: string}]}
+TOOL {id: list_model_materials effect: RO args: [{name: object_path type: string}]}
+TOOL {id: list_material_assets effect: RO args: []}
+TOOL {id: get_animation_state effect: RO args: [{name: object_path type: string}]}
+TOOL {id: set_animation_paused effect: RW_IDEM args: [{name: object_path type: string} {name: paused type: bool}]}
+TOOL {id: seek_animation effect: RW_IDEM args: [{name: object_path type: string} {name: time type: float}]}
+TOOL {id: crossfade_animation effect: RW args: [{name: object_path type: string} {name: name type: string} {name: duration type: float} {name: speed type: float default: 1.0}]}
+TOOL {id: list_particle_emitters effect: RO args: [{name: object_path type: string}]}
+TOOL {id: clear_particles effect: RW_IDEM args: [{name: object_path type: string}]}
+TOOL {id: set_particles_paused effect: RW_IDEM args: [{name: object_path type: string} {name: paused type: bool}]}
+TOOL {id: set_particle_position effect: RW_IDEM args: [{name: object_path type: string} {name: x type: float} {name: y type: float}]}
+TOOL {id: emit_particles effect: RW args: [{name: object_path type: string} {name: count type: int} {name: emitter type: int default: 0}]}
+TOOL {id: set_particle_emitter_property effect: RW_IDEM args: [{name: object_path type: string} {name: prop type: string} {name: value type: any} {name: emitter type: int default: 0}]}
+TOOL {id: remove_keyframe effect: DEL args: [{name: object_path type: string} {name: track type: string} {name: time type: float}]}
+TOOL {id: seek_timeline effect: RW_IDEM args: [{name: object_path type: string} {name: time type: float}]}
+TOOL {id: get_timeline_state effect: RO args: [{name: object_path type: string}]}
+TOOL {id: set_timeline_loop effect: RW_IDEM args: [{name: object_path type: string} {name: loop type: bool}]}
+TOOL {id: set_timeline_speed effect: RW_IDEM args: [{name: object_path type: string} {name: speed type: float}]}
+TOOL {id: list_signal_callbacks effect: RO args: [{name: node_path type: string}]}
+TOOL {id: emit_signal effect: RW args: [{name: node_path type: string} {name: signal type: string}]}

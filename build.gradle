@@ -1,0 +1,12 @@
+allprojects {
+    group = 'dev.biome.gdx'
+    version = '0.1.0'
+    repositories { mavenCentral() }
+}
+ext.gdxVersion = '1.14.2'
+subprojects {
+    plugins.withType(JavaPlugin).configureEach {
+        java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+        tasks.withType(JavaCompile).configureEach { options.release = 17; options.encoding = 'UTF-8' }
+    }
+}

@@ -1,0 +1,27 @@
+plugins { id 'java-library' }
+dependencies {
+    api "com.badlogicgames.gdx:gdx:${rootProject.gdxVersion}"
+    api 'com.google.code.gson:gson:2.13.2'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+tasks.named('test') { useJUnitPlatform() }
+def fingerprint = layout.buildDirectory.file('generated/identity/dev/biome/gdx/build-id.txt')
+tasks.register('runtimeIdentity') {
+    def filesToHash = fileTree('src/main') + files(buildFile, rootProject.buildFile)
+    inputs.files(filesToHash).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.file(fingerprint)
+    doLast {
+        def digest = java.security.MessageDigest.getInstance('SHA-256')
+        filesToHash.files.sort { rootProject.relativePath(it) }.each { f ->
+            digest.update(rootProject.relativePath(f).getBytes('UTF-8'))
+            digest.update((byte) 0)
+            digest.update(f.bytes)
+            digest.update((byte) 0)
+        }
+        def target = fingerprint.get().asFile
+        target.parentFile.mkdirs()
+        target.text = digest.digest().encodeHex().toString() + '\n'
+    }
+}
+tasks.named('processResources') { dependsOn 'runtimeIdentity'; from(layout.buildDirectory.dir('generated/identity')) }

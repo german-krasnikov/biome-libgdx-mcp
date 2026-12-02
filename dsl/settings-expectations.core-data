@@ -1,0 +1,11 @@
+TOOL {id: get_mcp_port effect: RO args: []}
+TOOL {id: set_mcp_port effect: RW_IDEM args: [{name: port type: int}]}
+TOOL {id: get_mcp_security_level effect: RO args: []}
+TOOL {id: set_mcp_security_level effect: RW_IDEM args: [{name: level type: string}]}
+TOOL {id: is_mcp_tool_enabled effect: RO args: [{name: tool_name type: string}]}
+TOOL {id: set_mcp_tool_enabled effect: RW_IDEM args: [{name: tool_name type: string} {name: enabled type: bool}]}
+TOOL {id: get_mcp_tool_names effect: RO args: []}
+TOOL {id: get_mcp_catalog_categories effect: RO args: []}
+TOOL {id: apply_mcp_tool_preset effect: RW_IDEM args: [{name: preset type: string}]}
+TOOL {id: get_capabilities effect: RO args: []}
+TOOL {id: describe_tool effect: RO args: [{name: tool_name type: string}]}

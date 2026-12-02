@@ -1,0 +1,193 @@
+SURFACE tools
+
+TOOL get_editor_status EDITOR RO "Check the live libGDX bridge, project and Stage readiness."
+  FORWARD
+  TAG recovery
+  LEVEL ALWAYS
+END
+
+TOOL get_runtime_info EDITOR RO "Inspect the active libGDX graphics backend, dimensions, renderer and preview state."
+  FORWARD
+  LEVEL ALWAYS
+END
+
+TOOL list_assets ASSETS RO "List the project's asset files and report their libGDX loading state."
+  FORWARD
+  LEVEL ALWAYS
+  IFACE asset_manager
+  FUNC list_assets
+  ARG path str DEFAULT 'assets' "Asset folder relative to the project root"
+  ARG filter_pattern str DEFAULT '' "Optional filename glob"
+END
+
+TOOL get_asset_info ASSETS RO "Inspect a project asset and its current libGDX texture metadata."
+  FORWARD
+  LEVEL ALWAYS
+  IFACE asset_manager
+  FUNC get_asset_info
+  ARG path str "Project asset path such as assets/marker.png"
+END
+
+TOOL load_asset ASSETS RW "Load a project PNG or JPEG as a libGDX Texture and acquire one reference."
+  FORWARD
+  LEVEL ALWAYS
+  ARG path str "Project asset path such as assets/marker.png"
+END
+
+TOOL unload_asset ASSETS RW "Release one bridge-held libGDX Texture reference."
+  FORWARD
+  LEVEL ALWAYS
+  ARG path str "Path of a loaded project texture"
+END
+
+TOOL get_logs EDITOR RO "Read recent entries from the libGDX application logger."
+  FORWARD
+  LEVEL ALWAYS
+  IFACE console_log
+  FUNC get_logs
+  ARG count int DEFAULT 50 "Maximum number of entries, from 1 to 256"
+  ARG level str DEFAULT 'all' "all, info, error or debug"
+END
+
+TOOL mark_logs EDITOR RO "Capture the current position in the libGDX application log."
+  FORWARD
+  LEVEL ALWAYS
+  IFACE console_log
+  FUNC mark
+END
+
+TOOL get_logs_since EDITOR RO "Read libGDX application log entries newer than a mark."
+  FORWARD
+  LEVEL ALWAYS
+  IFACE console_log
+  FUNC get_since
+  ARG mark_id str "A mark returned by mark_logs"
+END
+
+TOOL play_enter PLAY RW_IDEM "Start or resume the simulation in the bound libGDX application."
+  FORWARD
+  LEVEL ALWAYS
+  IFACE play_mode
+  FUNC enter
+END
+
+TOOL play_exit PLAY RW_IDEM "Stop the bound libGDX application's simulation."
+  FORWARD
+  LEVEL ALWAYS
+  IFACE play_mode
+  FUNC exit
+END
+
+TOOL get_play_state PLAY RO "Read current simulation state."
+  FORWARD
+  LEVEL ALWAYS
+  IFACE play_mode
+  FUNC get_state
+END
+
+TOOL is_playing PLAY RO "Check whether the bound application is simulating."
+  FORWARD
+  LEVEL ALWAYS
+  IFACE play_mode
+  FUNC is_playing
+END
+
+TOOL play_pause PLAY RW_IDEM "Pause the bound libGDX application's running simulation."
+  FORWARD
+  LEVEL ALWAYS
+END
+
+TOOL screenshot VIEWPORT RO "Capture the painted Stage framebuffer as a base64-encoded PNG."
+  FORWARD
+  LEVEL ALWAYS
+  TAG visual
+  TAG after_draw
+  IFACE viewport_capture
+  FUNC screenshot
+  ARG camera str DEFAULT 'scene' "Use scene for the active Stage camera"
+END
+
+TOOL screenshot_game VIEWPORT RO "Capture the current game view of the same libGDX framebuffer."
+  FORWARD
+  LEVEL ALWAYS
+  TAG visual
+  TAG after_draw
+  IFACE viewport_capture
+  FUNC screenshot_game
+  ARG camera str DEFAULT 'game' "Use game for the active game view"
+END
+
+TOOL read_file ASSETS RO "Read a project-relative UTF-8 text file up to 128 KiB."
+  FORWARD
+  LEVEL ALWAYS
+  IFACE filesystem
+  FUNC read_file
+  ARG path str "Project-relative file path"
+END
+
+TOOL write_file ASSETS RW_IDEM "Write a project asset text file atomically."
+  FORWARD
+  LEVEL ALWAYS
+  IFACE filesystem
+  FUNC write_file
+  ARG path str "Project-relative .txt, .json, .md, or .csv path within assets"
+  ARG content str "UTF-8 text up to 128 KiB"
+END
+
+TOOL list_dir ASSETS RO "List direct children of a visible project directory."
+  FORWARD
+  LEVEL ALWAYS
+  IFACE filesystem
+  FUNC list_dir
+  ARG path str DEFAULT '.' "Project-relative directory"
+END
+
+TOOL search_files ASSETS RO "Search visible project files by filename glob."
+  FORWARD
+  LEVEL ALWAYS
+  IFACE filesystem
+  FUNC search_files
+  ARG pattern str "Filename glob"
+  ARG in_path str DEFAULT '.' "Project-relative directory to search"
+END
+
+TOOL get_project_setting EDITOR RO "Read a supported libGDX application setting."
+  FORWARD
+  LEVEL ALWAYS
+  IFACE project_settings
+  FUNC get_setting
+  ARG key str "window.title, graphics.continuous_rendering, graphics.width, or graphics.height"
+  ARG default Any DEFAULT None "Value returned for an unknown setting"
+END
+
+TOOL set_project_setting EDITOR RW_IDEM "Persist and apply a supported libGDX application setting."
+  FORWARD
+  LEVEL ALWAYS
+  IFACE project_settings
+  FUNC set_setting
+  ARG key str "window.title or graphics.continuous_rendering"
+  ARG value Any "Text for the window title, or Boolean for continuous rendering"
+END
+
+TOOL compile_errors COMPILE RO "Read errors reported by the last javac diagnostics pass."
+  FORWARD
+  LEVEL ALWAYS
+  IFACE compile_system
+  FUNC get_errors
+END
+
+TOOL compile_status COMPILE RO "Read whether the Java diagnostics pass is currently compiling."
+  FORWARD
+  LEVEL ALWAYS
+  IFACE compile_system
+  FUNC is_compiling
+END
+
+TOOL compile_sync COMPILE RW "Wait for a compile-only javac diagnostics pass over src/main/java."
+  FORWARD
+  TAG async_wait
+  LEVEL ALWAYS
+  IFACE compile_system
+  FUNC sync
+  ARG timeout float DEFAULT 60.0 "Maximum seconds to wait, between 0 and 300"
+END

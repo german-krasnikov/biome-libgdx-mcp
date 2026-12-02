@@ -1,0 +1,32 @@
+[project]
+name = "biome-libgdx-mcp"
+version = "0.1.0"
+description = "MCP server for libGDX runtime editor automation"
+requires-python = ">=3.11"
+dependencies = [
+  "biome-editor-core==0.1.0",
+  "biome-mcp[mcp]==0.1.0",
+]
+
+[project.scripts]
+libgdx-mcp = "libgdx_mcp.cli:main"
+
+[tool.uv.sources]
+biome-mcp = { path = "../../biome-mcp" }
+biome-editor-core = { path = "../../biome-game-engine-core-mcp" }
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.26", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/libgdx_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["live: requires a running libGDX runtime test fixture"]

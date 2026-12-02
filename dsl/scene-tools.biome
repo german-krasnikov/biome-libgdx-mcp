@@ -1,0 +1,441 @@
+SURFACE tools
+
+TOOL get_scene_tree SCENE RO "Read the live Stage root and Actor hierarchy."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE scene_graph
+  FUNC get_tree
+  ARG depth int DEFAULT -1 "Maximum depth from this actor, or -1 for all"
+END
+
+TOOL find_nodes SCENE RO "Find Stage actors whose names match a glob."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE scene_graph
+  FUNC find_nodes
+  ARG pattern str "Actor name glob using * and ?"
+END
+
+TOOL create_node SCENE RW "Add a managed Actor or Group to the live Stage."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE scene_graph
+  FUNC create_node
+  ARG node_type str "Actor or Group"
+  ARG name str "Name of the new actor"
+  ARG parent_path str DEFAULT '/' "Managed Group ID or stage path, with / for the root"
+END
+
+TOOL delete_node SCENE DEL "Detach a managed actor from its parent Group."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE scene_graph
+  FUNC delete_node
+  ARG path str "Actor ID or exact stage path"
+END
+
+TOOL instance_scene SCENE RW "Instantiate a managed Scene2D document as a Group inside the Stage."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE scene_graph
+  FUNC instance_scene
+  ARG path str "Project-relative .scene2d.json path"
+  ARG parent_path str DEFAULT '/' "Managed Group ID or stage path, with / for the root"
+END
+
+TOOL open_scene SCENE RW "Replace managed Stage content with a project Scene2D document."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE scene_graph
+  FUNC open_scene
+  ARG path str "Project-relative .scene2d.json path"
+END
+
+TOOL save_scene SCENE RW_IDEM "Persist managed Stage content as a project Scene2D document."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE scene_graph
+  FUNC save_scene
+  ARG path str DEFAULT '' "Project-relative .scene2d.json path, or empty to use the open path"
+END
+
+TOOL rename_node SCENE RW_IDEM "Set an actor's name."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE node_ops
+  FUNC rename
+  ARG path str "Actor ID or exact stage path"
+  ARG new_name str "Desired Actor name"
+END
+
+TOOL reparent_node SCENE RW "Move a managed actor, retaining its local transform."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE node_ops
+  FUNC reparent
+  ARG path str "Actor ID or exact stage path"
+  ARG new_parent str "Managed Group ID or stage path, with / for the root"
+END
+
+TOOL duplicate_node SCENE RW "Copy a plain Actor or Group subtree into managed Stage content."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE node_ops
+  FUNC duplicate
+  ARG path str "Actor ID or exact stage path"
+  ARG new_name str DEFAULT '' "New name, or empty to keep the current name"
+END
+
+TOOL describe_node SCENE RO "Inspect an actor's hierarchy, properties and Stage attachment."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE node_ops
+  FUNC describe
+  ARG path str "Actor ID or exact stage path"
+END
+
+TOOL call_method SCENE RO "Invoke an allowlisted Scene2D query on an Actor."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE node_ops
+  FUNC call_method
+  ARG path str "Actor ID or exact stage path"
+  ARG method str "getZIndex, isVisible, hasParent, or isDescendantOf"
+  ARG target_path str DEFAULT '' "Ancestor actor ID or path for isDescendantOf"
+END
+
+TOOL get_node_path SCENE RO "Read the exact stage path for an actor ID."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG path str "Actor ID or exact stage path"
+END
+
+TOOL resolve_node_path SCENE RO "Resolve a stage path to an actor ID."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG path str "Actor ID or exact stage path"
+END
+
+TOOL get_node_ancestors SCENE RO "List ancestor Groups starting with the immediate parent."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG path str "Actor ID or exact stage path"
+END
+
+TOOL get_node_children SCENE RO "List the direct children of an actor in draw order."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG path str "Actor ID or exact stage path"
+END
+
+TOOL get_node_descendants SCENE RO "List descendants in hierarchy order."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG path str "Actor ID or exact stage path"
+  ARG depth int DEFAULT -1 "Maximum depth from this actor, or -1 for all"
+END
+
+TOOL find_nodes_by_type SCENE RO "Find actors with an exact runtime class name."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG class_name str "Simple or qualified Java class name"
+END
+
+TOOL get_scene_statistics SCENE RO "Count actors, groups, depth and runtime actor classes."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+END
+
+TOOL get_scene_fingerprint SCENE RO "Hash the current stage snapshot."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+END
+
+TOOL capture_scene_snapshot SCENE RO "Capture hierarchy and Actor properties for later comparison."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+END
+
+TOOL diff_scene_snapshot SCENE RO "Compare a captured snapshot with the live Stage."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG snapshot dict "Object returned by capture_scene_snapshot"
+END
+
+TOOL hit_test SCENE RO "Hit-test a point through Stage.hit."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG point list "Two coordinates ordered X and Y"
+  ARG touchable bool DEFAULT True "Limit hits to touchable actors"
+END
+
+TOOL set_node_z_index SCENE RW_IDEM "Set an actor's native position in sibling draw order."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG path str "Actor ID or exact stage path"
+  ARG index int "Zero-based sibling index"
+END
+
+TOOL set_node_visible SCENE RW_IDEM "Set an actor's own visibility."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG path str "Actor ID or exact stage path"
+  ARG visible bool "Desired visibility"
+END
+
+TOOL get_stage_focus SCENE RO "Read native Stage keyboard and scroll focus."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+END
+
+TOOL get_scene_info SCENE RO "Read the active managed scene document path and dirty state."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+END
+
+TOOL get_node_properties PROPERTIES RO "Read allowlisted native Actor properties."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE property_system
+  FUNC get_properties
+  ARG path str "Actor ID or exact stage path"
+END
+
+TOOL set_node_property PROPERTIES RW_IDEM "Set one allowlisted property through its Scene2D setter."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE property_system
+  FUNC set_property
+  ARG path str "Actor ID or exact stage path"
+  ARG prop str "Allowlisted Actor property"
+  ARG value Any "JSON value for the property"
+END
+
+TOOL get_node_property PROPERTIES RO "Read a single allowlisted Actor property."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG path str "Actor ID or exact stage path"
+  ARG prop str "Allowlisted Actor property"
+END
+
+TOOL get_local_transform TRANSFORM RO "Return local position, rotation in degrees, scale and origin."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG path str "Actor ID or exact stage path"
+END
+
+TOOL get_spatial_context TRANSFORM RO "Return local transforms and the actual Stage-space basis vectors."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE transform_system
+  FUNC get_spatial_context
+  ARG path str "Actor ID or exact stage path"
+END
+
+TOOL set_transform TRANSFORM RW_IDEM "Set any supplied local transform fields."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE transform_system
+  FUNC set_transform
+  ARG path str "Actor ID or exact stage path"
+  ARG transform dict "Fields position and scale take XY arrays and rotation takes degrees"
+END
+
+TOOL reset_node_transform TRANSFORM RW_IDEM "Reset local position, scale and rotation."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG path str "Actor ID or exact stage path"
+END
+
+TOOL transform_point_to_local TRANSFORM RO "Convert a Stage point to actor-local coordinates."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG path str "Actor ID or exact stage path"
+  ARG point list "Two coordinates ordered X and Y"
+END
+
+TOOL transform_point_to_world TRANSFORM RO "Convert an actor-local point to Stage coordinates."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG path str "Actor ID or exact stage path"
+  ARG point list "Two coordinates ordered X and Y"
+END
+
+TOOL validate_references VERIFY RO "Count missing project asset references registered by the host."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE verify_system
+  FUNC validate_references
+END
+
+TOOL scan_scene VERIFY RO "Scan actors for hierarchy, geometry and reference issues."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE verify_system
+  FUNC scan_scene
+END
+
+TOOL verify_after_change VERIFY RO "Check registered asset references and the latest host compilation status."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE verify_system
+  FUNC verify_after_change
+END
+
+TOOL verify_node_exists VERIFY RO "Check whether an actor ID or stage path resolves."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG path str "Actor ID or exact stage path"
+END
+
+TOOL verify_scene_contract VERIFY RO "Evaluate named Actor property assertions against the live Stage."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG contract dict "Map from test name to {path, expectation}, expected fields are Actor properties or exists"
+END
+
+TOOL run_tests TESTING RW "Run built-in or named Scene2D assertions and retain the result."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE testing_system
+  FUNC run_tests
+  ARG contract Any DEFAULT None "Optional map from test name to {path, expectation}. Null runs built-in Stage checks."
+  ARG filter str DEFAULT '' "Include test names containing this text"
+  ARG mode str DEFAULT 'editor' "editor or runtime"
+END
+
+TOOL get_test_run TESTING RO "Read a retained scene test run."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE testing_system
+  FUNC get_test_run
+  ARG run_id str "Return value from run_tests"
+END
+
+TOOL list_scene_test_runs TESTING RO "List recent scene test runs in execution order."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+END
+
+TOOL undo EDITOR RW "Reverse the most recent managed Stage edit."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE editor_ops
+  FUNC undo
+END
+
+TOOL redo EDITOR RW "Reapply the most recently undone Stage edit."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+END
+
+TOOL get_selection EDITOR RO "Read the bridge's current Actor selection."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE editor_ops
+  FUNC get_selection
+END
+
+TOOL select_node EDITOR RW_IDEM "Select a live actor by ID or exact stage path."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE editor_ops
+  FUNC select_node
+  ARG path str "Actor ID or exact stage path"
+END
+
+TOOL clear_selection EDITOR RW_IDEM "Clear the bridge's Actor selection."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+END
+
+TOOL describe_class EDITOR RO "Describe an allowlisted Scene2D class and its properties."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE editor_ops
+  FUNC describe_class
+  ARG class_name str "Actor, Group, Image or Label"
+END
+
+TOOL execute_batch BATCH RW "Run Stage queries and Actor property edits as one transaction."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  IFACE batch_system
+  FUNC execute_batch
+  ARG commands list "Up to 64 objects with cmd and args. Supports reads, property setters and sibling order changes."
+END
+
+TOOL add_actor_action SCENE RW "Attach a native Scene2D action that advances through Stage.act."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG path str "Actor ID or exact stage path"
+  ARG action str "move_to, scale_to, rotate_to or fade_to"
+  ARG value Any "XY array for move_to or scale_to, degrees for rotate_to or alpha for fade_to"
+  ARG duration float "Action duration in seconds"
+END
+
+TOOL get_actor_actions SCENE RO "List actions currently attached to the actor."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG path str "Actor ID or exact stage path"
+END
+
+TOOL clear_actor_actions SCENE RW_IDEM "Remove all attached actions from a managed actor."
+  FORWARD
+  LEVEL ALWAYS
+  TAG scene_ready
+  ARG path str "Actor ID or exact stage path"
+END
