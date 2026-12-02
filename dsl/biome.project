@@ -3,3 +3,4 @@ CONSTRUCTS EXT ../../biome-game-engine-core-mcp/dsl/constructs AT f29fdb1f11b754
 
 GENERATE access logic generate --source {dir}/access.logic --contract {dir}/access.contract --out {dir}/generated --standalone --compact
 GENERATE catalog script --exec python3 {dir}/generate.py --native
+GENERATE py-params render {dir}/host-tools.biome pyparams {dir}/../server/src/libgdx_mcp/tools/catalog_params.py
