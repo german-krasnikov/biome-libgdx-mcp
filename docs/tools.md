@@ -70,6 +70,7 @@ Generated from the Biome TOOL definitions. The CLI lists the same tools with `li
 | `capture_scene_snapshot()` | SCENE | RO | Capture hierarchy and Actor properties for later comparison. | — |
 | `clear_actor_actions(path: string)` | SCENE | RW_IDEM | Remove all attached actions from a managed actor. | — |
 | `create_node(node_type: string, name: string, parent_path: string = "/")` | SCENE | RW | Add a managed Actor or Group to the live Stage. | scene_graph.create_node |
+| `create_world_primitive(name: string, primitive: string, size: any = null, parent_id: string = "")` | SCENE | RW | Create a managed native libGDX primitive. | — |
 | `delete_node(path: string)` | SCENE | DEL | Detach a managed actor from its parent Group. | scene_graph.delete_node |
 | `describe_node(path: string)` | SCENE | RO | Inspect an actor's hierarchy, properties and Stage attachment. | node_ops.describe |
 | `diff_scene_snapshot(snapshot: dict)` | SCENE | RO | Compare a captured snapshot with the live Stage. | — |
@@ -84,17 +85,37 @@ Generated from the Biome TOOL definitions. The CLI lists the same tools with `li
 | `get_scene_fingerprint()` | SCENE | RO | Hash the current stage snapshot. | — |
 | `get_scene_info()` | SCENE | RO | Read the active managed scene document path and dirty state. | — |
 | `get_scene_statistics()` | SCENE | RO | Count actors, groups, depth and runtime actor classes. | — |
-| `get_scene_tree(depth: int = -1)` | SCENE | RO | Read the live Stage root and Actor hierarchy. | scene_graph.get_tree |
+| `get_scene_tree(depth: int = -1, format: string = "json", root_id: string = "", max_nodes: int = -1, include_ids: bool = false)` | SCENE | RO | Read the live Stage root and Actor hierarchy. | scene_graph.get_tree |
 | `get_stage_focus()` | SCENE | RO | Read native Stage keyboard and scroll focus. | — |
+| `get_world_bounds(id: string)` | SCENE | RO | Calculate the axis-aligned world bounds of the object subtree. | — |
+| `get_world_material(id: string)` | SCENE | RO | Inspect native ModelInstance material slots. | — |
+| `get_world_scene_info()` | SCENE | RO | Read the managed scene path and unsaved change state. | — |
+| `get_world_transform(id: string, space: string = "local")` | SCENE | RO | Inspect a local or world 3D transform with its column-major matrix. | — |
+| `get_world_tree(format: string = "json", depth: int = -1, max_nodes: int = 250, root_id: string = "", include_ids: bool = false)` | SCENE | RO | List the live libGDX 3D hierarchy with parent IDs. | — |
 | `hit_test(point: list, touchable: bool = true)` | SCENE | RO | Hit-test a point through Stage.hit. | — |
+| `inspect_world_object(id: string)` | SCENE | RO | Inspect a native ModelInstance and its world hierarchy metadata. | — |
 | `instance_scene(path: string, parent_path: string = "/")` | SCENE | RW | Instantiate a managed Scene2D document as a Group inside the Stage. | scene_graph.instance_scene |
+| `list_world_cameras()` | SCENE | RO | List registered native perspective cameras. | — |
+| `list_world_lights()` | SCENE | RO | Inspect registered directional, point and spot lights. | — |
 | `open_scene(path: string)` | SCENE | RW | Replace managed Stage content with a project Scene2D document. | scene_graph.open_scene |
+| `open_world_scene(path: string)` | SCENE | RW | Open a managed 3D scene while retaining registered host objects. | — |
+| `pick_world_object(x: float, y: float, camera_id: string = "")` | SCENE | RO | Pick the closest world bounding box with a ray from top-left-origin screen pixels. | — |
+| `project_world_point(point: list, camera_id: string = "")` | SCENE | RO | Project a 3D point to top-left-origin pixels and depth in a registered camera viewport. | — |
+| `remove_world_object(id: string)` | SCENE | DEL | Remove a managed 3D object and its descendants. | — |
 | `rename_node(path: string, new_name: string)` | SCENE | RW_IDEM | Set an actor's name. | node_ops.rename |
+| `rename_world_object(id: string, name: string)` | SCENE | RW_IDEM | Rename a live 3D object by stable ID. | — |
 | `reparent_node(path: string, new_parent: string)` | SCENE | RW | Move a managed actor, retaining its local transform. | node_ops.reparent |
+| `reparent_world_object(id: string, parent_id: string = "", preserve_world: bool = true)` | SCENE | RW_IDEM | Move a 3D object to another parent while optionally preserving its world matrix. | — |
 | `resolve_node_path(path: string)` | SCENE | RO | Resolve a stage path to an actor ID. | — |
 | `save_scene(path: string = "")` | SCENE | RW_IDEM | Persist managed Stage content as a project Scene2D document. | scene_graph.save_scene |
+| `save_world_scene(path: string = "")` | SCENE | RW_IDEM | Save managed 3D primitives and their hierarchy to a project document. | — |
 | `set_node_visible(path: string, visible: bool)` | SCENE | RW_IDEM | Set an actor's own visibility. | — |
 | `set_node_z_index(path: string, index: int)` | SCENE | RW_IDEM | Set an actor's native position in sibling draw order. | — |
+| `set_world_camera(id: string, position: any = null, direction: any = null, up: any = null, fov: any = null, near: any = null, far: any = null)` | SCENE | RW_IDEM | Update a registered perspective camera and recalculate its matrices. | — |
+| `set_world_light(id: string, position: any = null, direction: any = null, color: any = null, intensity: any = null)` | SCENE | RW_IDEM | Update supported properties of a registered light. | — |
+| `set_world_material(id: string, color: list, slot: int = 0)` | SCENE | RW_IDEM | Set the diffuse color of a native ModelInstance material slot. | — |
+| `set_world_transform(id: string, space: string = "local", position: any = null, rotation: any = null, scale: any = null)` | SCENE | RW_IDEM | Set a local or world transform using XYZ position, Euler angles in degrees, and scale. | — |
+| `validate_world_scene(path: string)` | SCENE | RO | Validate a managed 3D scene document without opening it. | — |
 | `connect_signal(source: string, signal: string, target: string, method: string)` | SIGNALS | RW_IDEM | Install a Scene2D listener that invokes a registered application callback. | signal_system.connect_signal |
 | `disconnect_signal(source: string, signal: string, target: string, method: string)` | SIGNALS | RW_IDEM | Remove a registered Scene2D signal listener. | signal_system.disconnect_signal |
 | `emit_signal(node_path: string, signal: string)` | SIGNALS | RW | Fire a change or declared application signal through Scene2D. | — |

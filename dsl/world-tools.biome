@@ -1,0 +1,175 @@
+SURFACE tools
+
+TOOL get_world_tree SCENE RO "List the live libGDX 3D hierarchy with parent IDs."
+  FORWARD
+  LEVEL ALWAYS
+  TAG world_ready
+  ARG format str DEFAULT 'json' "json, compact text or a count summary"
+  ARG depth int DEFAULT -1 "Maximum depth from the selected root, or -1 for all"
+  ARG max_nodes int DEFAULT 250 "Maximum number of returned rows"
+  ARG root_id str DEFAULT '' "Object ID to start from, or empty for all roots"
+  ARG include_ids bool DEFAULT False "Include object IDs on compact text rows"
+END
+
+TOOL inspect_world_object SCENE RO "Inspect a native ModelInstance and its world hierarchy metadata."
+  FORWARD
+  LEVEL ALWAYS
+  TAG world_ready
+  ARG id str "Stable world ID"
+END
+
+TOOL create_world_primitive SCENE RW "Create a managed native libGDX primitive."
+  FORWARD
+  LEVEL ALWAYS
+  TAG world_ready
+  ARG name str "Object name"
+  ARG primitive str "box, sphere, cylinder, cone or group"
+  ARG size Any DEFAULT None "Positive dimensions along X, Y, Z. Null uses unit dimensions."
+  ARG parent_id str DEFAULT '' "Parent object ID or empty for a root object"
+END
+
+TOOL rename_world_object SCENE RW_IDEM "Rename a live 3D object by stable ID."
+  FORWARD
+  LEVEL ALWAYS
+  TAG world_ready
+  ARG id str "Stable world ID"
+  ARG name str "Object name"
+END
+
+TOOL remove_world_object SCENE DEL "Remove a managed 3D object and its descendants."
+  FORWARD
+  LEVEL ALWAYS
+  TAG world_ready
+  ARG id str "Stable world ID"
+END
+
+TOOL reparent_world_object SCENE RW_IDEM "Move a 3D object to another parent while optionally preserving its world matrix."
+  FORWARD
+  LEVEL ALWAYS
+  TAG world_ready
+  ARG id str "Stable world ID"
+  ARG parent_id str DEFAULT '' "Parent object ID or empty for a root object"
+  ARG preserve_world bool DEFAULT True "Preserve the complete affine world transform"
+END
+
+TOOL get_world_transform SCENE RO "Inspect a local or world 3D transform with its column-major matrix."
+  FORWARD
+  LEVEL ALWAYS
+  TAG world_ready
+  ARG id str "Stable world ID"
+  ARG space str DEFAULT 'local' "local or world"
+END
+
+TOOL set_world_transform SCENE RW_IDEM "Set a local or world transform using XYZ position, Euler angles in degrees, and scale."
+  FORWARD
+  LEVEL ALWAYS
+  TAG world_ready
+  ARG id str "Stable world ID"
+  ARG space str DEFAULT 'local' "local or world"
+  ARG position Any DEFAULT None "Three numeric components in X, Y, Z order"
+  ARG rotation Any DEFAULT None "Euler angles applied in X, Y, Z order, in degrees"
+  ARG scale Any DEFAULT None "Positive scale along X, Y, Z"
+END
+
+TOOL get_world_material SCENE RO "Inspect native ModelInstance material slots."
+  FORWARD
+  LEVEL ALWAYS
+  TAG world_ready
+  ARG id str "Stable world ID"
+END
+
+TOOL set_world_material SCENE RW_IDEM "Set the diffuse color of a native ModelInstance material slot."
+  FORWARD
+  LEVEL ALWAYS
+  TAG world_ready
+  ARG id str "Stable world ID"
+  ARG color list "Four RGBA channels in [0, 1]"
+  ARG slot int DEFAULT 0 "Zero-based ModelInstance material slot"
+END
+
+TOOL list_world_cameras SCENE RO "List registered native perspective cameras."
+  FORWARD
+  LEVEL ALWAYS
+  TAG world_ready
+END
+
+TOOL set_world_camera SCENE RW_IDEM "Update a registered perspective camera and recalculate its matrices."
+  FORWARD
+  LEVEL ALWAYS
+  TAG world_ready
+  ARG id str "Stable world ID"
+  ARG position Any DEFAULT None "Three numeric components in X, Y, Z order"
+  ARG direction Any DEFAULT None "Three numeric components in X, Y, Z order"
+  ARG up Any DEFAULT None "Three numeric components in X, Y, Z order"
+  ARG fov Any DEFAULT None "Vertical field of view in degrees"
+  ARG near Any DEFAULT None "Positive near clip distance"
+  ARG far Any DEFAULT None "Far clip distance greater than near"
+END
+
+TOOL list_world_lights SCENE RO "Inspect registered directional, point and spot lights."
+  FORWARD
+  LEVEL ALWAYS
+  TAG world_ready
+END
+
+TOOL set_world_light SCENE RW_IDEM "Update supported properties of a registered light."
+  FORWARD
+  LEVEL ALWAYS
+  TAG world_ready
+  ARG id str "Stable world ID"
+  ARG position Any DEFAULT None "Three numeric components in X, Y, Z order"
+  ARG direction Any DEFAULT None "Three numeric components in X, Y, Z order"
+  ARG color Any DEFAULT None "Four RGBA channels in [0, 1]"
+  ARG intensity Any DEFAULT None "Nonnegative point or spot light intensity"
+END
+
+TOOL get_world_bounds SCENE RO "Calculate the axis-aligned world bounds of the object subtree."
+  FORWARD
+  LEVEL ALWAYS
+  TAG world_ready
+  ARG id str "Stable world ID"
+END
+
+TOOL project_world_point SCENE RO "Project a 3D point to top-left-origin pixels and depth in a registered camera viewport."
+  FORWARD
+  LEVEL ALWAYS
+  TAG world_ready
+  ARG point list "Three numeric components in X, Y, Z order"
+  ARG camera_id str DEFAULT '' "Camera ID or empty for the active render camera"
+END
+
+TOOL pick_world_object SCENE RO "Pick the closest world bounding box with a ray from top-left-origin screen pixels."
+  FORWARD
+  LEVEL ALWAYS
+  TAG world_ready
+  ARG x float "Screen X in pixels"
+  ARG y float "Screen Y in pixels"
+  ARG camera_id str DEFAULT '' "Camera ID or empty for the active render camera"
+END
+
+TOOL get_world_scene_info SCENE RO "Read the managed scene path and unsaved change state."
+  FORWARD
+  LEVEL ALWAYS
+  TAG world_ready
+END
+
+TOOL validate_world_scene SCENE RO "Validate a managed 3D scene document without opening it."
+  FORWARD
+  LEVEL ALWAYS
+  TAG world_ready
+  ARG path str "Project-relative .scene3d.json path"
+END
+
+TOOL save_world_scene SCENE RW_IDEM "Save managed 3D primitives and their hierarchy to a project document."
+  FORWARD
+  LEVEL ALWAYS
+  TAG world_ready
+  ARG path str DEFAULT '' "Project-relative .scene3d.json path or empty for active path"
+END
+
+TOOL open_world_scene SCENE RW "Open a managed 3D scene while retaining registered host objects."
+  FORWARD
+  LEVEL ALWAYS
+  TAG world_ready
+  ARG path str "Project-relative .scene3d.json path"
+END

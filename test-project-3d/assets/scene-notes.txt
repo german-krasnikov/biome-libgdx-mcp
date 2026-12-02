@@ -1,0 +1,1 @@
+A standalone 3D scene with a floor, an articulated tower, two cameras, and two lights.

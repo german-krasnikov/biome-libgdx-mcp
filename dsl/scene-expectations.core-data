@@ -1,4 +1,4 @@
-TOOL {id: get_scene_tree effect: RO args: [{name: depth type: int default: -1}]}
+TOOL {id: get_scene_tree effect: RO args: [{name: depth type: int default: -1} {name: format type: string default: "json"} {name: root_id type: string default: ""} {name: max_nodes type: int default: -1} {name: include_ids type: bool default: false}]}
 TOOL {id: find_nodes effect: RO args: [{name: pattern type: string}]}
 TOOL {id: create_node effect: RW args: [{name: node_type type: string} {name: name type: string} {name: parent_path type: string default: "/"}]}
 TOOL {id: delete_node effect: DEL args: [{name: path type: string}]}

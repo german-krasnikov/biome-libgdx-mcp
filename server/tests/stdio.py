@@ -12,7 +12,7 @@ from mcp.types import CallToolResult
 async def tool_session(environment: dict[str, str]):
     params = StdioServerParameters(
         command=str(Path(sys.executable).with_name("libgdx-mcp")),
-        args=["serve"],
+        args=["serve", "--profile", "full"],
         env={**os.environ, **environment},
     )
     async with (

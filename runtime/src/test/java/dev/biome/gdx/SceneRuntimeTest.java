@@ -24,16 +24,7 @@ final class SceneRuntimeTest {
     @Test
     void structuralEditsRefuseNativeRemovalCallbacksBeforeChangingHierarchy() throws Exception {
         Graphics previous = Gdx.graphics;
-        Gdx.graphics = (Graphics) Proxy.newProxyInstance(Graphics.class.getClassLoader(),
-                new Class<?>[]{Graphics.class}, (proxy, method, args) -> 100);
-        Viewport viewport = new Viewport() {
-            @Override public void update(int width, int height, boolean center) {
-                setScreenBounds(0, 0, width, height);
-            }
-        };
-        Batch batch = (Batch) Proxy.newProxyInstance(Batch.class.getClassLoader(),
-                new Class<?>[]{Batch.class}, (proxy, method, args) -> null);
-        Stage stage = new Stage(viewport, batch);
+        Stage stage = makeStage();
         try {
             var scene = new SceneDomain(stage, project, new ToolCatalog(project));
             var tools = new HashMap<String, Operation>();
@@ -61,6 +52,53 @@ final class SceneRuntimeTest {
             stage.dispose();
             Gdx.graphics = previous;
         }
+    }
+
+    @Test
+    void fullJsonKeepsDeepAndWideLegacyTreesWhilePlainTextHonorsItsBudget() throws Exception {
+        Graphics previous = Gdx.graphics;
+        Stage stage = makeStage();
+        try {
+            var tools = new HashMap<String, Operation>();
+            new SceneDomain(stage, project, new ToolCatalog(project)).register(tools);
+            var parent = stage.getRoot();
+            for (int i = 0; i < 68; i++) {
+                var nested = new com.badlogic.gdx.scenes.scene2d.Group();
+                nested.setName("level" + i);
+                parent.addActor(nested);
+                parent = nested;
+            }
+            for (int i = 0; i < 1005; i++) {
+                var actor = new Actor();
+                actor.setName("row" + i);
+                stage.addActor(actor);
+            }
+            var json = invoke(tools, "get_scene_tree", "{}");
+            assertFalse(json.has("truncated"));
+            var node = json.getAsJsonObject("root");
+            assertEquals(1006, node.getAsJsonArray("children").size());
+            for (int i = 0; i < 68; i++) node = node.getAsJsonArray("children").get(0).getAsJsonObject();
+            assertEquals("level67", node.get("name").getAsString());
+            var text = invoke(tools, "get_scene_tree", "{\"format\":\"text\",\"max_nodes\":10}");
+            assertTrue(text.get("truncated").getAsBoolean());
+            assertEquals(10, text.get("count").getAsInt());
+        } finally {
+            stage.dispose();
+            Gdx.graphics = previous;
+        }
+    }
+
+    private static Stage makeStage() {
+        Gdx.graphics = (Graphics) Proxy.newProxyInstance(Graphics.class.getClassLoader(),
+                new Class<?>[]{Graphics.class}, (proxy, method, args) -> 100);
+        Viewport viewport = new Viewport() {
+            @Override public void update(int width, int height, boolean center) {
+                setScreenBounds(0, 0, width, height);
+            }
+        };
+        Batch batch = (Batch) Proxy.newProxyInstance(Batch.class.getClassLoader(),
+                new Class<?>[]{Batch.class}, (proxy, method, args) -> null);
+        return new Stage(viewport, batch);
     }
 
     private static JsonObject invoke(HashMap<String, Operation> tools, String tool, String json) throws Exception {

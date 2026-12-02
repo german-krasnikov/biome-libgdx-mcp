@@ -12,19 +12,21 @@
     "dsl/media-tools.biome": "sha256:08c503b91d52629f91ad26483c2c262a4d30eff24c48c20c4b98d2ecceb09138",
     "dsl/project.lock": "sha256:b13ee53598750e958d332eb1e8fc65b2d6774cbc005aea4df021f4e1229e205d",
     "dsl/read-interface-bindings.mjs": "sha256:3e74d4747c307f2daecd99cf5bb3467a41736993a2c20b7e878fcf6a6cb7b147",
-    "dsl/scene-expectations.core-data": "sha256:db4d6b7b905b6c6beb52cbffa3d31cb5fc98396a7c69b8ca5701b1f597bcb41b",
-    "dsl/scene-tools.biome": "sha256:3b75b025e86b085201d1c1a1edd3dab08c6d674b56458b3213c66018887e2521",
+    "dsl/scene-expectations.core-data": "sha256:79cfdde0828b48c37f47dfffc0eb45f5bc4108104ffc5b8d877a70f46b701ec9",
+    "dsl/scene-tools.biome": "sha256:3aef7a70ee83f80dae042c93d8373aa24574d9464a224ceb10c547a71be5338f",
     "dsl/settings-expectations.core-data": "sha256:0155a7b10f341bd595023c14828561a63ca13fd0b8bb8c90afdd1c3e76072fe2",
-    "dsl/settings-tools.biome": "sha256:88acf0e6a01e09a5e0a32aca352fcb8ff0964acc6494585dff9804e06bb211a7"
+    "dsl/settings-tools.biome": "sha256:88acf0e6a01e09a5e0a32aca352fcb8ff0964acc6494585dff9804e06bb211a7",
+    "dsl/world-expectations.core-data": "sha256:8b23d0630a7d03aa7bb63b3a3588b79ef9f2b40972231a009f907cb65a07ae22",
+    "dsl/world-tools.biome": "sha256:bccbd428b83bdadad2ad62973cb9c4fd3a8768913bb6a5aa3d6a7313b0d2093e"
   },
   "targets": {
-    "docs/tools.md": "sha256:70f139e52521fd55348f0eafe46f962fee0ec4d527074dbef1b5a3abaec8c514",
+    "docs/tools.md": "sha256:99444f69f227b6d37c4eac1393f702bf82057fb9137db766b629fdade34ce09b",
     "dsl/generated/access.d.mts": "sha256:9d750f291044cfe11a9472fe808418690caec1299ee65df5791b45218b7716c2",
     "dsl/generated/access.inputs.json": "sha256:d3009612532ea6f309e372396f3fc2c75e6fa370152fda50f776b1c4370ff1a2",
     "dsl/generated/access.mjs": "sha256:8b5b34f392a78a2bc23689fcb0ea83edc5c6890d9c339c9ab346a975eeec2aa3",
     "runtime/src/main/resources/dev/biome/gdx/access-allow.json": "sha256:b1a8070e538ecc1bb72e878554f8132bedca645150fb2ade4309970d7ac5397a",
-    "runtime/src/main/resources/dev/biome/gdx/tool-specs.json": "sha256:382933cb1f3cd38ba22bacc854aab62bb784f180a03d5839090ff8d3c0ce5830",
-    "server/src/libgdx_mcp/tools/_generated_catalog.py": "sha256:73a5d4c7c6536f9c1ce1302d8340713efb73e58118e1627061bfc5cff1452fe9",
-    "server/src/libgdx_mcp/tools/_generated_server.py": "sha256:294565bc6b0c6bf83ddb6c7bf7022d4ef3f0cdecb7d446428360a2cb154c9748"
+    "runtime/src/main/resources/dev/biome/gdx/tool-specs.json": "sha256:887dc808d6cdae76744e37c5855dd57bc0e779ade61431d82898b2bfe4c3cb75",
+    "server/src/libgdx_mcp/tools/_generated_catalog.py": "sha256:03c780f229ff47c4d428e83df67c7a3b34064a1d61fd0ab6b440e6404689ee36",
+    "server/src/libgdx_mcp/tools/_generated_server.py": "sha256:fe9bcaddcd6008e541700c338dfe640f4f3df45b90c8be41230267b2dbf25770"
   }
 }

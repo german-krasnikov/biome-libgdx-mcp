@@ -25,10 +25,11 @@ IDENTITY = ROOT / "runtime/build/generated/identity/dev/biome/gdx/build-id.txt"
 
 
 @asynccontextmanager
-async def desktop(directory: Path, *, prepare: bool = True) -> AsyncIterator[LibGdxBridge]:
+async def desktop(directory: Path, *, prepare: bool = True, fixture: Path = FIXTURE,
+                  main_class: str = "dev.biome.gdx.fixture.DesktopFixture") -> AsyncIterator[LibGdxBridge]:
     if prepare:
         for source in ("assets", "src"):
-            shutil.copytree(FIXTURE / source, directory / source)
+            shutil.copytree(fixture / source, directory / source)
     jdk = os.environ.get("JAVA_HOME")
     executable = str(Path(jdk) / "bin" / "java") if jdk else shutil.which("java")
     if not executable:
@@ -36,8 +37,7 @@ async def desktop(directory: Path, *, prepare: bool = True) -> AsyncIterator[Lib
     command = [executable, "-Djava.awt.headless=true"]
     if sys.platform == "darwin":
         command.append("-XstartOnFirstThread")
-    command.extend(["-cp", str(FIXTURE / "build/install/test-project/lib/*"),
-                    "dev.biome.gdx.fixture.DesktopFixture"])
+    command.extend(["-cp", str(fixture / "build/install" / fixture.name / "lib/*"), main_class])
     expected = IDENTITY.read_text().strip()
     os.environ["LIBGDX_MCP_EXPECTED_BUILD_ID"] = expected
     os.environ.pop("LIBGDX_MCP_PORT", None)
@@ -80,7 +80,7 @@ async def client(lane, directory, bridge):
         ) or shutil.which("libgdx-mcp")
         if not launcher:
             raise RuntimeError("Install the libgdx-mcp CLI before running stdio checks")
-        params = StdioServerParameters(command=launcher, args=["serve"], env={
+        params = StdioServerParameters(command=launcher, args=["serve", "--profile", "full"], env={
             **os.environ, "LIBGDX_MCP_PROJECT_PATH": str(directory), "LIBGDX_MCP_PORT": "",
         })
         async with stdio_client(params) as (read, write), ClientSession(read, write, read_timeout_seconds=90) as session:
@@ -135,8 +135,9 @@ async def exercise_lane(lane):
 
             for scenario in (exercise_settings, exercise_host, exercise_media, exercise_scene):
                 await scenario(call)
-            assert covered == set(TOOL_SPECS), f"Missing successful calls: {sorted(TOOL_SPECS.keys() - covered)}"
-            print(f"{lane}: {len(covered)}/{len(TOOL_SPECS)} successful tools", flush=True)
+            expected = {name for name, spec in TOOL_SPECS.items() if "world_ready" not in spec["tags"]}
+            assert covered == expected, f"Missing successful calls: {sorted(expected - covered)}"
+            print(f"{lane}: {len(covered)}/{len(expected)} Stage fixture tools", flush=True)
 
 
 async def main():

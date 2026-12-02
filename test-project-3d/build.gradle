@@ -1,0 +1,21 @@
+plugins {
+    id 'application'
+}
+
+dependencies {
+    implementation project(':runtime')
+    implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:${rootProject.gdxVersion}"
+    runtimeOnly "com.badlogicgames.gdx:gdx-platform:${rootProject.gdxVersion}:natives-desktop"
+}
+
+application {
+    mainClass = 'dev.biome.gdx.fixture3d.DesktopWorldFixture'
+    applicationDefaultJvmArgs = ['-Djava.awt.headless=true']
+    if (System.getProperty('os.name').startsWith('Mac')) {
+        applicationDefaultJvmArgs += '-XstartOnFirstThread'
+    }
+}
+
+tasks.named('run', JavaExec) {
+    workingDir = projectDir
+}

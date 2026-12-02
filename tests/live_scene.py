@@ -23,6 +23,19 @@ async def exercise(call):
     assert (await call("get_scene_tree", depth=0))["root"]["children"] == []
     marker = await call("describe_node", path="/world/marker")
     assert marker["class_name"] == "com.badlogic.gdx.scenes.scene2d.ui.Image"
+    compact = await call("get_scene_tree", format="text", root_id="/world", max_nodes=2)
+    assert compact["count"] == 2 and compact["truncated"]
+    assert compact["text"].splitlines() == ['"world" (Group)', '  "title" (Label)', "… (truncated)"]
+    focused = await call("get_scene_tree", format="text", root_id=marker["id"], include_ids=True)
+    assert focused["count"] == 1 and not focused["truncated"]
+    assert focused["text"] == f'"marker" (Image) [{marker["id"]}]'
+    summary = await call("get_scene_tree", format="summary", root_id="/world", depth=0)
+    assert summary["count"] == 1 and summary["child_count"] == 3 and summary["truncated"]
+    assert "text" not in summary
+    subtree = await call("get_scene_tree", root_id="/world", max_nodes=1)
+    assert subtree["truncated"] and subtree["root"]["children"] == []
+    await expect_error(call, "get_scene_tree", "max_nodes", max_nodes=0)
+    await expect_error(call, "get_scene_tree", "format", format="invalid")
     assert (await call("get_node_properties", path=marker["id"]))["properties"]["size"] == [128, 128]
     assert (await call("get_node_ancestors", path=marker["id"]))["nodes"][0]["path"] == "/world"
     assert "/world/marker" in {node["path"] for node in (await call("get_node_children", path="/world"))["nodes"]}

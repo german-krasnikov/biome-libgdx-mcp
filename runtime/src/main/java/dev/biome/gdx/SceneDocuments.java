@@ -36,17 +36,26 @@ final class SceneDocuments {
     private static final Gson PRETTY_JSON = new GsonBuilder().serializeNulls().setPrettyPrinting().create();
     private static final String SCHEMA = "biome.scene2d";
     private static final String SUFFIX = ".scene2d.json";
-    private static final int MAX_BYTES = 1_048_576;
+    private static final int MIB = 1_048_576;
     static final int MAX_NODES = 4096;
     static final int MAX_DEPTH = 64;
     private static final Set<String> DOCUMENT_FIELDS = Set.of("format", "version", "actors");
     private static final Set<String> NODE_FIELDS = Set.of("type", "properties", "children");
     private final Path projectRoot;
+    private final String suffix;
+    private final int maxMib;
 
     record LoadedScene(List<Actor> actors, String revision) {}
+    record LoadedDocument(JsonObject document, String revision) {}
 
     SceneDocuments(Path projectRoot) {
+        this(projectRoot, SUFFIX, 1);
+    }
+
+    SceneDocuments(Path projectRoot, String suffix, int maxMib) {
         this.projectRoot = projectRoot.toAbsolutePath().normalize();
+        this.suffix = suffix;
+        this.maxMib = maxMib;
     }
 
     boolean referenceAvailable(String location) {
@@ -62,8 +71,8 @@ final class SceneDocuments {
     }
 
     private Path resolve(String location, boolean scene) {
-        if (location.isBlank() || location.contains("\\") || (scene && !location.endsWith(SUFFIX))) {
-            throw new IllegalArgumentException("Expected a project-relative " + (scene ? SUFFIX + " path" : "asset path"));
+        if (location.isBlank() || location.contains("\\") || (scene && !location.endsWith(suffix))) {
+            throw new IllegalArgumentException("Expected a project-relative " + (scene ? suffix + " path" : "asset path"));
         }
         Path relative = Path.of(location);
         if (relative.getRoot() != null) throw new IllegalArgumentException("Expected a project-relative path");
@@ -91,16 +100,8 @@ final class SceneDocuments {
     }
 
     LoadedScene read(String path) throws IOException {
-        Path file = resolve(path, true);
-        if (!Files.isRegularFile(file, LinkOption.NOFOLLOW_LINKS)) throw new IllegalArgumentException("Scene document does not exist: " + path);
-        byte[] bytes = readBytes(file);
-        JsonObject document;
-        try {
-            String content = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString();
-            document = JSON.fromJson(content, JsonObject.class);
-        } catch (CharacterCodingException | JsonParseException invalid) {
-            throw new IllegalArgumentException("Expected a UTF-8 JSON Scene2D document", invalid);
-        }
+        LoadedDocument loaded = readDocument(path);
+        JsonObject document = loaded.document();
         if (document == null || !document.keySet().equals(DOCUMENT_FIELDS)
                 || !SCHEMA.equals(string(document.get("format"))) || integer(document.get("version")) != 1
                 || !document.get("actors").isJsonArray()) throw new IllegalArgumentException("Expected version 1 Scene2D document");
@@ -109,13 +110,27 @@ final class SceneDocuments {
         for (JsonElement node : document.getAsJsonArray("actors")) {
             actors.add(decode(object(node), 0, count));
         }
-        return new LoadedScene(actors, revision(bytes));
+        return new LoadedScene(actors, loaded.revision());
     }
 
-    private static byte[] readBytes(Path file) throws IOException {
+    LoadedDocument readDocument(String path) throws IOException {
+        Path file = resolve(path, true);
+        if (!Files.isRegularFile(file, LinkOption.NOFOLLOW_LINKS)) throw new IllegalArgumentException("Scene document does not exist: " + path);
+        byte[] bytes = readBytes(file);
+        JsonObject document;
+        try {
+            String content = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString();
+            document = JSON.fromJson(content, JsonObject.class);
+        } catch (CharacterCodingException | JsonParseException invalid) {
+            throw new IllegalArgumentException("Expected a UTF-8 JSON scene document", invalid);
+        }
+        return new LoadedDocument(document, revision(bytes));
+    }
+
+    private byte[] readBytes(Path file) throws IOException {
         try (InputStream input = Files.newInputStream(file, LinkOption.NOFOLLOW_LINKS)) {
-            byte[] bytes = input.readNBytes(MAX_BYTES + 1);
-            if (bytes.length > MAX_BYTES) throw new IllegalArgumentException("Scene document exceeds 1 MiB");
+            byte[] bytes = input.readNBytes((maxMib * MIB) + 1);
+            if (bytes.length > (maxMib * MIB)) throw new IllegalArgumentException("Scene document exceeds " + maxMib + " MiB");
             return bytes;
         }
     }
@@ -126,8 +141,8 @@ final class SceneDocuments {
             throw new IllegalArgumentException("Scene document parent directory must exist");
         }
         byte[] bytes = (PRETTY_JSON.toJson(document) + "\n").getBytes(StandardCharsets.UTF_8);
-        if (bytes.length > MAX_BYTES) throw new IllegalArgumentException("Scene document exceeds 1 MiB");
-        Path temporary = Files.createTempFile(target.getParent(), ".scene2d-", ".tmp");
+        if (bytes.length > (maxMib * MIB)) throw new IllegalArgumentException("Scene document exceeds " + maxMib + " MiB");
+        Path temporary = Files.createTempFile(target.getParent(), suffix + "-", ".tmp");
         try {
             Files.write(temporary, bytes);
             if (expectedRevision == null) {
@@ -147,7 +162,7 @@ final class SceneDocuments {
         }
     }
 
-    private static void requireRevision(Path target, String expected) throws IOException {
+    private void requireRevision(Path target, String expected) throws IOException {
         if (Files.isRegularFile(target, LinkOption.NOFOLLOW_LINKS)) {
             try {
                 if (revision(readBytes(target)).equals(expected)) return;

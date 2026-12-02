@@ -1,2 +1,2 @@
 rootProject.name = 'biome-libgdx-mcp'
-include 'runtime', 'test-project'
+include 'runtime', 'test-project', 'test-project-3d'

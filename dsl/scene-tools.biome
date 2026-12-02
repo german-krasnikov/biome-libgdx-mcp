@@ -6,7 +6,11 @@ TOOL get_scene_tree SCENE RO "Read the live Stage root and Actor hierarchy."
   TAG scene_ready
   IFACE scene_graph
   FUNC get_tree
-  ARG depth int DEFAULT -1 "Maximum depth from this actor, or -1 for all"
+  ARG depth int DEFAULT -1 "Maximum depth from the selected root, or -1 for up to 64 levels"
+  ARG format str DEFAULT 'json' "json for structured actors, text for an indented tree, summary for counts and truncation"
+  ARG root_id str DEFAULT '' "Stable actor ID or Stage path, or empty for the Stage root"
+  ARG max_nodes int DEFAULT -1 "Maximum rows (1-1000), or -1 for the format default"
+  ARG include_ids bool DEFAULT False "Include stable actor IDs in the compact text"
 END
 
 TOOL find_nodes SCENE RO "Find Stage actors whose names match a glob."

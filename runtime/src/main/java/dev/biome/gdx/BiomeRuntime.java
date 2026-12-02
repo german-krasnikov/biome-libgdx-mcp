@@ -52,6 +52,7 @@ public final class BiomeRuntime implements AutoCloseable {
     private final Application app;
     private final Thread renderThread = Thread.currentThread();
     private final Map<String, Operation> routes;
+    private final boolean worldReady;
     private final String generation = UUID.randomUUID().toString();
     private final byte[] token = new SecureRandom().generateSeed(32);
     private final ServerSocket server = new ServerSocket();
@@ -66,15 +67,28 @@ public final class BiomeRuntime implements AutoCloseable {
 
     public static BiomeRuntime start(Path project, Map<String, Operation> operations, ToolCatalog catalog)
             throws IOException {
-        return new BiomeRuntime(project, operations, catalog);
+        return start(project, operations, catalog, null);
     }
 
-    private BiomeRuntime(Path project, Map<String, Operation> operations, ToolCatalog catalog) throws IOException {
+    /** Bind a native 3D world that the application renders and closes on this thread. */
+    public static BiomeRuntime start(Path project, Map<String, Operation> operations, ToolCatalog catalog,
+                                     WorldDomain world) throws IOException {
+        return new BiomeRuntime(project, operations, catalog, world);
+    }
+
+    private BiomeRuntime(Path project, Map<String, Operation> operations, ToolCatalog catalog,
+                         WorldDomain world) throws IOException {
         this.project = project.toRealPath();
         this.catalog = catalog;
+        this.worldReady = world != null;
         this.app = Gdx.app;
         if (app == null) throw new IllegalStateException("Start Biome from the application's create callback");
         var bound = new HashMap<>(operations);
+        WorldDomain.operations(world).forEach((name, operation) -> {
+            if (bound.putIfAbsent(name, operation) != null && world != null) {
+                throw new IllegalArgumentException("Duplicate world operation " + name);
+            }
+        });
         catalog.register(bound);
         bound.put("get_mcp_port", args -> {
             var ports = new JsonObject();
@@ -324,6 +338,7 @@ public final class BiomeRuntime implements AutoCloseable {
         status.addProperty("engine_version", Version.VERSION);
         status.addProperty("build_id", ToolCatalog.buildId());
         status.addProperty("stage_ready", !closed.get());
+        status.addProperty("world_ready", worldReady && !closed.get());
         if (detailed) {
             status.addProperty("state", state());
             status.addProperty("port", port());
@@ -331,12 +346,12 @@ public final class BiomeRuntime implements AutoCloseable {
         return status;
     }
 
-    /** Dispatch queued operations before the application updates and draws its Stage. */
+    /** Dispatch queued operations before the application updates and draws. */
     public void beforeRender() {
         drain(beforeDraw);
     }
 
-    /** Dispatch framebuffer reads after Stage.draw and before swapping buffers. */
+    /** Dispatch framebuffer reads after rendering and before swapping buffers. */
     public void afterRender() {
         drain(afterDraw);
     }

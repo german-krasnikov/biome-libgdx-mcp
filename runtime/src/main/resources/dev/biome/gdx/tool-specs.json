@@ -1206,6 +1206,26 @@
         "type": "int",
         "required": false,
         "default": -1
+      },
+      "format": {
+        "type": "string",
+        "required": false,
+        "default": "json"
+      },
+      "root_id": {
+        "type": "string",
+        "required": false,
+        "default": ""
+      },
+      "max_nodes": {
+        "type": "int",
+        "required": false,
+        "default": -1
+      },
+      "include_ids": {
+        "type": "bool",
+        "required": false,
+        "default": false
       }
     },
     "contract": "scene_graph.get_tree"
@@ -2180,6 +2200,454 @@
     "summary": "Inspect the DSL contract for a tool by its public name.",
     "args": {
       "tool_name": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "get_world_tree": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "world_ready"
+    ],
+    "summary": "List the live libGDX 3D hierarchy with parent IDs.",
+    "args": {
+      "format": {
+        "type": "string",
+        "required": false,
+        "default": "json"
+      },
+      "depth": {
+        "type": "int",
+        "required": false,
+        "default": -1
+      },
+      "max_nodes": {
+        "type": "int",
+        "required": false,
+        "default": 250
+      },
+      "root_id": {
+        "type": "string",
+        "required": false,
+        "default": ""
+      },
+      "include_ids": {
+        "type": "bool",
+        "required": false,
+        "default": false
+      }
+    },
+    "contract": null
+  },
+  "inspect_world_object": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "world_ready"
+    ],
+    "summary": "Inspect a native ModelInstance and its world hierarchy metadata.",
+    "args": {
+      "id": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "create_world_primitive": {
+    "category": "SCENE",
+    "effect": "RW",
+    "tags": [
+      "world_ready"
+    ],
+    "summary": "Create a managed native libGDX primitive.",
+    "args": {
+      "name": {
+        "type": "string",
+        "required": true
+      },
+      "primitive": {
+        "type": "string",
+        "required": true
+      },
+      "size": {
+        "type": "any",
+        "required": false,
+        "default": null
+      },
+      "parent_id": {
+        "type": "string",
+        "required": false,
+        "default": ""
+      }
+    },
+    "contract": null
+  },
+  "rename_world_object": {
+    "category": "SCENE",
+    "effect": "RW_IDEM",
+    "tags": [
+      "world_ready"
+    ],
+    "summary": "Rename a live 3D object by stable ID.",
+    "args": {
+      "id": {
+        "type": "string",
+        "required": true
+      },
+      "name": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "remove_world_object": {
+    "category": "SCENE",
+    "effect": "DEL",
+    "tags": [
+      "world_ready"
+    ],
+    "summary": "Remove a managed 3D object and its descendants.",
+    "args": {
+      "id": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "reparent_world_object": {
+    "category": "SCENE",
+    "effect": "RW_IDEM",
+    "tags": [
+      "world_ready"
+    ],
+    "summary": "Move a 3D object to another parent while optionally preserving its world matrix.",
+    "args": {
+      "id": {
+        "type": "string",
+        "required": true
+      },
+      "parent_id": {
+        "type": "string",
+        "required": false,
+        "default": ""
+      },
+      "preserve_world": {
+        "type": "bool",
+        "required": false,
+        "default": true
+      }
+    },
+    "contract": null
+  },
+  "get_world_transform": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "world_ready"
+    ],
+    "summary": "Inspect a local or world 3D transform with its column-major matrix.",
+    "args": {
+      "id": {
+        "type": "string",
+        "required": true
+      },
+      "space": {
+        "type": "string",
+        "required": false,
+        "default": "local"
+      }
+    },
+    "contract": null
+  },
+  "set_world_transform": {
+    "category": "SCENE",
+    "effect": "RW_IDEM",
+    "tags": [
+      "world_ready"
+    ],
+    "summary": "Set a local or world transform using XYZ position, Euler angles in degrees, and scale.",
+    "args": {
+      "id": {
+        "type": "string",
+        "required": true
+      },
+      "space": {
+        "type": "string",
+        "required": false,
+        "default": "local"
+      },
+      "position": {
+        "type": "any",
+        "required": false,
+        "default": null
+      },
+      "rotation": {
+        "type": "any",
+        "required": false,
+        "default": null
+      },
+      "scale": {
+        "type": "any",
+        "required": false,
+        "default": null
+      }
+    },
+    "contract": null
+  },
+  "get_world_material": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "world_ready"
+    ],
+    "summary": "Inspect native ModelInstance material slots.",
+    "args": {
+      "id": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "set_world_material": {
+    "category": "SCENE",
+    "effect": "RW_IDEM",
+    "tags": [
+      "world_ready"
+    ],
+    "summary": "Set the diffuse color of a native ModelInstance material slot.",
+    "args": {
+      "id": {
+        "type": "string",
+        "required": true
+      },
+      "color": {
+        "type": "list",
+        "required": true
+      },
+      "slot": {
+        "type": "int",
+        "required": false,
+        "default": 0
+      }
+    },
+    "contract": null
+  },
+  "list_world_cameras": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "world_ready"
+    ],
+    "summary": "List registered native perspective cameras.",
+    "args": {},
+    "contract": null
+  },
+  "set_world_camera": {
+    "category": "SCENE",
+    "effect": "RW_IDEM",
+    "tags": [
+      "world_ready"
+    ],
+    "summary": "Update a registered perspective camera and recalculate its matrices.",
+    "args": {
+      "id": {
+        "type": "string",
+        "required": true
+      },
+      "position": {
+        "type": "any",
+        "required": false,
+        "default": null
+      },
+      "direction": {
+        "type": "any",
+        "required": false,
+        "default": null
+      },
+      "up": {
+        "type": "any",
+        "required": false,
+        "default": null
+      },
+      "fov": {
+        "type": "any",
+        "required": false,
+        "default": null
+      },
+      "near": {
+        "type": "any",
+        "required": false,
+        "default": null
+      },
+      "far": {
+        "type": "any",
+        "required": false,
+        "default": null
+      }
+    },
+    "contract": null
+  },
+  "list_world_lights": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "world_ready"
+    ],
+    "summary": "Inspect registered directional, point and spot lights.",
+    "args": {},
+    "contract": null
+  },
+  "set_world_light": {
+    "category": "SCENE",
+    "effect": "RW_IDEM",
+    "tags": [
+      "world_ready"
+    ],
+    "summary": "Update supported properties of a registered light.",
+    "args": {
+      "id": {
+        "type": "string",
+        "required": true
+      },
+      "position": {
+        "type": "any",
+        "required": false,
+        "default": null
+      },
+      "direction": {
+        "type": "any",
+        "required": false,
+        "default": null
+      },
+      "color": {
+        "type": "any",
+        "required": false,
+        "default": null
+      },
+      "intensity": {
+        "type": "any",
+        "required": false,
+        "default": null
+      }
+    },
+    "contract": null
+  },
+  "get_world_bounds": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "world_ready"
+    ],
+    "summary": "Calculate the axis-aligned world bounds of the object subtree.",
+    "args": {
+      "id": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "project_world_point": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "world_ready"
+    ],
+    "summary": "Project a 3D point to top-left-origin pixels and depth in a registered camera viewport.",
+    "args": {
+      "point": {
+        "type": "list",
+        "required": true
+      },
+      "camera_id": {
+        "type": "string",
+        "required": false,
+        "default": ""
+      }
+    },
+    "contract": null
+  },
+  "pick_world_object": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "world_ready"
+    ],
+    "summary": "Pick the closest world bounding box with a ray from top-left-origin screen pixels.",
+    "args": {
+      "x": {
+        "type": "float",
+        "required": true
+      },
+      "y": {
+        "type": "float",
+        "required": true
+      },
+      "camera_id": {
+        "type": "string",
+        "required": false,
+        "default": ""
+      }
+    },
+    "contract": null
+  },
+  "get_world_scene_info": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "world_ready"
+    ],
+    "summary": "Read the managed scene path and unsaved change state.",
+    "args": {},
+    "contract": null
+  },
+  "validate_world_scene": {
+    "category": "SCENE",
+    "effect": "RO",
+    "tags": [
+      "world_ready"
+    ],
+    "summary": "Validate a managed 3D scene document without opening it.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "contract": null
+  },
+  "save_world_scene": {
+    "category": "SCENE",
+    "effect": "RW_IDEM",
+    "tags": [
+      "world_ready"
+    ],
+    "summary": "Save managed 3D primitives and their hierarchy to a project document.",
+    "args": {
+      "path": {
+        "type": "string",
+        "required": false,
+        "default": ""
+      }
+    },
+    "contract": null
+  },
+  "open_world_scene": {
+    "category": "SCENE",
+    "effect": "RW",
+    "tags": [
+      "world_ready"
+    ],
+    "summary": "Open a managed 3D scene while retaining registered host objects.",
+    "args": {
+      "path": {
         "type": "string",
         "required": true
       }

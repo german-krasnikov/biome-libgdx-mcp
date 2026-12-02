@@ -861,8 +861,8 @@ def register_scene(mcp, bridge) -> None:
             openWorldHint=False,
         ),
     )
-    async def get_scene_tree(*, depth: Annotated[StrictInt, Field(description='Maximum depth from this actor, or -1 for all', ge=-2147483648, le=2147483647)] = -1) -> CallToolResult:
-        return await call_editor(bridge, 'get_scene_tree', {'depth': depth})
+    async def get_scene_tree(*, depth: Annotated[StrictInt, Field(description='Maximum depth from the selected root, or -1 for up to 64 levels', ge=-2147483648, le=2147483647)] = -1, format: Annotated[StrictStr, Field(description='json for structured actors, text for an indented tree, summary for counts and truncation')] = 'json', root_id: Annotated[StrictStr, Field(description='Stable actor ID or Stage path, or empty for the Stage root')] = '', max_nodes: Annotated[StrictInt, Field(description='Maximum rows (1-1000), or -1 for the format default', ge=-2147483648, le=2147483647)] = -1, include_ids: Annotated[StrictBool, Field(description='Include stable actor IDs in the compact text')] = False) -> CallToolResult:
+        return await call_editor(bridge, 'get_scene_tree', {'depth': depth, 'format': format, 'root_id': root_id, 'max_nodes': max_nodes, 'include_ids': include_ids})
 
     @mcp.tool(
         description='Find Stage actors whose names match a glob.',
@@ -1634,9 +1634,264 @@ def register_settings(mcp, bridge) -> None:
     async def describe_tool(*, tool_name: Annotated[StrictStr, Field(description='Public tool name')]) -> CallToolResult:
         return await call_editor(bridge, 'describe_tool', {'tool_name': tool_name})
 
+
+def register_world(mcp, bridge) -> None:
+    @mcp.tool(
+        description='List the live libGDX 3D hierarchy with parent IDs.',
+        annotations=ToolAnnotations(
+            readOnlyHint=True,
+            destructiveHint=False,
+            idempotentHint=False,
+            openWorldHint=False,
+        ),
+    )
+    async def get_world_tree(*, format: Annotated[StrictStr, Field(description='json, compact text or a count summary')] = 'json', depth: Annotated[StrictInt, Field(description='Maximum depth from the selected root, or -1 for all', ge=-2147483648, le=2147483647)] = -1, max_nodes: Annotated[StrictInt, Field(description='Maximum number of returned rows', ge=-2147483648, le=2147483647)] = 250, root_id: Annotated[StrictStr, Field(description='Object ID to start from, or empty for all roots')] = '', include_ids: Annotated[StrictBool, Field(description='Include object IDs on compact text rows')] = False) -> CallToolResult:
+        return await call_editor(bridge, 'get_world_tree', {'format': format, 'depth': depth, 'max_nodes': max_nodes, 'root_id': root_id, 'include_ids': include_ids})
+
+    @mcp.tool(
+        description='Inspect a native ModelInstance and its world hierarchy metadata.',
+        annotations=ToolAnnotations(
+            readOnlyHint=True,
+            destructiveHint=False,
+            idempotentHint=False,
+            openWorldHint=False,
+        ),
+    )
+    async def inspect_world_object(*, id: Annotated[StrictStr, Field(description='Stable world ID')]) -> CallToolResult:
+        return await call_editor(bridge, 'inspect_world_object', {'id': id})
+
+    @mcp.tool(
+        description='Create a managed native libGDX primitive.',
+        annotations=ToolAnnotations(
+            readOnlyHint=False,
+            destructiveHint=True,
+            idempotentHint=False,
+            openWorldHint=False,
+        ),
+    )
+    async def create_world_primitive(*, name: Annotated[StrictStr, Field(description='Object name')], primitive: Annotated[StrictStr, Field(description='box, sphere, cylinder, cone or group')], size: Annotated[JsonValue, Field(description='Positive dimensions along X, Y, Z. Null uses unit dimensions.')] = None, parent_id: Annotated[StrictStr, Field(description='Parent object ID or empty for a root object')] = '') -> CallToolResult:
+        return await call_editor(bridge, 'create_world_primitive', {'name': name, 'primitive': primitive, 'size': size, 'parent_id': parent_id})
+
+    @mcp.tool(
+        description='Rename a live 3D object by stable ID.',
+        annotations=ToolAnnotations(
+            readOnlyHint=False,
+            destructiveHint=True,
+            idempotentHint=True,
+            openWorldHint=False,
+        ),
+    )
+    async def rename_world_object(*, id: Annotated[StrictStr, Field(description='Stable world ID')], name: Annotated[StrictStr, Field(description='Object name')]) -> CallToolResult:
+        return await call_editor(bridge, 'rename_world_object', {'id': id, 'name': name})
+
+    @mcp.tool(
+        description='Remove a managed 3D object and its descendants.',
+        annotations=ToolAnnotations(
+            readOnlyHint=False,
+            destructiveHint=True,
+            idempotentHint=False,
+            openWorldHint=False,
+        ),
+    )
+    async def remove_world_object(*, id: Annotated[StrictStr, Field(description='Stable world ID')]) -> CallToolResult:
+        return await call_editor(bridge, 'remove_world_object', {'id': id})
+
+    @mcp.tool(
+        description='Move a 3D object to another parent while optionally preserving its world matrix.',
+        annotations=ToolAnnotations(
+            readOnlyHint=False,
+            destructiveHint=True,
+            idempotentHint=True,
+            openWorldHint=False,
+        ),
+    )
+    async def reparent_world_object(*, id: Annotated[StrictStr, Field(description='Stable world ID')], parent_id: Annotated[StrictStr, Field(description='Parent object ID or empty for a root object')] = '', preserve_world: Annotated[StrictBool, Field(description='Preserve the complete affine world transform')] = True) -> CallToolResult:
+        return await call_editor(bridge, 'reparent_world_object', {'id': id, 'parent_id': parent_id, 'preserve_world': preserve_world})
+
+    @mcp.tool(
+        description='Inspect a local or world 3D transform with its column-major matrix.',
+        annotations=ToolAnnotations(
+            readOnlyHint=True,
+            destructiveHint=False,
+            idempotentHint=False,
+            openWorldHint=False,
+        ),
+    )
+    async def get_world_transform(*, id: Annotated[StrictStr, Field(description='Stable world ID')], space: Annotated[StrictStr, Field(description='local or world')] = 'local') -> CallToolResult:
+        return await call_editor(bridge, 'get_world_transform', {'id': id, 'space': space})
+
+    @mcp.tool(
+        description='Set a local or world transform using XYZ position, Euler angles in degrees, and scale.',
+        annotations=ToolAnnotations(
+            readOnlyHint=False,
+            destructiveHint=True,
+            idempotentHint=True,
+            openWorldHint=False,
+        ),
+    )
+    async def set_world_transform(*, id: Annotated[StrictStr, Field(description='Stable world ID')], space: Annotated[StrictStr, Field(description='local or world')] = 'local', position: Annotated[JsonValue, Field(description='Three numeric components in X, Y, Z order')] = None, rotation: Annotated[JsonValue, Field(description='Euler angles applied in X, Y, Z order, in degrees')] = None, scale: Annotated[JsonValue, Field(description='Positive scale along X, Y, Z')] = None) -> CallToolResult:
+        return await call_editor(bridge, 'set_world_transform', {'id': id, 'space': space, 'position': position, 'rotation': rotation, 'scale': scale})
+
+    @mcp.tool(
+        description='Inspect native ModelInstance material slots.',
+        annotations=ToolAnnotations(
+            readOnlyHint=True,
+            destructiveHint=False,
+            idempotentHint=False,
+            openWorldHint=False,
+        ),
+    )
+    async def get_world_material(*, id: Annotated[StrictStr, Field(description='Stable world ID')]) -> CallToolResult:
+        return await call_editor(bridge, 'get_world_material', {'id': id})
+
+    @mcp.tool(
+        description='Set the diffuse color of a native ModelInstance material slot.',
+        annotations=ToolAnnotations(
+            readOnlyHint=False,
+            destructiveHint=True,
+            idempotentHint=True,
+            openWorldHint=False,
+        ),
+    )
+    async def set_world_material(*, id: Annotated[StrictStr, Field(description='Stable world ID')], color: Annotated[list[JsonValue], Field(description='Four RGBA channels in [0, 1]')], slot: Annotated[StrictInt, Field(description='Zero-based ModelInstance material slot', ge=-2147483648, le=2147483647)] = 0) -> CallToolResult:
+        return await call_editor(bridge, 'set_world_material', {'id': id, 'color': color, 'slot': slot})
+
+    @mcp.tool(
+        description='List registered native perspective cameras.',
+        annotations=ToolAnnotations(
+            readOnlyHint=True,
+            destructiveHint=False,
+            idempotentHint=False,
+            openWorldHint=False,
+        ),
+    )
+    async def list_world_cameras() -> CallToolResult:
+        return await call_editor(bridge, 'list_world_cameras', {})
+
+    @mcp.tool(
+        description='Update a registered perspective camera and recalculate its matrices.',
+        annotations=ToolAnnotations(
+            readOnlyHint=False,
+            destructiveHint=True,
+            idempotentHint=True,
+            openWorldHint=False,
+        ),
+    )
+    async def set_world_camera(*, id: Annotated[StrictStr, Field(description='Stable world ID')], position: Annotated[JsonValue, Field(description='Three numeric components in X, Y, Z order')] = None, direction: Annotated[JsonValue, Field(description='Three numeric components in X, Y, Z order')] = None, up: Annotated[JsonValue, Field(description='Three numeric components in X, Y, Z order')] = None, fov: Annotated[JsonValue, Field(description='Vertical field of view in degrees')] = None, near: Annotated[JsonValue, Field(description='Positive near clip distance')] = None, far: Annotated[JsonValue, Field(description='Far clip distance greater than near')] = None) -> CallToolResult:
+        return await call_editor(bridge, 'set_world_camera', {'id': id, 'position': position, 'direction': direction, 'up': up, 'fov': fov, 'near': near, 'far': far})
+
+    @mcp.tool(
+        description='Inspect registered directional, point and spot lights.',
+        annotations=ToolAnnotations(
+            readOnlyHint=True,
+            destructiveHint=False,
+            idempotentHint=False,
+            openWorldHint=False,
+        ),
+    )
+    async def list_world_lights() -> CallToolResult:
+        return await call_editor(bridge, 'list_world_lights', {})
+
+    @mcp.tool(
+        description='Update supported properties of a registered light.',
+        annotations=ToolAnnotations(
+            readOnlyHint=False,
+            destructiveHint=True,
+            idempotentHint=True,
+            openWorldHint=False,
+        ),
+    )
+    async def set_world_light(*, id: Annotated[StrictStr, Field(description='Stable world ID')], position: Annotated[JsonValue, Field(description='Three numeric components in X, Y, Z order')] = None, direction: Annotated[JsonValue, Field(description='Three numeric components in X, Y, Z order')] = None, color: Annotated[JsonValue, Field(description='Four RGBA channels in [0, 1]')] = None, intensity: Annotated[JsonValue, Field(description='Nonnegative point or spot light intensity')] = None) -> CallToolResult:
+        return await call_editor(bridge, 'set_world_light', {'id': id, 'position': position, 'direction': direction, 'color': color, 'intensity': intensity})
+
+    @mcp.tool(
+        description='Calculate the axis-aligned world bounds of the object subtree.',
+        annotations=ToolAnnotations(
+            readOnlyHint=True,
+            destructiveHint=False,
+            idempotentHint=False,
+            openWorldHint=False,
+        ),
+    )
+    async def get_world_bounds(*, id: Annotated[StrictStr, Field(description='Stable world ID')]) -> CallToolResult:
+        return await call_editor(bridge, 'get_world_bounds', {'id': id})
+
+    @mcp.tool(
+        description='Project a 3D point to top-left-origin pixels and depth in a registered camera viewport.',
+        annotations=ToolAnnotations(
+            readOnlyHint=True,
+            destructiveHint=False,
+            idempotentHint=False,
+            openWorldHint=False,
+        ),
+    )
+    async def project_world_point(*, point: Annotated[list[JsonValue], Field(description='Three numeric components in X, Y, Z order')], camera_id: Annotated[StrictStr, Field(description='Camera ID or empty for the active render camera')] = '') -> CallToolResult:
+        return await call_editor(bridge, 'project_world_point', {'point': point, 'camera_id': camera_id})
+
+    @mcp.tool(
+        description='Pick the closest world bounding box with a ray from top-left-origin screen pixels.',
+        annotations=ToolAnnotations(
+            readOnlyHint=True,
+            destructiveHint=False,
+            idempotentHint=False,
+            openWorldHint=False,
+        ),
+    )
+    async def pick_world_object(*, x: Annotated[StrictFloat, Field(description='Screen X in pixels')], y: Annotated[StrictFloat, Field(description='Screen Y in pixels')], camera_id: Annotated[StrictStr, Field(description='Camera ID or empty for the active render camera')] = '') -> CallToolResult:
+        return await call_editor(bridge, 'pick_world_object', {'x': x, 'y': y, 'camera_id': camera_id})
+
+    @mcp.tool(
+        description='Read the managed scene path and unsaved change state.',
+        annotations=ToolAnnotations(
+            readOnlyHint=True,
+            destructiveHint=False,
+            idempotentHint=False,
+            openWorldHint=False,
+        ),
+    )
+    async def get_world_scene_info() -> CallToolResult:
+        return await call_editor(bridge, 'get_world_scene_info', {})
+
+    @mcp.tool(
+        description='Validate a managed 3D scene document without opening it.',
+        annotations=ToolAnnotations(
+            readOnlyHint=True,
+            destructiveHint=False,
+            idempotentHint=False,
+            openWorldHint=False,
+        ),
+    )
+    async def validate_world_scene(*, path: Annotated[StrictStr, Field(description='Project-relative .scene3d.json path')]) -> CallToolResult:
+        return await call_editor(bridge, 'validate_world_scene', {'path': path})
+
+    @mcp.tool(
+        description='Save managed 3D primitives and their hierarchy to a project document.',
+        annotations=ToolAnnotations(
+            readOnlyHint=False,
+            destructiveHint=True,
+            idempotentHint=True,
+            openWorldHint=False,
+        ),
+    )
+    async def save_world_scene(*, path: Annotated[StrictStr, Field(description='Project-relative .scene3d.json path or empty for active path')] = '') -> CallToolResult:
+        return await call_editor(bridge, 'save_world_scene', {'path': path})
+
+    @mcp.tool(
+        description='Open a managed 3D scene while retaining registered host objects.',
+        annotations=ToolAnnotations(
+            readOnlyHint=False,
+            destructiveHint=True,
+            idempotentHint=False,
+            openWorldHint=False,
+        ),
+    )
+    async def open_world_scene(*, path: Annotated[StrictStr, Field(description='Project-relative .scene3d.json path')]) -> CallToolResult:
+        return await call_editor(bridge, 'open_world_scene', {'path': path})
+
 DOMAIN_REGISTRARS = {
     'host': register_host,
     'media': register_media,
     'scene': register_scene,
     'settings': register_settings,
+    'world': register_world,
 }

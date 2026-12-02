@@ -23,9 +23,11 @@ From the directory containing this checkout, obtain the sibling repositories usi
 git clone https://github.com/german-krasnikov/biome-mcp.git
 git clone https://github.com/german-krasnikov/biome-game-engine-core-mcp.git
 cd biome-libgdx-mcp
-uv sync --project server --locked
+uv sync --project server --locked --reinstall-package biome-mcp
 server/.venv/bin/libgdx-mcp list
 ```
+
+The compact profile uses the sibling `biome-mcp` revision `d6c8112` or a newer revision containing `biome_mcp.mcp.agent_surface`. Updating an existing environment requires reinstalling that local package as shown above.
 
 To install a launcher on your user PATH instead, run this from the repository root:
 
@@ -38,27 +40,27 @@ With the user-level installation, use the absolute path reported by `command -v 
 
 `libgdx-mcp list` prints the installed tool names. `libgdx-mcp doctor` probes the configured project, prints JSON status, and exits with code 0 when the runtime is up or 1 when it is down. `libgdx-mcp serve` starts the stdio server. Running the command without arguments also starts the server.
 
-## Run the desktop fixture
+## Run a desktop fixture
 
 From the repository root on macOS, select a JDK 21 that matches the machine architecture. The fixture launcher adds `-XstartOnFirstThread` on macOS.
 
 ```sh
 export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
-./gradlew :test-project:run
+./gradlew :test-project-3d:run
 ```
 
 Leave the fixture window open. From a second terminal at the repository root, run:
 
 ```sh
-export LIBGDX_MCP_PROJECT_PATH="$(pwd -P)/test-project"
+export LIBGDX_MCP_PROJECT_PATH="$(pwd -P)/test-project-3d"
 server/.venv/bin/libgdx-mcp doctor
 ```
 
-Look for `"state": "Up"`, engine version `1.14.2`, and the selected project path. The fixture opens a real window. **F8** toggles the bridge status display, and **F9** restarts the bridge.
+Look for `"state": "Up"`, engine version `1.14.2`, and the selected project path. The 3D fixture opens a real window and reports `world_ready: true`. For the Scene2D fixture, use `./gradlew :test-project:run` and set `LIBGDX_MCP_PROJECT_PATH` to that fixture directory. In the Scene2D fixture, **F8** toggles bridge status and **F9** restarts the bridge.
 
 ## Configure an MCP client
 
-Use the installed executable as a local stdio server. Replace both path placeholders with absolute paths for your machine. Set the project path to the exact directory passed to the Java runtime. For the fixture this is the `test-project` subdirectory.
+Use the installed executable as a local stdio server. Replace both path placeholders with absolute paths for your machine. Set the project path to the exact directory passed to the Java runtime. Use the directory for the fixture you launched, either `test-project-3d` or `test-project`.
 
 ```json
 {
@@ -74,7 +76,23 @@ Use the installed executable as a local stdio server. Replace both path placehol
 }
 ```
 
-The runtime publishes a discovery record in the project's `temp/biome-mcp/` directory and listens on `127.0.0.1`. The default port is chosen automatically. If you have configured a fixed port, `LIBGDX_MCP_PORT` can select an existing discovery record on that port. `set_mcp_port` takes effect at the next bridge restart. Try `get_editor_status`, `get_scene_tree`, and `screenshot` from the client after connecting.
+The runtime publishes a discovery record in the project's `temp/biome-mcp/` directory and listens on `127.0.0.1`. The default port is chosen automatically. If you have configured a fixed port, `LIBGDX_MCP_PORT` can select an existing discovery record on that port. `set_mcp_port` takes effect at the next bridge restart.
+
+## CLI and MCP profiles
+
+The [generated catalog](docs/tools.md) describes 156 engine tools, including 21 for the 3D world. By default, `libgdx-mcp serve` advertises four MCP tools. Search the catalog with `discover_tools`, inspect a signature with `tool_help`, and dispatch by effect with `read_game_tool` or `edit_game_tool`. Set the client's arguments to `["serve", "--profile", "full"]` to advertise the individual typed engine tools used by existing clients.
+
+```sh
+libgdx-mcp list world
+libgdx-mcp describe get_world_tree
+libgdx-mcp tree --world --depth 2 --limit 20 --ids
+libgdx-mcp call get_editor_status '{}' --fields state --etag
+libgdx-mcp call screenshot_game '{}' --image ./capture.png
+```
+
+`list` and `describe` work offline. `tree` and `call` use the configured live project. Use `tree --world` for the native 3D hierarchy and `tree` for Scene2D. Tree output defaults to bounded text with native IDs available via `--ids` or `include_ids: true`. Use `--root`, `--depth`, and `--limit` to narrow the tree, `--summary` for counts, or `--json` for structured output.
+
+Read calls can select top-level result keys with `--fields` or MCP's `fields`. Text row limits default to 50. To check for changes, repeat the same read and options with the returned ETag as `--if-none-match` or MCP's `if_none_match`. The bridge performs the read and returns a short `not_modified` result when the selected output matches. For transactional Stage edits, pass `execute_batch` a list of supported Stage queries and Actor property edits. Supported writes are `rename_node`, `set_node_z_index`, `set_node_visible`, `set_node_property`, `set_transform`, and `reset_node_transform`. Screenshots arrive as MCP image content. With the CLI, `--image` writes to a new file and stdout reports image metadata.
 
 ## Integrate with an existing desktop game
 
@@ -157,9 +175,14 @@ In `render()`, call `bridge.beforeRender()` before updating the game. Gate the s
 
 For media tools, use `media.bindModel(actor, modelInstance)` and `media.bindParticles(actor, particleEffect)` with actors attached to the Stage. The game continues to draw and dispose its own resources. Let the media domain advance bound animations and particle effects once per frame. Use `media.bindAssetReferences(actor, paths)` to expose project-relative asset references. Use `media.declareSignal(source, signal)` and `media.bindSignalCallback(target, method, callback)` to expose game-specific signals and callbacks. The [media fixture](test-project/src/main/java/dev/biome/gdx/fixture/MediaFixture.java) demonstrates these bindings.
 
+## Integrate a native 3D world
+
+Create a `WorldDomain(projectRoot, mainCamera, environment)` on the render thread. Register native `ModelInstance` objects with `registerModel(id, name, instance, parentId)`, add perspective cameras with `registerCamera`, and register the directional, point, or spot lights you want to expose with `registerLight`. Add `world.operations()` to the operation map before starting the bridge. Call `world.render(modelBatch)` between the framebuffer clear and `bridge.afterRender()`. The world uses the registered active camera for this draw. Close the world on the render thread. Your game owns the registered resources and the `ModelBatch`. The [3D desktop fixture](test-project-3d/src/main/java/dev/biome/gdx/fixture3d/DesktopWorldFixture.java) uses these hooks and binds a native model animation through the existing media API.
+
 ## Supported scope
 
 - **Scene2D** supports hierarchy queries, allowlisted properties and queries, transforms, focus and hit tests, selection, managed edits, undo/redo, and transactional property batches. Saved `.scene2d.json` documents cover bridge-managed plain Actor and Group content. Creating a new scene document requires a filesystem that supports hard links. Updates to existing scene documents check the last known revision optimistically. An external writer can race that check, so coordinate writers to the same scene file. The game owns its existing actors, widgets, custom resources, and application state.
+- **3D world** supports registered models, managed primitives, a live hierarchy, transforms, diffuse material color, registered cameras and lights, and project-relative `.scene3d.json` documents. Projection and picking use top-left-origin viewport pixels. Picking intersects world bounding boxes. Save and reopen preserve managed primitives and their hierarchy, including their links to registered host objects. Host models, cameras, and lights remain part of the game.
 - **Media** supports bound `ModelInstance` animations, DefaultShader material recipes and slots, bound 2D `ParticleEffect` controls, live keyframe tracks, and Scene2D signals with explicitly registered callbacks.
 - **Host** supports the current framebuffer as PNG, libGDX application logs, scene assertions, project-local file operations, a bridge-owned texture AssetManager for PNG and JPEG, preview play state, and supported graphics settings. Text writes are limited to `.txt`, `.json`, `.md`, and `.csv` under `assets/`. Java diagnostics use a compile-only javac pass over `src/main/java`. Use the game's normal build and restart workflow to load code changes.
 - **Bridge settings** cover tool access, presets, and discovery. Keep the bridge in your local development build and point the client at a project you intend to inspect or edit.

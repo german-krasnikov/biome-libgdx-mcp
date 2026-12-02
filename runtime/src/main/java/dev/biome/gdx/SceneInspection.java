@@ -33,6 +33,11 @@ final class SceneInspection {
             "get_local_transform", "get_spatial_context", "transform_point_to_local", "transform_point_to_world",
             "verify_node_exists", "verify_scene_contract");
     static final List<String> TOOLS;
+    private static final int MAX_TREE_DEPTH = 64;
+    private static final int MAX_TREE_NODES = 1000;
+    private static final int MAX_LABEL_CODEPOINTS = 80;
+
+    private record TreeRow(Actor actor, int depth) {}
     static {
         List<String> tools = new ArrayList<>(BATCH_QUERIES);
         tools.addAll(List.of("hit_test", "validate_references", "scan_scene", "verify_after_change",
@@ -58,7 +63,7 @@ final class SceneInspection {
 
     Object run(String name, JsonObject args) {
         return switch (name) {
-            case "get_scene_tree" -> Map.of("root", sceneTree(depth(args)));
+            case "get_scene_tree" -> sceneTree(args);
             case "find_nodes" -> findNodes(string(args.get("pattern")));
             case "describe_node" -> describe(find(args));
             case "call_method" -> callMethod(find(args), args);
@@ -93,6 +98,10 @@ final class SceneInspection {
 
     private Actor find(JsonObject args) {
         String locator = string(args.get("path"));
+        return findActor(locator);
+    }
+
+    private Actor findActor(String locator) {
         Actor actor = tree.find(locator);
         if (actor == null) throw new ToolException("actor_not_found", "No live Stage actor for " + locator);
         return actor;
@@ -100,7 +109,7 @@ final class SceneInspection {
 
     private int depth(JsonObject args) {
         int depth = args.has("depth") ? integer(args.get("depth")) : -1;
-        if (depth < -1 || depth > 64) throw new IllegalArgumentException("Depth must be -1 or between 0 and 64");
+        if (depth < -1 || depth > MAX_TREE_DEPTH) throw new IllegalArgumentException("Depth must be -1 or between 0 and 64");
         return depth;
     }
 
@@ -130,19 +139,102 @@ final class SceneInspection {
         return result;
     }
 
-    private Map<String, Object> sceneTree(int depth) {
-        Map<Actor, Map<String, Object>> nodes = new IdentityHashMap<>();
-        Actor root = stage.getRoot();
-        Map<String, Object> result = treeEntry(root);
-        nodes.put(root, result);
-        for (Actor child : SceneTree.descendants(root, depth)) {
-            Map<String, Object> entry = treeEntry(child);
-            nodes.put(child, entry);
-            @SuppressWarnings("unchecked")
-            List<Map<String, Object>> siblings = (List<Map<String, Object>>) nodes.get(child.getParent()).get("children");
-            siblings.add(entry);
+    private Map<String, Object> sceneTree(JsonObject args) {
+        String format = args.has("format") ? string(args.get("format")) : "json";
+        if (!Set.of("json", "text", "summary").contains(format)) {
+            throw new IllegalArgumentException("Tree format must be json, text or summary");
         }
+        String locator = args.has("root_id") ? string(args.get("root_id")) : "";
+        Actor root = locator.isEmpty() ? stage.getRoot() : findActor(locator);
+        int limit = args.has("max_nodes") ? integer(args.get("max_nodes")) : -1;
+        if (limit != -1 && (limit < 1 || limit > MAX_TREE_NODES)) {
+            throw new IllegalArgumentException("max_nodes must be -1 or between 1 and 1000");
+        }
+        int requestedDepth = depth(args);
+        boolean compact = !format.equals("json");
+        if (limit == -1) limit = compact ? MAX_TREE_NODES : Integer.MAX_VALUE;
+        int maxDepth = requestedDepth < 0 ? (compact ? MAX_TREE_DEPTH : Integer.MAX_VALUE) : requestedDepth;
+        List<TreeRow> rows = new ArrayList<>();
+        boolean truncated = collectTree(root, 0, maxDepth, limit, rows, compact || requestedDepth < 0);
+        if (format.equals("summary")) {
+            int childCount = root instanceof Group group ? group.getChildren().size : 0;
+            return Map.of("format", format, "root_id", tree.id(root), "child_count", childCount,
+                    "count", rows.size(), "truncated", truncated);
+        }
+        if (format.equals("text")) {
+            boolean includeIds = args.has("include_ids") && bool(args.get("include_ids"));
+            return Map.of("format", format, "text", treeText(rows, includeIds, truncated),
+                    "count", rows.size(), "truncated", truncated);
+        }
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("root", treeJson(rows));
+        if (truncated) result.put("truncated", true);
         return result;
+    }
+
+    private static boolean collectTree(Actor actor, int depth, int maxDepth, int maxNodes, List<TreeRow> rows,
+                                       boolean reportDepthLimit) {
+        var pending = new java.util.ArrayDeque<TreeRow>();
+        pending.push(new TreeRow(actor, depth));
+        boolean truncated = false;
+        while (!pending.isEmpty()) {
+            TreeRow row = pending.pop();
+            rows.add(row);
+            if (row.actor() instanceof Group group && !group.getChildren().isEmpty()) {
+                if (row.depth() == maxDepth) {
+                    truncated |= reportDepthLimit;
+                } else {
+                    int available = maxNodes - rows.size();
+                    int children = Math.min(available, group.getChildren().size);
+                    truncated |= children < group.getChildren().size;
+                    for (int i = children - 1; i >= 0; i--) {
+                        pending.push(new TreeRow(group.getChild(i), row.depth() + 1));
+                    }
+                }
+            }
+            if (rows.size() == maxNodes) return truncated || !pending.isEmpty();
+        }
+        return truncated;
+    }
+
+    private String treeText(List<TreeRow> rows, boolean includeIds, boolean truncated) {
+        StringBuilder text = new StringBuilder();
+        for (TreeRow row : rows) {
+            Actor actor = row.actor();
+            String name = actor.getName();
+            if (name == null) {
+                name = actor == stage.getRoot() ? "/" : "(unnamed)";
+            } else {
+                if (name.codePointCount(0, name.length()) > MAX_LABEL_CODEPOINTS) {
+                    name = name.substring(0, name.offsetByCodePoints(0, MAX_LABEL_CODEPOINTS)) + "…";
+                }
+                name = JSON.toJson(name).replace("\u0085", "\\u0085");
+            }
+            String className = actor.getClass().getSimpleName();
+            if (className.isEmpty()) className = actor.getClass().getName();
+            if (!text.isEmpty()) text.append('\n');
+            text.append("  ".repeat(row.depth())).append(name).append(" (").append(className).append(')');
+            if (includeIds) text.append(" [").append(tree.id(actor)).append(']');
+        }
+        if (truncated) text.append("\n… (truncated)");
+        return text.toString();
+    }
+
+    private Map<String, Object> treeJson(List<TreeRow> rows) {
+        Map<Actor, Map<String, Object>> nodes = new IdentityHashMap<>();
+        Actor root = rows.get(0).actor();
+        for (TreeRow row : rows) {
+            Actor actor = row.actor();
+            Map<String, Object> entry = treeEntry(actor);
+            nodes.put(actor, entry);
+            if (actor != root) {
+                @SuppressWarnings("unchecked")
+                List<Map<String, Object>> siblings =
+                        (List<Map<String, Object>>) nodes.get(actor.getParent()).get("children");
+                siblings.add(entry);
+            }
+        }
+        return nodes.get(root);
     }
 
     private Map<String, Object> treeEntry(Actor actor) {

@@ -1,0 +1,21 @@
+TOOL {id: get_world_tree effect: RO args: [{name: format type: string default: "json"} {name: depth type: int default: -1} {name: max_nodes type: int default: 250} {name: root_id type: string default: ""} {name: include_ids type: bool default: false}]}
+TOOL {id: inspect_world_object effect: RO args: [{name: id type: string}]}
+TOOL {id: create_world_primitive effect: RW args: [{name: name type: string} {name: primitive type: string} {name: size type: any default: null} {name: parent_id type: string default: ""}]}
+TOOL {id: rename_world_object effect: RW_IDEM args: [{name: id type: string} {name: name type: string}]}
+TOOL {id: remove_world_object effect: DEL args: [{name: id type: string}]}
+TOOL {id: reparent_world_object effect: RW_IDEM args: [{name: id type: string} {name: parent_id type: string default: ""} {name: preserve_world type: bool default: true}]}
+TOOL {id: get_world_transform effect: RO args: [{name: id type: string} {name: space type: string default: "local"}]}
+TOOL {id: set_world_transform effect: RW_IDEM args: [{name: id type: string} {name: space type: string default: "local"} {name: position type: any default: null} {name: rotation type: any default: null} {name: scale type: any default: null}]}
+TOOL {id: get_world_material effect: RO args: [{name: id type: string}]}
+TOOL {id: set_world_material effect: RW_IDEM args: [{name: id type: string} {name: color type: list} {name: slot type: int default: 0}]}
+TOOL {id: list_world_cameras effect: RO args: []}
+TOOL {id: set_world_camera effect: RW_IDEM args: [{name: id type: string} {name: position type: any default: null} {name: direction type: any default: null} {name: up type: any default: null} {name: fov type: any default: null} {name: near type: any default: null} {name: far type: any default: null}]}
+TOOL {id: list_world_lights effect: RO args: []}
+TOOL {id: set_world_light effect: RW_IDEM args: [{name: id type: string} {name: position type: any default: null} {name: direction type: any default: null} {name: color type: any default: null} {name: intensity type: any default: null}]}
+TOOL {id: get_world_bounds effect: RO args: [{name: id type: string}]}
+TOOL {id: project_world_point effect: RO args: [{name: point type: list} {name: camera_id type: string default: ""}]}
+TOOL {id: pick_world_object effect: RO args: [{name: x type: float} {name: y type: float} {name: camera_id type: string default: ""}]}
+TOOL {id: get_world_scene_info effect: RO args: []}
+TOOL {id: validate_world_scene effect: RO args: [{name: path type: string}]}
+TOOL {id: save_world_scene effect: RW_IDEM args: [{name: path type: string default: ""}]}
+TOOL {id: open_world_scene effect: RW args: [{name: path type: string}]}

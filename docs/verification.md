@@ -8,11 +8,12 @@ Set up the sibling checkouts and Python environment as shown in the [README](../
 
 ```sh
 uv run --project server --locked pytest server/tests -q
-./gradlew :runtime:test :test-project:installDist
+./gradlew :runtime:test :test-project:installDist :test-project-3d:installDist
 uv run --project server --locked python tests/run_live.py --lane all
+uv run --project server --locked python tests/run_3d.py --lane both
 ```
 
-To run an individual live check, pass `--lane wire`, `--lane stdio`, or `--lane isolation`.
+`run_live.py` accepts `--lane wire`, `--lane stdio`, and `--lane isolation` for the original fixture. `run_3d.py` accepts `--lane wire` and `--lane stdio` for the separate 3D fixture.
 
 For generated-output drift checks, also place the `biome-dsl` checkout alongside this repository and install Node.js 22 or later. The compiler and shared DSL constructs are pinned in [dsl/biome.project](../dsl/biome.project). Use those revisions when reproducing generation.
 
@@ -22,18 +23,36 @@ python3 dsl/generate.py --check
 
 ## Verified results
 
-The macOS desktop run reported libGDX 1.14.2 and runtime build ID prefix `8e37a7d35652a78e`.
-
 | Check | Result |
 | --- | --- |
 | Python suite | 20 tests passed |
-| JVM runtime suite | 12 tests passed (6 host, 3 media, 1 scene, and 2 catalog) |
+| JVM runtime suite | 19 tests passed, including six world runtime tests |
 | Generated-output drift | Pinned DSL generation check passed |
-| Native loopback protocol | 135 of 135 catalog tools called successfully in a real LWJGL3 application |
-| MCP stdio protocol | 135 of 135 catalog tools called successfully through the installed `libgdx-mcp serve` command and an MCP SDK client |
+| Original desktop fixture | 135 original tools exercised over native loopback and full-profile MCP stdio |
+| 3D desktop fixture | 21 world tools exercised over native loopback and full-profile MCP stdio |
 | Project isolation and reconnect | Two simultaneous desktop games use distinct project identities, generations and endpoints. Cross-project port and incompatible build selections are rejected. The same client reconnects after one game restarts and the other game retains its state. |
 | Shared engine core | 25 abstract base classes and 104 abstract members covered. DSL tool contracts cover 80 domain members, and concrete Python bridge/plugin implementations cover 24 infrastructure members. |
 
-The wire and stdio lanes each launch a separate temporary project using the Gradle-installed fixture. Their scenarios exercise real scene mutations and readback, managed serialization, selection and undo, materials, animation, particles, host files, logs, compilation diagnostics, and framebuffer capture. The stdio lane checks exact catalog enumeration, structured responses, and PNG image content. Isolation is a separate test.
+Each lane launches a separate temporary project using the corresponding Gradle-installed fixture. The original fixture checks Stage edits, selection and undo, media and host tools, framebuffer capture, and isolation across projects. The 3D fixture checks registered models, camera and light edits, picking, managed save and reopen, native animation, and framebuffer changes. The 3D stdio lane also checks bounded trees, opt-in IDs, summary counts, and conditional reads on the compact profile.
 
 These live results apply to the native macOS LWJGL3 desktop fixture. Android, iOS, web, and other desktop operating systems were outside this verification run.
+
+## Compact output audit
+
+The audit in the sibling `biome-mcp` checkout measures UTF-8 bytes and `o200k_base` tokens from live MCP JSON-RPC response lines and CLI stdout.
+
+| Output | Full profile or JSON | Compact default |
+| --- | ---: | ---: |
+| MCP `tools/list` | 72,437 bytes / 16,070 tokens | 2,147 bytes / 509 tokens |
+| MCP tree | 1,551 bytes / 401 tokens | 185 bytes / 66 tokens |
+| CLI tree | 667 bytes / 181 tokens | 77 bytes / 27 tokens |
+
+From this repository root, run the audit after setting up the Gradle-installed 3D fixture.
+
+```sh
+AUDIT_DEPS="$(mktemp -d)"
+uv pip install --target "$AUDIT_DEPS" tiktoken
+(cd ../biome-mcp && PYTHONPATH="$AUDIT_DEPS" ../biome-libgdx-mcp/server/.venv/bin/python \
+  -m tests.live_engine_efficiency libgdx \
+  --cli "$PWD/../biome-libgdx-mcp/server/.venv/bin/libgdx-mcp")
+```
