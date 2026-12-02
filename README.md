@@ -4,6 +4,10 @@ Biome connects a local MCP client to a running libGDX game. The Python server sp
 
 The desktop runtime uses libGDX **1.14.2** and was verified with the native LWJGL3 backend on macOS and JDK 21. See the [tool catalog](docs/tools.md) and [verification guide](docs/verification.md) for the supported operations and test commands. [libGDX 1.14.2 release](https://github.com/libgdx/libgdx/releases/tag/1.14.2)
 
+[Play the browser demos](https://german-krasnikov.github.io/biome-libgdx-mcp/html/) · [Standalone HTML files](html/)
+
+For the shared engine core, use revision `f29fdb1` from [biome-game-engine-core-mcp](https://github.com/german-krasnikov/biome-game-engine-core-mcp/tree/f29fdb1f11b754695e6c1a9683ed8e71379258af). CI checks out both shared dependencies at the tested revisions.
+
 ## Install from source
 
 Use Git, Python 3.11 or later, [uv](https://docs.astral.sh/uv/), and a native JDK 21. You also need a graphical desktop session for the LWJGL3 fixture. The repository includes the Gradle wrapper.

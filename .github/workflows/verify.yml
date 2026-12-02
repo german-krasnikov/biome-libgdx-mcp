@@ -1,0 +1,34 @@
+name: Verify MCP
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: biome-libgdx-mcp
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: german-krasnikov/biome-mcp
+          ref: d6c811265e314242575852cf1a34b1ea3c56ef1c
+          path: biome-mcp
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: german-krasnikov/biome-game-engine-core-mcp
+          ref: f29fdb1f11b754695e6c1a9683ed8e71379258af
+          path: biome-game-engine-core-mcp
+      - name: Test Python server
+        working-directory: biome-libgdx-mcp
+        run: |
+          python3 -m venv "$RUNNER_TEMP/uv-env"
+          "$RUNNER_TEMP/uv-env/bin/pip" install uv==0.12.1
+          "$RUNNER_TEMP/uv-env/bin/uv" run --project server --locked pytest server/tests -m 'not live' -q
+      - name: Build runtime and desktop fixtures
+        working-directory: biome-libgdx-mcp
+        run: JAVA_HOME="$JAVA_HOME_21_X64" ./gradlew :runtime:test :test-project:installDist :test-project-3d:installDist
