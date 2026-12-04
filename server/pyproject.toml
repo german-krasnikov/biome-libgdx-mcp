@@ -4,16 +4,15 @@ version = "0.1.0"
 description = "MCP server for libGDX runtime editor automation"
 requires-python = ">=3.11"
 dependencies = [
-  "biome-editor-core==0.1.0",
-  "biome-mcp==0.2.0",
+  "biome-editor-core @ git+https://github.com/german-krasnikov/biome-game-engine-core-mcp.git@c6f5865224e569eff2649d62c8e7dbe353f99379",
+  "biome-mcp @ git+https://github.com/german-krasnikov/biome-mcp.git@51fc3ccaf4033718e2a3d3740b3beb74d0ac94be",
 ]
 
 [project.scripts]
 libgdx-mcp = "libgdx_mcp.cli:main"
 
-[tool.uv.sources]
-biome-mcp = { path = "../../biome-mcp" }
-biome-editor-core = { path = "../../biome-game-engine-core-mcp" }
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [dependency-groups]
 dev = ["pytest>=8", "pytest-asyncio>=0.26", "ruff>=0.8"]

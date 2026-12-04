@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: german-krasnikov/biome-game-engine-core-mcp
-          ref: f29fdb1f11b754695e6c1a9683ed8e71379258af
+          ref: c6f5865224e569eff2649d62c8e7dbe353f99379
           path: biome-game-engine-core-mcp
       - name: Test Python server
         working-directory: biome-libgdx-mcp

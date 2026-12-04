@@ -6,7 +6,7 @@ The desktop runtime uses libGDX **1.14.2** and was verified with the native LWJG
 
 [Play the browser demos](https://german-krasnikov.github.io/biome-libgdx-mcp/html/) · [Standalone HTML files](html/)
 
-For the shared engine core, use revision `f29fdb1` from [biome-game-engine-core-mcp](https://github.com/german-krasnikov/biome-game-engine-core-mcp/tree/f29fdb1f11b754695e6c1a9683ed8e71379258af). CI checks out biome-mcp 0.2.0 at `51fc3ccaf403` and the shared engine core at the revision above.
+For the shared engine core, use revision `c6f5865` from [biome-game-engine-core-mcp](https://github.com/german-krasnikov/biome-game-engine-core-mcp/tree/c6f5865224e569eff2649d62c8e7dbe353f99379). CI checks out biome-mcp 0.2.0 at `51fc3ccaf403` and the shared engine core at the revision above.
 
 ## Install from source
 
@@ -31,12 +31,12 @@ uv sync --project server --locked --reinstall-package biome-mcp
 server/.venv/bin/libgdx-mcp list
 ```
 
-Use the sibling `biome-mcp` checkout for version 0.2.0, which uses FastMCP 4.2.6. Reinstall that local package when updating an existing environment.
+The uv lock selects the tested Git revisions of biome-mcp 0.2.0 (FastMCP 4.2.6) and biome-editor-core. The sibling checkouts are used for code generation and the catalog audit.
 
 To install a launcher on your user PATH instead, run this from the repository root:
 
 ```sh
-uv tool install --editable ./server --with ../biome-mcp --with ../biome-game-engine-core-mcp
+uv tool install --editable ./server
 libgdx-mcp list
 ```
 
