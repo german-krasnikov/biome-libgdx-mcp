@@ -88,6 +88,42 @@ final class WorldRuntimeTest {
         }
     }
 
+    @Test void worldTreeCanRecoverEveryRootAtWorldCapacity() throws Exception {
+        try (var world = new WorldDomain(project, new PerspectiveCamera(), new Environment())) {
+            var ids = new java.util.ArrayList<String>();
+            for (int i = 0; i < 4096; i++) ids.add(group(world, "A/B", ""));
+            assertThrows(IllegalArgumentException.class, () -> group(world, "Overflow", ""));
+            var overview = run(world, "get_world_tree", "{\"depth\":0,\"max_nodes\":2}");
+            assertEquals(4096, overview.get("eligible_count").getAsInt());
+            var limits = overview.getAsJsonObject("tree_limits");
+            assertEquals("max_nodes", limits.getAsJsonArray("reasons").get(0).getAsString());
+            assertEquals("", limits.getAsJsonArray("resume_roots").get(0).getAsString());
+            var complete = run(world, "get_world_tree", "{\"depth\":0,\"max_nodes\":4096}");
+            assertFalse(complete.get("truncated").getAsBoolean());
+            var objects = complete.getAsJsonArray("objects");
+            assertEquals(ids.size(), objects.size());
+            for (int i = 0; i < ids.size(); i++) {
+                assertEquals(ids.get(i), objects.get(i).getAsJsonObject().get("id").getAsString());
+            }
+            String cursor = "";
+            String firstCursor = null;
+            int order = 0;
+            do {
+                var page = run(world, "get_world_tree", "{\"children_only\":true,\"max_nodes\":128,\"cursor\":\"" + cursor + "\"}");
+                var rows = page.getAsJsonArray("objects");
+                assertTrue(rows.size() <= 128);
+                for (var row : rows) assertEquals(ids.get(order++), row.getAsJsonObject().get("id").getAsString());
+                cursor = page.has("next_cursor") ? page.get("next_cursor").getAsString() : "";
+                if (firstCursor == null) firstCursor = cursor;
+            } while (!cursor.isEmpty());
+            assertEquals(ids.size(), order);
+            run(world, "remove_world_object", "{\"id\":\"" + ids.get(ids.size() - 1) + "\"}");
+            String oldCursor = firstCursor;
+            assertEquals("stale_cursor", assertThrows(ToolException.class, () -> run(world, "get_world_tree",
+                    "{\"children_only\":true,\"max_nodes\":128,\"cursor\":\"" + oldCursor + "\"}")).code());
+        }
+    }
+
     @Test void sceneBudgetAccommodatesEscapedObjectNames() throws Exception {
         try (var world = new WorldDomain(project, new PerspectiveCamera(), new Environment())) {
             for (int i = 0; i < 900; i++) group(world, "<".repeat(200), "");

@@ -146,6 +146,8 @@ TOOL get_node_children SCENE RO "List the direct children of an actor in draw or
   LEVEL ALWAYS
   TAG scene_ready
   ARG path str "Actor ID or exact stage path"
+  ARG page_size int DEFAULT -1 "Return 1 to 200 children per page, or -1 for the full listing"
+  ARG cursor str DEFAULT '' "Next cursor from the previous page. Restart without it if child order changes."
 END
 
 TOOL get_node_descendants SCENE RO "List descendants in hierarchy order."

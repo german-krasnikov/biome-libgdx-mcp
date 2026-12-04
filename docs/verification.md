@@ -43,9 +43,9 @@ The audit in the sibling `biome-mcp` checkout measures UTF-8 bytes and `o200k_ba
 
 | Output | Full profile or JSON | Compact default |
 | --- | ---: | ---: |
-| MCP `tools/list` | 72,437 bytes / 16,070 tokens | 2,147 bytes / 509 tokens |
-| MCP tree | 1,551 bytes / 401 tokens | 185 bytes / 66 tokens |
-| CLI tree | 667 bytes / 181 tokens | 77 bytes / 27 tokens |
+| MCP `tools/list` | 17,465 tokens | 556 tokens |
+| MCP tree | 434 tokens | 121 tokens |
+| CLI tree | 181 tokens | 49 tokens |
 
 From this repository root, run the audit after setting up the Gradle-installed 3D fixture.
 

@@ -9,6 +9,8 @@ TOOL get_world_tree SCENE RO "List the live libGDX 3D hierarchy with parent IDs.
   ARG max_nodes int DEFAULT 250 "Maximum number of returned rows"
   ARG root_id str DEFAULT '' "Object ID to start from, or empty for all roots"
   ARG include_ids bool DEFAULT False "Include object IDs on compact text rows"
+  ARG children_only bool DEFAULT False "Page direct children of root_id, or world roots when root_id is empty. Requires default depth."
+  ARG cursor str DEFAULT '' "Next children_only cursor. Restart without it if child order changes."
 END
 
 TOOL inspect_world_object SCENE RO "Inspect a native ModelInstance and its world hierarchy metadata."

@@ -4,8 +4,10 @@ from contextlib import asynccontextmanager
 
 from biome_mcp.mcp.agent_surface import AgentMCP
 from biome_mcp.mcp.compose import strip_titles
+from biome_mcp.mcp.skills import register_skills
 
 from .bridge import LibGdxBridge
+from .skills import BATCH_SKILL
 from .plugins import PluginHost, register_domains
 from .tools._generated_catalog import TOOL_SPECS
 
@@ -35,11 +37,23 @@ def create_server(bridge: LibGdxBridge | None = None, *, plugin_host: PluginHost
     host = register_domains(server, bridge, plugin_host)
     bridge.on_domain_reload = host.on_domain_reload
     server.register_agent_tools()
+    namespaces = sorted({spec["category"] for spec in TOOL_SPECS.values()})
+    namespace_help = {
+        category: "\n".join(
+            f"{name} [{spec['effect']}] {spec['summary']}"
+            for name, spec in sorted(TOOL_SPECS.items()) if spec["category"] == category
+        )
+        for category in namespaces
+    }
+    register_skills(
+        server, batch=BATCH_SKILL, namespace_help=namespace_help,
+        catalog_text="\n\n".join(f"{key}\n{value}" for key, value in namespace_help.items()),
+    )
     return server
 
 
 def main() -> None:
-    create_server(compact=True).run(transport="stdio")
+    create_server(compact=True).run(transport="stdio", show_banner=False)
 
 
 if __name__ == "__main__":

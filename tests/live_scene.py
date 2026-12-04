@@ -81,9 +81,17 @@ async def exercise(call):
     assert (await call("resolve_node_path", path=second["path"]))["id"] == second["id"]
     assert (await call("get_node_path", path=first["id"]))["path"].endswith("#1")
     assert len((await call("get_node_descendants", path=group["id"], depth=1))["nodes"]) == 2
+    first_page = await call("get_node_children", path=group["id"], page_size=1)
+    assert first_page["nodes"][0]["id"] == first["id"]
+    next_page = await call("get_node_children", path=group["id"], page_size=1, cursor=first_page["next_cursor"])
+    assert next_page["nodes"][0]["id"] == second["id"] and not next_page["truncated"]
 
     await call("rename_node", path=second["id"], new_name="second")
     await call("set_node_z_index", path=second["id"], index=0)
+    await expect_error(
+        call, "get_node_children", "stale_cursor", path=group["id"], page_size=1,
+        cursor=first_page["next_cursor"],
+    )
     assert (await call("call_method", path=second["id"], method="getZIndex"))["value"] == 0
     await call("set_transform", path=group["id"], transform={"position": [600, 300], "scale": [2, 2]})
     await call("set_transform", path=first["id"], transform={"position": [15, 20], "rotation": 90})

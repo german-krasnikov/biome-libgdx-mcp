@@ -6,7 +6,7 @@ The desktop runtime uses libGDX **1.14.2** and was verified with the native LWJG
 
 [Play the browser demos](https://german-krasnikov.github.io/biome-libgdx-mcp/html/) · [Standalone HTML files](html/)
 
-For the shared engine core, use revision `f29fdb1` from [biome-game-engine-core-mcp](https://github.com/german-krasnikov/biome-game-engine-core-mcp/tree/f29fdb1f11b754695e6c1a9683ed8e71379258af). CI checks out both shared dependencies at the tested revisions.
+For the shared engine core, use revision `f29fdb1` from [biome-game-engine-core-mcp](https://github.com/german-krasnikov/biome-game-engine-core-mcp/tree/f29fdb1f11b754695e6c1a9683ed8e71379258af). CI checks out biome-mcp 0.2.0 at `51fc3ccaf403` and the shared engine core at the revision above.
 
 ## Install from source
 
@@ -31,7 +31,7 @@ uv sync --project server --locked --reinstall-package biome-mcp
 server/.venv/bin/libgdx-mcp list
 ```
 
-The compact profile uses the sibling `biome-mcp` revision `d6c8112` or a newer revision containing `biome_mcp.mcp.agent_surface`. Updating an existing environment requires reinstalling that local package as shown above.
+Use the sibling `biome-mcp` checkout for version 0.2.0, which uses FastMCP 4.2.6. Reinstall that local package when updating an existing environment.
 
 To install a launcher on your user PATH instead, run this from the repository root:
 
@@ -86,6 +86,8 @@ The runtime publishes a discovery record in the project's `temp/biome-mcp/` dire
 
 The [generated catalog](docs/tools.md) describes 156 engine tools, including 21 for the 3D world. By default, `libgdx-mcp serve` advertises four MCP tools. Search the catalog with `discover_tools`, inspect a signature with `tool_help`, and dispatch by effect with `read_game_tool` or `edit_game_tool`. Set the client's arguments to `["serve", "--profile", "full"]` to advertise the individual typed engine tools used by existing clients.
 
+Run `libgdx-mcp skills` to list installed skills and `libgdx-mcp skills libgdx-batch` to read the batch guide offline. Both MCP profiles publish the guide as the native skill `skill://libgdx-batch/SKILL.md`, the `batch_guide` prompt, and the `biome://skills/libgdx-batch` resource.
+
 ```sh
 libgdx-mcp list world
 libgdx-mcp describe get_world_tree
@@ -94,7 +96,9 @@ libgdx-mcp call get_editor_status '{}' --fields state --etag
 libgdx-mcp call screenshot_game '{}' --image ./capture.png
 ```
 
-`list` and `describe` work offline. `tree` and `call` use the configured live project. Use `tree --world` for the native 3D hierarchy and `tree` for Scene2D. Tree output defaults to bounded text with native IDs available via `--ids` or `include_ids: true`. Use `--root`, `--depth`, and `--limit` to narrow the tree, `--summary` for counts, or `--json` for structured output.
+`list` and `describe` work offline. `tree` and `call` use the configured live project. Use `tree --world` for the native 3D hierarchy and `tree` for Scene2D. Tree output defaults to bounded text with native IDs. For labels only, use `--no-ids` or `include_ids: false`. Use `--root`, `--depth`, and `--limit` to narrow the tree, `--summary` for counts, or `--json` for structured output.
+
+Use `tree --children --root ID --limit 50 --json` to page a wide branch. Pass the returned `next_cursor` to `--cursor` with the same root. If sibling membership or order changes, start again with an empty cursor. With `--world`, omit `--root` to page the world roots. For Scene2D, omit `--root` to page Stage root actors.
 
 Read calls can select top-level result keys with `--fields` or MCP's `fields`. Text row limits default to 50. To check for changes, repeat the same read and options with the returned ETag as `--if-none-match` or MCP's `if_none_match`. The bridge performs the read and returns a short `not_modified` result when the selected output matches. For transactional Stage edits, pass `execute_batch` a list of supported Stage queries and Actor property edits. Supported writes are `rename_node`, `set_node_z_index`, `set_node_visible`, `set_node_property`, `set_transform`, and `reset_node_transform`. Screenshots arrive as MCP image content. With the CLI, `--image` writes to a new file and stdout reports image metadata.
 

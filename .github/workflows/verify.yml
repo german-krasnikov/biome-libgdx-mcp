@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: german-krasnikov/biome-mcp
-          ref: d6c811265e314242575852cf1a34b1ea3c56ef1c
+          ref: 51fc3ccaf4033718e2a3d3740b3beb74d0ac94be
           path: biome-mcp
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -29,6 +29,11 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/uv-env"
           "$RUNNER_TEMP/uv-env/bin/pip" install uv==0.12.1
           "$RUNNER_TEMP/uv-env/bin/uv" run --project server --locked pytest server/tests -m 'not live' -q
+      - name: Verify the compact catalog token budget
+        working-directory: biome-libgdx-mcp
+        run: |
+          "$RUNNER_TEMP/uv-env/bin/uv" run --project server --locked --with tiktoken==0.14.0 \
+            python ../biome-mcp/tests/live_engine_efficiency.py libgdx --catalog-only
       - name: Build runtime and desktop fixtures
         working-directory: biome-libgdx-mcp
         run: JAVA_HOME="$JAVA_HOME_21_X64" ./gradlew :runtime:test :test-project:installDist :test-project-3d:installDist

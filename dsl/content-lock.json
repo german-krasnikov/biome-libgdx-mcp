@@ -3,30 +3,30 @@
   "sources": {
     "dsl/access.contract": "sha256:9d30ea5b037143e85016964cace662ba66be0f2db290969bbeaf7dfc3cd34b8b",
     "dsl/access.logic": "sha256:2fd3691cd15ee2b4bb15eedfff6a9600752e8b403f2f635292741d74225b432d",
-    "dsl/biome.project": "sha256:b392d4c31832e930aa2570eb5ff43938251f068c00eb02e38a92a5965559710d",
+    "dsl/biome.project": "sha256:45fbb25e92591a15845dc1f478f3581c133bf23ca2d7f50cadad74477d41ecc1",
     "dsl/emit-access.mjs": "sha256:ed78236804dff67fb74cb351d5b7d7328354b0e741edf6749881744ba84b4516",
-    "dsl/generate.py": "sha256:bbd371b1410ec3fabe4a75c6f317b7e1938cd8fb64a52cbf6824bf410e9df69b",
+    "dsl/generate.py": "sha256:ffbd2abc70d6155110eeb98927e761c031dcc3d2915bd20b304829ca528748f0",
     "dsl/host-expectations.core-data": "sha256:7eb6c5b212ded2405ffa43a978e1935cf4b0ef3314d15d2e180637571ff4afa6",
     "dsl/host-tools.biome": "sha256:d1151167d07beac254d0e4b23e9b418249547b3b5b2953c099692e9ce52b98a2",
     "dsl/media-expectations.core-data": "sha256:6f954ef5c66c421bedf66e07c18a4b330464c3b954db350534dd5be61c29a64d",
     "dsl/media-tools.biome": "sha256:08c503b91d52629f91ad26483c2c262a4d30eff24c48c20c4b98d2ecceb09138",
     "dsl/project.lock": "sha256:b13ee53598750e958d332eb1e8fc65b2d6774cbc005aea4df021f4e1229e205d",
     "dsl/read-interface-bindings.mjs": "sha256:3e74d4747c307f2daecd99cf5bb3467a41736993a2c20b7e878fcf6a6cb7b147",
-    "dsl/scene-expectations.core-data": "sha256:79cfdde0828b48c37f47dfffc0eb45f5bc4108104ffc5b8d877a70f46b701ec9",
-    "dsl/scene-tools.biome": "sha256:3aef7a70ee83f80dae042c93d8373aa24574d9464a224ceb10c547a71be5338f",
+    "dsl/scene-expectations.core-data": "sha256:0f67c3d4eaa71844930551cde0dccaacbccc0a185cf78025945b55d76c6cc261",
+    "dsl/scene-tools.biome": "sha256:bf972bf0911dbdbbcf54ce1fef405977afeab3cb1afd93759f8eb78b4efc3d53",
     "dsl/settings-expectations.core-data": "sha256:0155a7b10f341bd595023c14828561a63ca13fd0b8bb8c90afdd1c3e76072fe2",
     "dsl/settings-tools.biome": "sha256:88acf0e6a01e09a5e0a32aca352fcb8ff0964acc6494585dff9804e06bb211a7",
-    "dsl/world-expectations.core-data": "sha256:8b23d0630a7d03aa7bb63b3a3588b79ef9f2b40972231a009f907cb65a07ae22",
-    "dsl/world-tools.biome": "sha256:bccbd428b83bdadad2ad62973cb9c4fd3a8768913bb6a5aa3d6a7313b0d2093e"
+    "dsl/world-expectations.core-data": "sha256:a1dff8fb19ebd4c5dda1a51f6d8e6c887801cb1323d063526411710b6897a302",
+    "dsl/world-tools.biome": "sha256:27f906c8e2d96775b1f04fe7c956e135a593eea4e50a23a0aa6b0ec2d43e569d"
   },
   "targets": {
-    "docs/tools.md": "sha256:99444f69f227b6d37c4eac1393f702bf82057fb9137db766b629fdade34ce09b",
+    "docs/tools.md": "sha256:21982ba3b4cb841f86a7cfe711adad87fa82e96678888a64933362efd68ead3f",
     "dsl/generated/access.d.mts": "sha256:9d750f291044cfe11a9472fe808418690caec1299ee65df5791b45218b7716c2",
     "dsl/generated/access.inputs.json": "sha256:d3009612532ea6f309e372396f3fc2c75e6fa370152fda50f776b1c4370ff1a2",
     "dsl/generated/access.mjs": "sha256:8b5b34f392a78a2bc23689fcb0ea83edc5c6890d9c339c9ab346a975eeec2aa3",
     "runtime/src/main/resources/dev/biome/gdx/access-allow.json": "sha256:b1a8070e538ecc1bb72e878554f8132bedca645150fb2ade4309970d7ac5397a",
-    "runtime/src/main/resources/dev/biome/gdx/tool-specs.json": "sha256:887dc808d6cdae76744e37c5855dd57bc0e779ade61431d82898b2bfe4c3cb75",
-    "server/src/libgdx_mcp/tools/_generated_catalog.py": "sha256:03c780f229ff47c4d428e83df67c7a3b34064a1d61fd0ab6b440e6404689ee36",
-    "server/src/libgdx_mcp/tools/_generated_server.py": "sha256:fe9bcaddcd6008e541700c338dfe640f4f3df45b90c8be41230267b2dbf25770"
+    "runtime/src/main/resources/dev/biome/gdx/tool-specs.json": "sha256:2767984587655953538e6b3d86905b8253d1485f293437a98f228dffe19a69e2",
+    "server/src/libgdx_mcp/tools/_generated_catalog.py": "sha256:bc62425f277fbee7fcc7417e8e7708b749d191d198e3b8e1ad97865d3915874a",
+    "server/src/libgdx_mcp/tools/_generated_server.py": "sha256:56b0a0484f7783af979f541bfb0bc875cd54e30e269b5997a7de958448b6ce19"
   }
 }

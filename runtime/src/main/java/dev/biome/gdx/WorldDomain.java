@@ -49,6 +49,7 @@ public final class WorldDomain implements AutoCloseable {
     private static final Set<String> PRIMITIVES = Set.of("box", "sphere", "cylinder", "cone", "group");
     private static final Set<String> DOCUMENT_FIELDS = Set.of("format", "version", "objects");
     private static final Set<String> OBJECT_FIELDS = Set.of("id", "name", "primitive", "size", "parent_id", "matrix", "color");
+    private final ChildPages childPages = new ChildPages();
     private final Thread owner = Thread.currentThread();
     private final PerspectiveCamera activeCamera;
     private final Environment environment;
@@ -236,49 +237,120 @@ public final class WorldDomain implements AutoCloseable {
         for (Entity entity : objects.values()) {
             children.computeIfAbsent(entity.parent, ignored -> new ArrayList<>()).add(entity);
         }
-        List<TreeRow> rows = new ArrayList<>();
-        treeRows(root == null ? children.getOrDefault(null, List.of()) : List.of(root), children, rows, 0);
-        int eligible = (int) rows.stream().filter(row -> depth == -1 || row.depth <= depth).count();
-        boolean truncated = rows.size() > Math.min(eligible, limit);
+        boolean childrenOnly = args.has("children_only") && bool(args.get("children_only"));
+        String cursor = optionalString(args, "cursor", "");
+        if (childrenOnly) {
+            if (depth != -1) throw new IllegalArgumentException("children_only requires the default depth (-1)");
+            return childPage(children, root, rootId, format, limit, cursor, args.has("include_ids") && bool(args.get("include_ids")));
+        }
+        if (!cursor.isEmpty()) throw new IllegalArgumentException("cursor requires children_only");
+        List<Entity> roots = root == null ? children.getOrDefault(null, List.of()) : List.of(root);
+        var scan = new TreeScan();
+        scan.visit(roots, children, 0, depth, limit, true);
+        boolean depthLimited = scan.eligible < scan.total;
+        boolean nodeLimited = scan.rows.size() < scan.eligible;
         var result = new JsonObject();
         if (format.equals("text")) {
-            var text = new StringBuilder("3D world [" + rows.size() + " objects]\n");
+            var text = new StringBuilder("3D world [" + scan.total + " objects]");
             boolean includeIds = args.has("include_ids") && bool(args.get("include_ids"));
-            int shown = 0;
-            for (TreeRow row : rows) {
-                if (shown >= limit) break;
-                if (depth != -1 && row.depth > depth) continue;
-                Entity entity = row.entity;
-                // JSON quoting keeps arbitrary names on one line.
-                text.append("  ".repeat(row.depth)).append(new com.google.gson.JsonPrimitive(entity.name));
-                if (includeIds) text.append(" [").append(entity.id).append(']');
-                text.append('\n');
-                shown++;
+            for (TreeRow row : scan.rows) {
+                appendTreeLine(text, row.entity, row.depth, includeIds);
             }
-            if (truncated) text.append("… ").append(rows.size() - shown).append(" objects omitted\n");
+            if (depthLimited || nodeLimited) {
+                text.append("\n… ").append(scan.total - scan.rows.size()).append(" objects omitted");
+            }
+            result.addProperty("format", format);
             result.addProperty("text", text.toString());
-            return result;
-        }
-        result.addProperty("count", rows.size());
-        result.addProperty("eligible_count", eligible);
-        result.addProperty("truncated", truncated);
-        if (format.equals("json")) {
-            var items = new JsonArray();
-            rows.stream().filter(row -> depth == -1 || row.depth <= depth).limit(limit)
-                    .forEach(row -> items.add(metadata(row.entity, children.getOrDefault(row.entity, List.of()).size())));
-            result.add("objects", items);
         } else {
-            result.addProperty("root_id", rootId.isEmpty() ? null : rootId);
-            result.addProperty("root_count", root == null ? children.getOrDefault(null, List.of()).size() : 1);
-            result.addProperty("managed_count", rows.stream().filter(row -> row.entity.managed()).count());
+            result.addProperty("count", scan.total);
+            result.addProperty("eligible_count", scan.eligible);
+            if (format.equals("json")) {
+                var items = new JsonArray();
+                for (TreeRow row : scan.rows) {
+                    items.add(metadata(row.entity, children.getOrDefault(row.entity, List.of()).size()));
+                }
+                result.add("objects", items);
+            } else {
+                result.addProperty("root_id", rootId.isEmpty() ? null : rootId);
+                result.addProperty("root_count", roots.size());
+                result.addProperty("managed_count", scan.managed);
+            }
+        }
+        result.addProperty("truncated", depthLimited || nodeLimited);
+        if (depthLimited || nodeLimited) {
+            var limits = new JsonObject();
+            var reasons = new JsonArray();
+            if (depthLimited) reasons.add("depth");
+            if (nodeLimited) reasons.add("max_nodes");
+            limits.add("reasons", reasons);
+            limits.addProperty("root_id", rootId);
+            limits.addProperty("depth", depth);
+            limits.addProperty("max_nodes", limit);
+            var resumeRoots = new JsonArray();
+            java.util.stream.Stream.concat(scan.nodeRoots.stream(), scan.depthRoots.stream())
+                    .limit(ChildPages.MAX_RESUME_ROOTS).forEach(resumeRoots::add);
+            if (scan.nodeRoots.size() + scan.depthRoots.size() > ChildPages.MAX_RESUME_ROOTS) {
+                limits.addProperty("resume_roots_truncated", true);
+            }
+            limits.add("resume_roots", resumeRoots);
+            result.add("tree_limits", limits);
         }
         return result;
     }
 
-    private static void treeRows(List<Entity> entities, Map<Entity, List<Entity>> children, List<TreeRow> rows, int depth) {
-        for (Entity entity : entities) {
-            rows.add(new TreeRow(entity, depth));
-            treeRows(children.getOrDefault(entity, List.of()), children, rows, depth + 1);
+    private JsonObject childPage(Map<Entity, List<Entity>> children, Entity root, String rootId,
+                                 String format, int size, String cursor, boolean includeIds) {
+        var siblings = children.getOrDefault(root, List.of());
+        var page = childPages.slice(rootId, siblings.size(), size, cursor, i -> siblings.get(i).id);
+        var result = new JsonObject();
+        result.addProperty("count", siblings.size());
+        result.addProperty("truncated", !page.nextCursor().isEmpty());
+        if (!page.nextCursor().isEmpty()) result.addProperty("next_cursor", page.nextCursor());
+        if (format.equals("text")) {
+            var text = new StringBuilder("3D children [" + siblings.size() + " objects]");
+            for (int i = page.start(); i < page.end(); i++) appendTreeLine(text, siblings.get(i), 0, includeIds);
+            result.addProperty("format", format);
+            result.addProperty("text", text.toString());
+        } else if (format.equals("json")) {
+            var rows = new JsonArray();
+            for (int i = page.start(); i < page.end(); i++) {
+                Entity entity = siblings.get(i);
+                rows.add(metadata(entity, children.getOrDefault(entity, List.of()).size()));
+            }
+            result.add("objects", rows);
+        }
+        return result;
+    }
+
+    private static void appendTreeLine(StringBuilder text, Entity entity, int depth, boolean includeIds) {
+        // JSON quoting keeps arbitrary names on one line.
+        text.append('\n').append("  ".repeat(depth)).append(new com.google.gson.JsonPrimitive(entity.name));
+        if (includeIds) text.append(" [").append(entity.id).append(']');
+    }
+
+    private static final class TreeScan {
+        private final List<TreeRow> rows = new ArrayList<>();
+        private final Set<String> depthRoots = new java.util.LinkedHashSet<>();
+        private final Set<String> nodeRoots = new java.util.LinkedHashSet<>();
+        private int total;
+        private int eligible;
+        private int managed;
+
+        private void visit(List<Entity> entries, Map<Entity, List<Entity>> children, int depth,
+                           int maxDepth, int limit, boolean parentShown) {
+            for (Entity entity : entries) {
+                total++;
+                if (entity.managed()) managed++;
+                boolean inDepth = maxDepth == -1 || depth <= maxDepth;
+                if (inDepth) eligible++;
+                boolean shown = inDepth && rows.size() < limit;
+                if (shown) rows.add(new TreeRow(entity, depth));
+                if (!shown && parentShown) {
+                    String parentId = entity.parent == null ? "" : entity.parent.id;
+                    (inDepth ? nodeRoots : depthRoots).add(parentId);
+                }
+                visit(children.getOrDefault(entity, List.of()), children, depth + 1, maxDepth, limit, shown);
+            }
         }
     }
 

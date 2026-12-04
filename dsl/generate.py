@@ -79,7 +79,8 @@ def verify_expectations(specs: dict, files: list[Path]) -> None:
 def generate_server(tools: list[dict]) -> str:
     lines = [
         f"# {HEADER}", "from typing import Annotated", "",
-        "from mcp.types import CallToolResult, ToolAnnotations",
+        "from fastmcp.tools import ToolResult",
+        "from mcp_types import ToolAnnotations",
         "from pydantic import Field, JsonValue, StrictBool, StrictFloat, StrictInt, StrictStr", "",
         "from .runtime import call_editor", "",
     ]
@@ -109,7 +110,7 @@ def generate_server(tools: list[dict]) -> str:
             "            openWorldHint=False,",
             "        ),",
             "    )",
-            f"    async def {name}({('*, ' if args else '') + ', '.join(args)}) -> CallToolResult:",
+            f"    async def {name}({('*, ' if args else '') + ', '.join(args)}) -> ToolResult:",
             f"        return await call_editor(bridge, {name!r}, {{{values}}})",
             "",
         ])

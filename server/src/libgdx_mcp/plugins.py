@@ -154,5 +154,5 @@ def register_domains(server, bridge, host=None):
     if host.failures or not TOOL_SPECS.keys() <= host.commands.keys():
         raise RuntimeError(f"Incomplete libGDX tool registration: {host.failures}")
     for fn, options in host.commands.values():
-        server.add_tool(fn, **options)
+        server.tool(**options)(fn)
     return host

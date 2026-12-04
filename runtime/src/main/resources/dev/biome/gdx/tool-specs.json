@@ -1488,6 +1488,16 @@
       "path": {
         "type": "string",
         "required": true
+      },
+      "page_size": {
+        "type": "int",
+        "required": false,
+        "default": -1
+      },
+      "cursor": {
+        "type": "string",
+        "required": false,
+        "default": ""
       }
     },
     "contract": null
@@ -2238,6 +2248,16 @@
         "type": "bool",
         "required": false,
         "default": false
+      },
+      "children_only": {
+        "type": "bool",
+        "required": false,
+        "default": false
+      },
+      "cursor": {
+        "type": "string",
+        "required": false,
+        "default": ""
       }
     },
     "contract": null

@@ -13,7 +13,7 @@ TOOL {id: call_method effect: RO args: [{name: path type: string} {name: method 
 TOOL {id: get_node_path effect: RO args: [{name: path type: string}]}
 TOOL {id: resolve_node_path effect: RO args: [{name: path type: string}]}
 TOOL {id: get_node_ancestors effect: RO args: [{name: path type: string}]}
-TOOL {id: get_node_children effect: RO args: [{name: path type: string}]}
+TOOL {id: get_node_children effect: RO args: [{name: path type: string} {name: page_size type: int default: -1} {name: cursor type: string default: ""}]}
 TOOL {id: get_node_descendants effect: RO args: [{name: path type: string} {name: depth type: int default: -1}]}
 TOOL {id: find_nodes_by_type effect: RO args: [{name: class_name type: string}]}
 TOOL {id: get_scene_statistics effect: RO args: []}

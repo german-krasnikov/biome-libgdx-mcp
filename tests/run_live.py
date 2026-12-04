@@ -17,7 +17,7 @@ from live_media import exercise as exercise_media
 from live_scene import exercise as exercise_scene
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
-from mcp.types import ImageContent
+from mcp_types import ImageContent
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "test-project"

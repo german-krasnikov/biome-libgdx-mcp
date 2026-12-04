@@ -79,7 +79,7 @@ Generated from the Biome TOOL definitions. The CLI lists the same tools with `li
 | `find_nodes_by_type(class_name: string)` | SCENE | RO | Find actors with an exact runtime class name. | — |
 | `get_actor_actions(path: string)` | SCENE | RO | List actions currently attached to the actor. | — |
 | `get_node_ancestors(path: string)` | SCENE | RO | List ancestor Groups starting with the immediate parent. | — |
-| `get_node_children(path: string)` | SCENE | RO | List the direct children of an actor in draw order. | — |
+| `get_node_children(path: string, page_size: int = -1, cursor: string = "")` | SCENE | RO | List the direct children of an actor in draw order. | — |
 | `get_node_descendants(path: string, depth: int = -1)` | SCENE | RO | List descendants in hierarchy order. | — |
 | `get_node_path(path: string)` | SCENE | RO | Read the exact stage path for an actor ID. | — |
 | `get_scene_fingerprint()` | SCENE | RO | Hash the current stage snapshot. | — |
@@ -91,7 +91,7 @@ Generated from the Biome TOOL definitions. The CLI lists the same tools with `li
 | `get_world_material(id: string)` | SCENE | RO | Inspect native ModelInstance material slots. | — |
 | `get_world_scene_info()` | SCENE | RO | Read the managed scene path and unsaved change state. | — |
 | `get_world_transform(id: string, space: string = "local")` | SCENE | RO | Inspect a local or world 3D transform with its column-major matrix. | — |
-| `get_world_tree(format: string = "json", depth: int = -1, max_nodes: int = 250, root_id: string = "", include_ids: bool = false)` | SCENE | RO | List the live libGDX 3D hierarchy with parent IDs. | — |
+| `get_world_tree(format: string = "json", depth: int = -1, max_nodes: int = 250, root_id: string = "", include_ids: bool = false, children_only: bool = false, cursor: string = "")` | SCENE | RO | List the live libGDX 3D hierarchy with parent IDs. | — |
 | `hit_test(point: list, touchable: bool = true)` | SCENE | RO | Hit-test a point through Stage.hit. | — |
 | `inspect_world_object(id: string)` | SCENE | RO | Inspect a native ModelInstance and its world hierarchy metadata. | — |
 | `instance_scene(path: string, parent_path: string = "/")` | SCENE | RW | Instantiate a managed Scene2D document as a Group inside the Stage. | scene_graph.instance_scene |

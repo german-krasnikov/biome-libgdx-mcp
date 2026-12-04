@@ -16,7 +16,7 @@ from libgdx_mcp.tools._generated_catalog import TOOL_SPECS
 from live_3d import exercise
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
-from mcp.types import TextContent
+from mcp_types import TextContent
 from run_live import ROOT, client, desktop, exercise_settings
 
 world_desktop = partial(
@@ -68,14 +68,20 @@ async def verify_compact(directory):
             "output": "json", "fields": ["count", "eligible_count", "truncated"],
         }
         summary = json.loads(await read_text(**request, etag=True))
-        assert summary["result"] == {"count": 3, "eligible_count": 1, "truncated": True}
+        assert summary["result"] == {
+            "count": 3, "eligible_count": 1, "truncated": True,
+            "tree_limits": {"reasons": ["depth"], "root_id": "tower", "depth": 0,
+                            "max_nodes": 250, "resume_roots": ["tower"]},
+        }
         unchanged = json.loads(await read_text(**request, if_none_match=summary["etag"]))
         assert unchanged == {"not_modified": True, "etag": summary["etag"]}
         stage = json.loads(await read_text(
             tool="get_scene_tree", args={"format": "summary", "depth": 0}, output="json",
             fields=["count", "child_count", "truncated"],
         ))
+        limits = stage.pop("tree_limits")
         assert stage == {"count": 1, "child_count": 1, "truncated": True}
+        assert limits["reasons"] == ["depth"] and limits["resume_roots"] == [limits["root_id"]]
     print("3D compact stdio: native text, summary field selection and conditional reads verified", flush=True)
 
 

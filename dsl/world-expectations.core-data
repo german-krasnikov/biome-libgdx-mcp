@@ -1,4 +1,4 @@
-TOOL {id: get_world_tree effect: RO args: [{name: format type: string default: "json"} {name: depth type: int default: -1} {name: max_nodes type: int default: 250} {name: root_id type: string default: ""} {name: include_ids type: bool default: false}]}
+TOOL {id: get_world_tree effect: RO args: [{name: format type: string default: "json"} {name: depth type: int default: -1} {name: max_nodes type: int default: 250} {name: root_id type: string default: ""} {name: include_ids type: bool default: false} {name: children_only type: bool default: false} {name: cursor type: string default: ""}]}
 TOOL {id: inspect_world_object effect: RO args: [{name: id type: string}]}
 TOOL {id: create_world_primitive effect: RW args: [{name: name type: string} {name: primitive type: string} {name: size type: any default: null} {name: parent_id type: string default: ""}]}
 TOOL {id: rename_world_object effect: RW_IDEM args: [{name: id type: string} {name: name type: string}]}

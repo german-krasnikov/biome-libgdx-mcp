@@ -45,6 +45,7 @@ final class SceneInspection {
         TOOLS = List.copyOf(tools);
     }
 
+    private final ChildPages childPages = new ChildPages();
     private final Stage stage;
     private final SceneTree tree;
     private final SceneDocuments documents;
@@ -69,7 +70,7 @@ final class SceneInspection {
             case "call_method" -> callMethod(find(args), args);
             case "get_node_path", "resolve_node_path" -> summary(find(args));
             case "get_node_ancestors" -> ancestors(find(args));
-            case "get_node_children" -> nodeList(SceneTree.children(find(args)));
+            case "get_node_children" -> childPage(find(args), args);
             case "get_node_descendants" -> nodeList(SceneTree.descendants(find(args), depth(args)));
             case "find_nodes_by_type" -> findByType(string(args.get("class_name")));
             case "get_scene_statistics" -> statistics();
@@ -155,49 +156,69 @@ final class SceneInspection {
         if (limit == -1) limit = compact ? MAX_TREE_NODES : Integer.MAX_VALUE;
         int maxDepth = requestedDepth < 0 ? (compact ? MAX_TREE_DEPTH : Integer.MAX_VALUE) : requestedDepth;
         List<TreeRow> rows = new ArrayList<>();
-        boolean truncated = collectTree(root, 0, maxDepth, limit, rows, compact || requestedDepth < 0);
+        var depthRoots = new java.util.LinkedHashSet<String>();
+        var nodeRoots = new java.util.LinkedHashSet<String>();
+        collectTree(root, maxDepth, limit, rows, depthRoots, nodeRoots);
+        var result = new LinkedHashMap<String, Object>();
+        boolean truncated = !depthRoots.isEmpty() || !nodeRoots.isEmpty();
         if (format.equals("summary")) {
             int childCount = root instanceof Group group ? group.getChildren().size : 0;
-            return Map.of("format", format, "root_id", tree.id(root), "child_count", childCount,
-                    "count", rows.size(), "truncated", truncated);
-        }
-        if (format.equals("text")) {
+            result.put("format", format);
+            result.put("root_id", tree.id(root));
+            result.put("child_count", childCount);
+            result.put("count", rows.size());
+        } else if (format.equals("text")) {
             boolean includeIds = args.has("include_ids") && bool(args.get("include_ids"));
-            return Map.of("format", format, "text", treeText(rows, includeIds, truncated),
-                    "count", rows.size(), "truncated", truncated);
+            result.put("format", format);
+            result.put("text", treeText(rows, includeIds) + (truncated ? "\n… (truncated)" : ""));
+            result.put("count", rows.size());
+        } else {
+            result.put("root", treeJson(rows));
         }
-        Map<String, Object> result = new LinkedHashMap<>();
-        result.put("root", treeJson(rows));
-        if (truncated) result.put("truncated", true);
+        if (truncated || compact) result.put("truncated", truncated);
+        if (truncated) {
+            var reasons = new ArrayList<String>(2);
+            if (!depthRoots.isEmpty()) reasons.add("depth");
+            if (!nodeRoots.isEmpty()) reasons.add("max_nodes");
+            var resumeRoots = new ArrayList<>(nodeRoots);
+            resumeRoots.addAll(depthRoots);
+            var limits = new LinkedHashMap<String, Object>(Map.of(
+                    "reasons", reasons, "root_id", tree.id(root),
+                    "depth", maxDepth == Integer.MAX_VALUE ? -1 : maxDepth,
+                    "max_nodes", limit == Integer.MAX_VALUE ? -1 : limit,
+                    "resume_roots", resumeRoots.subList(0, Math.min(resumeRoots.size(), ChildPages.MAX_RESUME_ROOTS))));
+            if (resumeRoots.size() > ChildPages.MAX_RESUME_ROOTS) limits.put("resume_roots_truncated", true);
+            result.put("tree_limits", limits);
+        }
         return result;
     }
 
-    private static boolean collectTree(Actor actor, int depth, int maxDepth, int maxNodes, List<TreeRow> rows,
-                                       boolean reportDepthLimit) {
+    private void collectTree(Actor root, int maxDepth, int maxNodes, List<TreeRow> rows,
+                             Set<String> depthRoots, Set<String> nodeRoots) {
         var pending = new java.util.ArrayDeque<TreeRow>();
-        pending.push(new TreeRow(actor, depth));
-        boolean truncated = false;
+        pending.push(new TreeRow(root, 0));
         while (!pending.isEmpty()) {
             TreeRow row = pending.pop();
             rows.add(row);
             if (row.actor() instanceof Group group && !group.getChildren().isEmpty()) {
                 if (row.depth() == maxDepth) {
-                    truncated |= reportDepthLimit;
+                    depthRoots.add(tree.id(group));
                 } else {
-                    int available = maxNodes - rows.size();
-                    int children = Math.min(available, group.getChildren().size);
-                    truncated |= children < group.getChildren().size;
+                    int children = Math.min(maxNodes - rows.size(), group.getChildren().size);
+                    if (children < group.getChildren().size) nodeRoots.add(tree.id(group));
                     for (int i = children - 1; i >= 0; i--) {
                         pending.push(new TreeRow(group.getChild(i), row.depth() + 1));
                     }
                 }
             }
-            if (rows.size() == maxNodes) return truncated || !pending.isEmpty();
+            if (rows.size() == maxNodes) {
+                for (TreeRow remainder : pending) nodeRoots.add(tree.id(remainder.actor().getParent()));
+                return;
+            }
         }
-        return truncated;
     }
 
-    private String treeText(List<TreeRow> rows, boolean includeIds, boolean truncated) {
+    private String treeText(List<TreeRow> rows, boolean includeIds) {
         StringBuilder text = new StringBuilder();
         for (TreeRow row : rows) {
             Actor actor = row.actor();
@@ -216,7 +237,6 @@ final class SceneInspection {
             text.append("  ".repeat(row.depth())).append(name).append(" (").append(className).append(')');
             if (includeIds) text.append(" [").append(tree.id(actor)).append(']');
         }
-        if (truncated) text.append("\n… (truncated)");
         return text.toString();
     }
 
@@ -241,6 +261,23 @@ final class SceneInspection {
         Map<String, Object> node = summary(actor);
         node.put("children", new ArrayList<>());
         return node;
+    }
+
+    private Map<String, Object> childPage(Actor actor, JsonObject args) {
+        int size = args.has("page_size") ? integer(args.get("page_size")) : -1;
+        String cursor = args.has("cursor") ? string(args.get("cursor")) : "";
+        if (size == -1 && cursor.isEmpty()) return nodeList(SceneTree.children(actor));
+        if (size < 1 || size > 200) throw new IllegalArgumentException("page_size must be 1–200 for child pages");
+        if (!(actor instanceof Group group)) {
+            childPages.slice(tree.id(actor), 0, size, cursor, ignored -> "");
+            return Map.of("nodes", List.of(), "truncated", false);
+        }
+        var children = group.getChildren();
+        var page = childPages.slice(tree.id(actor), children.size, size, cursor, i -> tree.id(children.get(i)));
+        var rows = new ArrayList<Map<String, Object>>();
+        for (int i = page.start(); i < page.end(); i++) rows.add(summary(children.get(i)));
+        if (page.nextCursor().isEmpty()) return Map.of("nodes", rows, "truncated", false);
+        return Map.of("nodes", rows, "truncated", true, "next_cursor", page.nextCursor());
     }
 
     private Map<String, Object> nodeList(List<Actor> nodes) {

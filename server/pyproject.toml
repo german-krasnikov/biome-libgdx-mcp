@@ -5,7 +5,7 @@ description = "MCP server for libGDX runtime editor automation"
 requires-python = ">=3.11"
 dependencies = [
   "biome-editor-core==0.1.0",
-  "biome-mcp[mcp]==0.1.0",
+  "biome-mcp==0.2.0",
 ]
 
 [project.scripts]

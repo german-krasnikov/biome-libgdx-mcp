@@ -82,6 +82,32 @@ final class SceneRuntimeTest {
             var text = invoke(tools, "get_scene_tree", "{\"format\":\"text\",\"max_nodes\":10}");
             assertTrue(text.get("truncated").getAsBoolean());
             assertEquals(10, text.get("count").getAsInt());
+            assertEquals("max_nodes", text.getAsJsonObject("tree_limits").getAsJsonArray("reasons").get(0).getAsString());
+            var bounded = invoke(tools, "get_scene_tree", "{\"depth\":0}");
+            var limits = bounded.getAsJsonObject("tree_limits");
+            assertEquals("depth", limits.getAsJsonArray("reasons").get(0).getAsString());
+            var rootId = bounded.getAsJsonObject("root").get("id").getAsString();
+            assertEquals(rootId, limits.getAsJsonArray("resume_roots").get(0).getAsString());
+            var children = invoke(tools, "get_node_children", "{\"path\":\"" + rootId + "\"}");
+            assertEquals(1006, children.getAsJsonArray("nodes").size());
+            String cursor = "";
+            String firstCursor = null;
+            int order = 0;
+            do {
+                var page = invoke(tools, "get_node_children", "{\"path\":\"" + rootId +
+                        "\",\"page_size\":200,\"cursor\":\"" + cursor + "\"}");
+                for (var child : page.getAsJsonArray("nodes")) {
+                    assertEquals(children.getAsJsonArray("nodes").get(order++).getAsJsonObject().get("id"),
+                            child.getAsJsonObject().get("id"));
+                }
+                cursor = page.has("next_cursor") ? page.get("next_cursor").getAsString() : "";
+                if (firstCursor == null) firstCursor = cursor;
+            } while (!cursor.isEmpty());
+            assertEquals(1006, order);
+            stage.getRoot().getChild(0).toFront();
+            String oldCursor = firstCursor;
+            assertEquals("stale_cursor", assertThrows(ToolException.class, () -> invoke(tools, "get_node_children",
+                    "{\"path\":\"" + rootId + "\",\"page_size\":200,\"cursor\":\"" + oldCursor + "\"}")).code());
         } finally {
             stage.dispose();
             Gdx.graphics = previous;
