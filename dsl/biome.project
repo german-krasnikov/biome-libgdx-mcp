@@ -1,4 +1,4 @@
-TOOLCHAIN 997f01f056cf6559c0d745504b5e0911e2a5e8ce
+TOOLCHAIN b5466d2a4bff0cabfe30846567c4af92c0796d8f
 CONSTRUCTS EXT ../../biome-game-engine-core-mcp/dsl/constructs AT f29fdb1f11b754695e6c1a9683ed8e71379258af
 
 GENERATE access logic generate --source {dir}/access.logic --contract {dir}/access.contract --out {dir}/generated --standalone --compact
