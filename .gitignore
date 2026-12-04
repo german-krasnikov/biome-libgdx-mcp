@@ -56,3 +56,17 @@ hs_err_pid*
 temp/biome-mcp/
 .biome/
 local/
+
+# Local plans and agent settings
+.agent/
+.cursor/
+.windsurf/
+.gemini/
+.opencode/
+.cline/
+.roo/
+AGENTS.md
+GEMINI.md
+**/.vscode/mcp.json
+.cursorrules
+.windsurfrules
