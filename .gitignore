@@ -1,0 +1,20 @@
+
+# Local plans and agent settings
+Plans/
+.claude/
+.agents/
+.agent/
+.codex/
+.cursor/
+.windsurf/
+.gemini/
+.opencode/
+.cline/
+.roo/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.mcp.json
+**/.vscode/mcp.json
+.cursorrules
+.windsurfrules
