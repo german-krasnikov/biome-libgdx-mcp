@@ -6,32 +6,20 @@ The desktop runtime uses libGDX **1.14.2** and was verified with the native LWJG
 
 [Play or download the browser demos](https://german-krasnikov.github.io/biome-html/libgdx/)
 
-For the shared engine core, use revision `c6f5865` from [biome-game-engine-core-mcp](https://github.com/german-krasnikov/biome-game-engine-core-mcp/tree/c6f5865224e569eff2649d62c8e7dbe353f99379). CI checks out biome-mcp 0.2.0 at `595fa241c579` and the shared engine core at the revision above.
+The server requires `biome-editor-core`, which installs the shared `biome-mcp` runtime. CI uses the revisions from `server/uv.lock` for its source-based checks.
 
 ## Install from source
 
 Use Git, Python 3.11 or later, [uv](https://docs.astral.sh/uv/), and a native JDK 21. You also need a graphical desktop session for the LWJGL3 fixture. The repository includes the Gradle wrapper.
 
-Place the checkouts beside one another so that uv can resolve the local Python packages from `server/pyproject.toml`.
-
-```text
-workspace/
-  biome-libgdx-mcp/
-  biome-mcp/
-  biome-game-engine-core-mcp/
-```
-
-From the directory containing this checkout, obtain the sibling repositories using your Git credentials.
+Run from this repository's root:
 
 ```sh
-git clone https://github.com/german-krasnikov/biome-mcp.git
-git clone https://github.com/german-krasnikov/biome-game-engine-core-mcp.git
-cd biome-libgdx-mcp
-uv sync --project server --locked --reinstall-package biome-mcp
+uv sync --project server --locked
 server/.venv/bin/libgdx-mcp list
 ```
 
-The uv lock selects the tested Git revisions of biome-mcp 0.2.0 (FastMCP 4.2.6) and biome-editor-core. The sibling checkouts are used for code generation and the catalog audit.
+The uv lock selects the tested Git revisions of biome-mcp 0.2.0 (FastMCP 4.2.6) and biome-editor-core. For code generation, place the pinned `biome-game-engine-core-mcp` and local `biome-dsl` checkouts alongside this repository. The catalog audit uses a sibling `biome-mcp` checkout at the locked revision.
 
 To install a launcher on your user PATH instead, run this from the repository root:
 
