@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: german-krasnikov/biome-mcp
-          ref: 51fc3ccaf4033718e2a3d3740b3beb74d0ac94be
+          ref: 595fa241c579a3078a570d02f8087defdefd3073
           path: biome-mcp
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:

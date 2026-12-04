@@ -5,7 +5,7 @@ description = "MCP server for libGDX runtime editor automation"
 requires-python = ">=3.11"
 dependencies = [
   "biome-editor-core @ git+https://github.com/german-krasnikov/biome-game-engine-core-mcp.git@c6f5865224e569eff2649d62c8e7dbe353f99379",
-  "biome-mcp @ git+https://github.com/german-krasnikov/biome-mcp.git@51fc3ccaf4033718e2a3d3740b3beb74d0ac94be",
+  "biome-mcp @ git+https://github.com/german-krasnikov/biome-mcp.git@595fa241c579a3078a570d02f8087defdefd3073",
 ]
 
 [project.scripts]
