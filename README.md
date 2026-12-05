@@ -7,6 +7,25 @@ with the bundled 3D fixture below. No MCP client is needed.
 
 ## Quickstart
 
+With the bundled 3D fixture running and its project selected (see setup below), read its live hierarchy.
+
+```sh
+server/.venv/bin/libgdx-mcp tree --world --no-ids
+```
+
+```text
+3D world [6 objects]
+"Floor"
+"Tower"
+  "Rotor"
+  "Beacon"
+```
+
+Excerpt from the bundled fixture. The command reads the registered objects without editing them.
+
+<details>
+<summary>Setup and prerequisites</summary>
+
 Install Git, Python 3.11 or later, [uv](https://docs.astral.sh/uv/), and a native JDK 21. Use a graphical macOS session for the tested LWJGL3 desktop path. The repository includes the Gradle wrapper.
 
 From a shell, clone the repository, install the locked Python server, and launch the fixture.
@@ -19,28 +38,18 @@ export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
 ./gradlew :test-project-3d:run
 ```
 
-Leave the fixture window open. In a second terminal at the same repository root, check the connection and inspect the live world.
+Leave the fixture window open. In a second terminal at the same repository root, select the running project, then run the tree command above.
 
 ```sh
 export LIBGDX_MCP_PROJECT_PATH="$(pwd -P)/test-project-3d"
-server/.venv/bin/libgdx-mcp tree --world --no-ids
 ```
 
-```text
-3D world [6 objects]
-"Floor"
-"Tower"
-  "Rotor"
-  "Beacon"
-"Boulder"
-"Pylon"
-```
-
-The tree reads registered objects from the live game without editing them.
 For Scene2D, launch `./gradlew :test-project:run`, point
 `LIBGDX_MCP_PROJECT_PATH` at that fixture, and omit `--world`.
 If the CLI cannot connect, run `server/.venv/bin/libgdx-mcp doctor` and check for
 `"state": "Up"` and the selected project path.
+
+</details>
 
 [Integrate your own desktop game](docs/integration.md) · [Tool catalog](docs/tools.md) · [Verification guide](docs/verification.md) · [Browser demo gallery](https://german-krasnikov.github.io/biome-html/libgdx/)
 
