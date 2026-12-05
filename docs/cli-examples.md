@@ -2,15 +2,129 @@
 
 Launch the [bundled 3D fixture](../README.md#quickstart) and export `LIBGDX_MCP_PROJECT_PATH` from a second shell at the repository root. Leave its window open. The capture used the default 900×620 viewport on native macOS LWJGL3. Window dimensions affect projection and picking results.
 
-## Terminal replay
+## Claude Code via Bash
 
-![Animated terminal replay of five verified tasks](assets/cli-terminal.svg)
+![Claude Code running the CLI through Bash](assets/cli-claude-code.svg)
+
+Captured from actual Claude Code Bash calls to the installed CLI on a disposable fixture.
 
 ## Claude Desktop-style replay
 
-The chat replay is illustrative, not a screenshot or a recorded Claude conversation. The tool results were captured through the same adapter over MCP stdio. The example assistant text shows one way to summarize those results.
-
 ![Illustrative Claude Desktop-style replay](assets/cli-claude.svg)
+
+Illustrative conversation using captured MCP tool results, not a screenshot or a recorded Claude conversation.
+
+## System-shell walkthrough
+
+![Verified system-shell walkthrough](assets/cli-terminal.svg)
+
+A system-shell walkthrough. The installed CLI has no built-in interactive prompt.
+
+## Captured Claude Code Bash calls
+
+These five calls came from one Claude Code 2.1.337 print-mode session with
+Bash enabled and no MCP servers. The transcript shows the actual commands and
+tool results, not a simulated assistant response.
+
+<details>
+<summary>Prepare a disposable capture workspace</summary>
+
+Follow the quickstart and open only the disposable fixture described above.
+For these captures the installed CLI was linked into an otherwise empty
+directory. From the repository root:
+
+```sh
+DEMO_DIR="$(mktemp -d)"
+ln -s "$PWD/server/.venv/bin/libgdx-mcp" "$DEMO_DIR/libgdx-mcp"
+cd "$DEMO_DIR"
+```
+
+Keep `LIBGDX_MCP_PROJECT_PATH` pointing to the bundled 3D fixture. The new box is added only to the running game. Close the game after the demo, or restart the fixture before repeating it.
+
+</details>
+
+<details>
+<summary>1. Read the registered scene objects</summary>
+
+```sh
+./libgdx-mcp tree --world --no-ids
+```
+
+```text
+3D world [6 objects]
+"Floor"
+"Tower"
+  "Rotor"
+  "Beacon"
+"Boulder"
+"Pylon"
+```
+
+</details>
+
+<details>
+<summary>2. Measure Tower bounds</summary>
+
+```sh
+./libgdx-mcp call get_world_bounds '{"id":"tower"}' --json --fields min,max
+```
+
+```text
+{"min":[-1.3,0.0,-1.3],"max":[1.3,4.12,1.3]}
+```
+
+</details>
+
+<details>
+<summary>3. Read Rotor local position</summary>
+
+```sh
+./libgdx-mcp call get_world_transform '{"id":"rotor"}' --json --fields position,space
+```
+
+```text
+{"position":[0.0,1.76,0.0],"space":"local"}
+```
+
+</details>
+
+<details>
+<summary>4. Create a temporary MarkerBox in the running fixture</summary>
+
+```sh
+./libgdx-mcp call create_world_primitive '{"name":"MarkerBox","primitive":"box"}'
+```
+
+```text
+id: world-30656f4d-861a-4a6e-835a-44c18f7bcab6
+name: MarkerBox
+parent_id: null
+primitive: box
+managed: true
+children_count: 0
+```
+
+</details>
+
+<details>
+<summary>5. Verify MarkerBox appears in the live hierarchy</summary>
+
+```sh
+./libgdx-mcp tree --world
+```
+
+```text
+3D world [7 objects]
+"Floor" [floor]
+"Tower" [tower]
+  "Rotor" [rotor]
+  "Beacon" [beacon]
+"Boulder" [boulder]
+"Pylon" [pylon]
+"MarkerBox" [world-30656f4d-861a-4a6e-835a-44c18f7bcab6]
+```
+
+</details>
 
 <details>
 <summary>1. Read registered objects and their parents</summary>
