@@ -2,11 +2,17 @@
 
 Read the live hierarchy of a running libGDX desktop game from the terminal.
 
-![Animated terminal replay of five verified tasks](docs/assets/cli-terminal.svg)
+![Claude Code running the CLI through Bash](docs/assets/cli-claude-code.svg)
+
+Captured from actual Claude Code Bash calls to the installed CLI on a disposable fixture.
 
 ![Illustrative Claude Desktop-style replay](docs/assets/cli-claude.svg)
 
 Illustrative conversation using captured MCP tool results, not a screenshot or a recorded Claude conversation.
+
+![Verified system-shell walkthrough](docs/assets/cli-terminal.svg)
+
+A system-shell walkthrough. The installed CLI has no built-in interactive prompt.
 
 [Published documentation](https://german-krasnikov.github.io/biome-libgdx-mcp/)
 
