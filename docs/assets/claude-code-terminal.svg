@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="416" height="243" viewBox="0 0 416 243" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" role="img" aria-labelledby="title description">
 <title id="title">libGDX 3D world · Claude Code terminal workflow replay</title>
 <desc id="description">Illustrated terminal replay of recorded Claude Code prompts and verified adapter results, not a screen recording. The full command and result evidence appears in collapsed transcript sections.</desc>
-<style>text{font-family:ui-monospace, Menlo, Consolas, monospace}.prompt-glyph,.answer-glyph{font-family:system-ui,sans-serif}
+<style>text{font-family:ui-monospace,Menlo,Consolas,monospace;fill:#edf0f4;font-weight:450}.marker{fill:#e2e4e9}.result{fill:#b5c5b8}.composer{fill:#c7cbd4}
 .frame:not(.f1){display:none}
 @media (prefers-reduced-motion:no-preference){
 .frame:not(.f1){display:inline}
@@ -188,88 +188,44 @@
 @keyframes show-outcome5{0%{opacity:0}85.739535%{opacity:1}99.488372%{opacity:0}100%{opacity:0}}.outcome5{animation:show-outcome5 21500ms step-end infinite}
 @keyframes show-delta5{0%{opacity:0}86.855814%{opacity:1}99.488372%{opacity:0}100%{opacity:0}}.delta5{animation:show-delta5 21500ms step-end infinite}
 }</style>
-<rect x="1" y="1" width="414" height="241" rx="15" fill="#131416" stroke="#464348" stroke-width="2"/>
-<path d="M16 2h384a14 14 0 0 1 14 14v20H2V16A14 14 0 0 1 16 2z" fill="#222126"/>
-<path d="M2 36h412" stroke="#464348"/>
-<rect x="17" y="15" width="9" height="9" rx="2" fill="#f3a784"/><text x="35" y="24" fill="#f4e3d8" class="banner" font-size="13" font-weight="700">Claude Code · libGDX 3D world</text>
-<path d="M16 226h384" stroke="#464348"/>
-<text x="17" y="238" fill="#b9b3bb" font-size="9">v2.1.337</text>
-<g aria-hidden="true">
-<g class="frame f1">
- <text x="366" y="25" fill="#b9b3bb" class="counter" font-size="13" font-weight="650">1/5</text>
- <g class="question1">
- <path d="M16 48h384m-384 69h384" fill="none" stroke="#5d5862"/>
- <text x="26" y="75" fill="#f3a784" class="prompt-glyph" font-size="17" font-weight="700">❯</text>
- <text xml:space="preserve" x="46" y="75" fill="#f9f4f3" class="u1" font-size="15" font-weight="500"><tspan class="type1-1">C</tspan><tspan class="type1-2">r</tspan><tspan class="type1-3">e</tspan><tspan class="type1-4">a</tspan><tspan class="type1-5">t</tspan><tspan class="type1-6">e</tspan><tspan class="type1-7"> </tspan><tspan class="type1-8">a</tspan><tspan class="type1-9"> </tspan><tspan class="type1-10">s</tspan><tspan class="type1-11">p</tspan><tspan class="type1-12">h</tspan><tspan class="type1-13">e</tspan><tspan class="type1-14">r</tspan><tspan class="type1-15">e</tspan><tspan class="type1-16"> </tspan><tspan class="type1-17">n</tspan><tspan class="type1-18">a</tspan><tspan class="type1-19">m</tspan><tspan class="type1-20">e</tspan><tspan class="type1-21">d</tspan><tspan class="type1-22"> </tspan><tspan class="type1-23">C</tspan><tspan class="type1-24">h</tspan><tspan class="type1-25">e</tspan><tspan class="type1-26">c</tspan><tspan class="type1-27">k</tspan><tspan class="type1-28">p</tspan><tspan class="type1-29">o</tspan><tspan class="type1-30">i</tspan><tspan class="type1-31">n</tspan><tspan class="type1-32">t</tspan><tspan class="type1-33">.</tspan></text>
- </g>
- <g class="outcome1">
-
- <text x="25" y="151" fill="#f0ece9" class="answer-glyph" font-size="14">●</text>
- <text x="46" y="151" fill="#f3eeeb" class="answer1" font-size="15" font-weight="500">Created a managed sphere.</text>
- </g>
- <g class="delta1">
- <path d="M30 182v29h9" fill="none" stroke="#777078"/><text x="46" y="199" fill="#b9b3bb" font-size="11">Verified result</text>
- <text x="46" y="219" fill="#acd7b8" class="delta" font-size="14" font-weight="600">Checkpoint · sphere</text>
- </g></g><g class="frame f2">
- <text x="366" y="25" fill="#b9b3bb" class="counter" font-size="13" font-weight="650">2/5</text>
- <g class="question2">
- <path d="M16 48h384m-384 69h384" fill="none" stroke="#5d5862"/>
- <text x="26" y="75" fill="#f3a784" class="prompt-glyph" font-size="17" font-weight="700">❯</text>
- <text xml:space="preserve" x="46" y="75" fill="#f9f4f3" class="u2" font-size="15" font-weight="500"><tspan class="type2-1">M</tspan><tspan class="type2-2">o</tspan><tspan class="type2-3">v</tspan><tspan class="type2-4">e</tspan><tspan class="type2-5"> </tspan><tspan class="type2-6">C</tspan><tspan class="type2-7">h</tspan><tspan class="type2-8">e</tspan><tspan class="type2-9">c</tspan><tspan class="type2-10">k</tspan><tspan class="type2-11">p</tspan><tspan class="type2-12">o</tspan><tspan class="type2-13">i</tspan><tspan class="type2-14">n</tspan><tspan class="type2-15">t</tspan><tspan class="type2-16"> </tspan><tspan class="type2-17">t</tspan><tspan class="type2-18">o</tspan><tspan class="type2-19"> </tspan><tspan class="type2-20">(</tspan><tspan class="type2-21">2</tspan><tspan class="type2-22">,</tspan><tspan class="type2-23"> </tspan><tspan class="type2-24">1</tspan><tspan class="type2-25">,</tspan><tspan class="type2-26"> </tspan><tspan class="type2-27">-</tspan><tspan class="type2-28">3</tspan><tspan class="type2-29">)</tspan><tspan class="type2-30">.</tspan></text>
- </g>
- <g class="outcome2">
-
- <text x="25" y="151" fill="#f0ece9" class="answer-glyph" font-size="14">●</text>
- <text x="46" y="151" fill="#f3eeeb" class="answer2" font-size="15" font-weight="500">Moved Checkpoint in local space.</text>
- </g>
- <g class="delta2">
- <path d="M30 182v29h9" fill="none" stroke="#777078"/><text x="46" y="199" fill="#b9b3bb" font-size="11">Verified result</text>
- <text x="46" y="219" fill="#acd7b8" class="delta" font-size="14" font-weight="600">Position: (2, 1, −3)</text>
- </g></g><g class="frame f3">
- <text x="366" y="25" fill="#b9b3bb" class="counter" font-size="13" font-weight="650">3/5</text>
- <g class="question3">
- <path d="M16 48h384m-384 69h384" fill="none" stroke="#5d5862"/>
- <text x="26" y="75" fill="#f3a784" class="prompt-glyph" font-size="17" font-weight="700">❯</text>
- <text xml:space="preserve" x="46" y="75" fill="#f9f4f3" class="u3" font-size="15" font-weight="500"><tspan class="type3-1">M</tspan><tspan class="type3-2">a</tspan><tspan class="type3-3">k</tspan><tspan class="type3-4">e</tspan><tspan class="type3-5"> </tspan><tspan class="type3-6">C</tspan><tspan class="type3-7">h</tspan><tspan class="type3-8">e</tspan><tspan class="type3-9">c</tspan><tspan class="type3-10">k</tspan><tspan class="type3-11">p</tspan><tspan class="type3-12">o</tspan><tspan class="type3-13">i</tspan><tspan class="type3-14">n</tspan><tspan class="type3-15">t</tspan><tspan class="type3-16"> </tspan><tspan class="type3-17">t</tspan><tspan class="type3-18">e</tspan><tspan class="type3-19">a</tspan><tspan class="type3-20">l</tspan><tspan class="type3-21">.</tspan></text>
- </g>
- <g class="outcome3">
-
- <text x="25" y="151" fill="#f0ece9" class="answer-glyph" font-size="14">●</text>
- <text x="46" y="151" fill="#f3eeeb" class="answer3" font-size="15" font-weight="500">Checkpoint’s diffuse color is teal.</text>
- </g>
- <g class="delta3">
- <path d="M30 182v29h9" fill="none" stroke="#777078"/><text x="46" y="199" fill="#b9b3bb" font-size="11">Verified result</text>
- <text x="46" y="219" fill="#acd7b8" class="delta" font-size="14" font-weight="600">RGBA: 0, 0.5, 0.5, 1</text>
- </g></g><g class="frame f4">
- <text x="366" y="25" fill="#b9b3bb" class="counter" font-size="13" font-weight="650">4/5</text>
- <g class="question4">
- <path d="M16 48h384m-384 69h384" fill="none" stroke="#5d5862"/>
- <text x="26" y="75" fill="#f3a784" class="prompt-glyph" font-size="17" font-weight="700">❯</text>
- <text xml:space="preserve" x="46" y="75" fill="#f9f4f3" class="u4" font-size="15" font-weight="500"><tspan class="type4-1">A</tspan><tspan class="type4-2">d</tspan><tspan class="type4-3">d</tspan><tspan class="type4-4"> </tspan><tspan class="type4-5">a</tspan><tspan class="type4-6"> </tspan><tspan class="type4-7">c</tspan><tspan class="type4-8">o</tspan><tspan class="type4-9">n</tspan><tspan class="type4-10">e</tspan><tspan class="type4-11"> </tspan><tspan class="type4-12">n</tspan><tspan class="type4-13">a</tspan><tspan class="type4-14">m</tspan><tspan class="type4-15">e</tspan><tspan class="type4-16">d</tspan><tspan class="type4-17"> </tspan><tspan class="type4-18">P</tspan><tspan class="type4-19">o</tspan><tspan class="type4-20">i</tspan><tspan class="type4-21">n</tspan><tspan class="type4-22">t</tspan><tspan class="type4-23">e</tspan><tspan class="type4-24">r</tspan><tspan class="type4-25"> </tspan><tspan class="type4-26">u</tspan><tspan class="type4-27">n</tspan><tspan class="type4-28">d</tspan><tspan class="type4-29">e</tspan><tspan class="type4-30">r</tspan></text><text xml:space="preserve" x="46" y="98" fill="#f9f4f3" class="u4" font-size="15" font-weight="500"><tspan class="type4-31">C</tspan><tspan class="type4-32">h</tspan><tspan class="type4-33">e</tspan><tspan class="type4-34">c</tspan><tspan class="type4-35">k</tspan><tspan class="type4-36">p</tspan><tspan class="type4-37">o</tspan><tspan class="type4-38">i</tspan><tspan class="type4-39">n</tspan><tspan class="type4-40">t</tspan><tspan class="type4-41">.</tspan></text>
- </g>
- <g class="outcome4">
-
- <text x="25" y="151" fill="#f0ece9" class="answer-glyph" font-size="14">●</text>
- <text x="46" y="151" fill="#f3eeeb" class="answer4" font-size="15" font-weight="500">Added a cone as a child.</text>
- </g>
- <g class="delta4">
- <path d="M30 182v29h9" fill="none" stroke="#777078"/><text x="46" y="199" fill="#b9b3bb" font-size="11">Verified result</text>
- <text x="46" y="219" fill="#acd7b8" class="delta" font-size="14" font-weight="600">Checkpoint → Pointer</text>
- </g></g><g class="frame f5">
- <text x="366" y="25" fill="#b9b3bb" class="counter" font-size="13" font-weight="650">5/5</text>
- <g class="question5">
- <path d="M16 48h384m-384 69h384" fill="none" stroke="#5d5862"/>
- <text x="26" y="75" fill="#f3a784" class="prompt-glyph" font-size="17" font-weight="700">❯</text>
- <text xml:space="preserve" x="46" y="75" fill="#f9f4f3" class="u5" font-size="15" font-weight="500"><tspan class="type5-1">V</tspan><tspan class="type5-2">e</tspan><tspan class="type5-3">r</tspan><tspan class="type5-4">i</tspan><tspan class="type5-5">f</tspan><tspan class="type5-6">y</tspan><tspan class="type5-7"> </tspan><tspan class="type5-8">t</tspan><tspan class="type5-9">h</tspan><tspan class="type5-10">e</tspan><tspan class="type5-11"> </tspan><tspan class="type5-12">p</tspan><tspan class="type5-13">o</tspan><tspan class="type5-14">s</tspan><tspan class="type5-15">i</tspan><tspan class="type5-16">t</tspan><tspan class="type5-17">i</tspan><tspan class="type5-18">o</tspan><tspan class="type5-19">n</tspan><tspan class="type5-20">,</tspan><tspan class="type5-21"> </tspan><tspan class="type5-22">c</tspan><tspan class="type5-23">o</tspan><tspan class="type5-24">l</tspan><tspan class="type5-25">o</tspan><tspan class="type5-26">r</tspan><tspan class="type5-27">,</tspan><tspan class="type5-28"> </tspan><tspan class="type5-29">a</tspan><tspan class="type5-30">n</tspan><tspan class="type5-31">d</tspan></text><text xml:space="preserve" x="46" y="98" fill="#f9f4f3" class="u5" font-size="15" font-weight="500"><tspan class="type5-32">c</tspan><tspan class="type5-33">h</tspan><tspan class="type5-34">i</tspan><tspan class="type5-35">l</tspan><tspan class="type5-36">d</tspan><tspan class="type5-37">.</tspan></text>
- </g>
- <g class="outcome5">
-
- <text x="25" y="151" fill="#f0ece9" class="answer-glyph" font-size="14">●</text>
- <text x="46" y="151" fill="#f3eeeb" class="answer5" font-size="15" font-weight="500">Position, color, and child all</text><text x="46" y="174" fill="#f3eeeb" class="answer5" font-size="15" font-weight="500">match.</text>
- </g>
- <g class="delta5">
- <path d="M30 182v29h9" fill="none" stroke="#777078"/><text x="46" y="199" fill="#b9b3bb" font-size="11">Verified result</text>
- <text x="46" y="219" fill="#acd7b8" class="delta" font-size="14" font-weight="600">(2, 1, −3) · teal · Pointer</text>
- </g></g>
+<rect width="720" height="420" fill="#282c34"/>
+<rect y="365" width="720" height="55" fill="#20232a"/>
+<path d="M0 365h720" stroke="#484d57"/>
+<text x="18" y="405" class="composer" font-size="38" xml:space="preserve">&gt;</text>
+<g class="frame f1" aria-hidden="true">
+<g class="question1">
+<rect x="0" y="12" width="720" height="119" fill="#424750"/>
+<text x="18" y="59" class="marker" font-size="40" xml:space="preserve">&gt;</text><text x="64" y="59" class="prompt" font-size="40" xml:space="preserve"><tspan class="type1-1">C</tspan><tspan class="type1-2">r</tspan><tspan class="type1-3">e</tspan><tspan class="type1-4">a</tspan><tspan class="type1-5">t</tspan><tspan class="type1-6">e</tspan><tspan class="type1-7"> </tspan><tspan class="type1-8">a</tspan><tspan class="type1-9"> </tspan><tspan class="type1-10">s</tspan><tspan class="type1-11">p</tspan><tspan class="type1-12">h</tspan><tspan class="type1-13">e</tspan><tspan class="type1-14">r</tspan><tspan class="type1-15">e</tspan><tspan class="type1-16"> </tspan><tspan class="type1-17">n</tspan><tspan class="type1-18">a</tspan><tspan class="type1-19">m</tspan><tspan class="type1-20">e</tspan><tspan class="type1-21">d</tspan></text><text x="64" y="110" class="prompt" font-size="40" xml:space="preserve"><tspan class="type1-23">C</tspan><tspan class="type1-24">h</tspan><tspan class="type1-25">e</tspan><tspan class="type1-26">c</tspan><tspan class="type1-27">k</tspan><tspan class="type1-28">p</tspan><tspan class="type1-29">o</tspan><tspan class="type1-30">i</tspan><tspan class="type1-31">n</tspan><tspan class="type1-32">t</tspan><tspan class="type1-33">.</tspan></text>
+</g>
+<g class="outcome1"><text x="18" y="183" class="marker" font-size="40" xml:space="preserve">•</text><text x="64" y="183" class="reply" font-size="40" xml:space="preserve">Created a managed sphere.</text></g>
+<g class="delta1"><text x="64" y="243" class="result" font-size="30" xml:space="preserve">Checkpoint · sphere</text></g>
+</g><g class="frame f2" aria-hidden="true">
+<g class="question2">
+<rect x="0" y="12" width="720" height="119" fill="#424750"/>
+<text x="18" y="59" class="marker" font-size="40" xml:space="preserve">&gt;</text><text x="64" y="59" class="prompt" font-size="40" xml:space="preserve"><tspan class="type2-1">M</tspan><tspan class="type2-2">o</tspan><tspan class="type2-3">v</tspan><tspan class="type2-4">e</tspan><tspan class="type2-5"> </tspan><tspan class="type2-6">C</tspan><tspan class="type2-7">h</tspan><tspan class="type2-8">e</tspan><tspan class="type2-9">c</tspan><tspan class="type2-10">k</tspan><tspan class="type2-11">p</tspan><tspan class="type2-12">o</tspan><tspan class="type2-13">i</tspan><tspan class="type2-14">n</tspan><tspan class="type2-15">t</tspan><tspan class="type2-16"> </tspan><tspan class="type2-17">t</tspan><tspan class="type2-18">o</tspan><tspan class="type2-19"> </tspan><tspan class="type2-20">(</tspan><tspan class="type2-21">2</tspan><tspan class="type2-22">,</tspan><tspan class="type2-23"> </tspan><tspan class="type2-24">1</tspan><tspan class="type2-25">,</tspan></text><text x="64" y="110" class="prompt" font-size="40" xml:space="preserve"><tspan class="type2-27">-</tspan><tspan class="type2-28">3</tspan><tspan class="type2-29">)</tspan><tspan class="type2-30">.</tspan></text>
+</g>
+<g class="outcome2"><text x="18" y="183" class="marker" font-size="40" xml:space="preserve">•</text><text x="64" y="183" class="reply" font-size="40" xml:space="preserve">Moved Checkpoint in local</text><text x="64" y="234" class="reply" font-size="40" xml:space="preserve">space.</text></g>
+<g class="delta2"><text x="64" y="294" class="result" font-size="30" xml:space="preserve">Position: (2, 1, −3)</text></g>
+</g><g class="frame f3" aria-hidden="true">
+<g class="question3">
+<rect x="0" y="12" width="720" height="68" fill="#424750"/>
+<text x="18" y="59" class="marker" font-size="40" xml:space="preserve">&gt;</text><text x="64" y="59" class="prompt" font-size="40" xml:space="preserve"><tspan class="type3-1">M</tspan><tspan class="type3-2">a</tspan><tspan class="type3-3">k</tspan><tspan class="type3-4">e</tspan><tspan class="type3-5"> </tspan><tspan class="type3-6">C</tspan><tspan class="type3-7">h</tspan><tspan class="type3-8">e</tspan><tspan class="type3-9">c</tspan><tspan class="type3-10">k</tspan><tspan class="type3-11">p</tspan><tspan class="type3-12">o</tspan><tspan class="type3-13">i</tspan><tspan class="type3-14">n</tspan><tspan class="type3-15">t</tspan><tspan class="type3-16"> </tspan><tspan class="type3-17">t</tspan><tspan class="type3-18">e</tspan><tspan class="type3-19">a</tspan><tspan class="type3-20">l</tspan><tspan class="type3-21">.</tspan></text>
+</g>
+<g class="outcome3"><text x="18" y="132" class="marker" font-size="40" xml:space="preserve">•</text><text x="64" y="132" class="reply" font-size="40" xml:space="preserve">Checkpoint’s diffuse color</text><text x="64" y="183" class="reply" font-size="40" xml:space="preserve">is teal.</text></g>
+<g class="delta3"><text x="64" y="243" class="result" font-size="30" xml:space="preserve">RGBA: 0, 0.5, 0.5, 1</text></g>
+</g><g class="frame f4" aria-hidden="true">
+<g class="question4">
+<rect x="0" y="12" width="720" height="119" fill="#424750"/>
+<text x="18" y="59" class="marker" font-size="40" xml:space="preserve">&gt;</text><text x="64" y="59" class="prompt" font-size="40" xml:space="preserve"><tspan class="type4-1">A</tspan><tspan class="type4-2">d</tspan><tspan class="type4-3">d</tspan><tspan class="type4-4"> </tspan><tspan class="type4-5">a</tspan><tspan class="type4-6"> </tspan><tspan class="type4-7">c</tspan><tspan class="type4-8">o</tspan><tspan class="type4-9">n</tspan><tspan class="type4-10">e</tspan><tspan class="type4-11"> </tspan><tspan class="type4-12">n</tspan><tspan class="type4-13">a</tspan><tspan class="type4-14">m</tspan><tspan class="type4-15">e</tspan><tspan class="type4-16">d</tspan><tspan class="type4-17"> </tspan><tspan class="type4-18">P</tspan><tspan class="type4-19">o</tspan><tspan class="type4-20">i</tspan><tspan class="type4-21">n</tspan><tspan class="type4-22">t</tspan><tspan class="type4-23">e</tspan><tspan class="type4-24">r</tspan></text><text x="64" y="110" class="prompt" font-size="40" xml:space="preserve"><tspan class="type4-26">u</tspan><tspan class="type4-27">n</tspan><tspan class="type4-28">d</tspan><tspan class="type4-29">e</tspan><tspan class="type4-30">r</tspan> <tspan class="type4-31">C</tspan><tspan class="type4-32">h</tspan><tspan class="type4-33">e</tspan><tspan class="type4-34">c</tspan><tspan class="type4-35">k</tspan><tspan class="type4-36">p</tspan><tspan class="type4-37">o</tspan><tspan class="type4-38">i</tspan><tspan class="type4-39">n</tspan><tspan class="type4-40">t</tspan><tspan class="type4-41">.</tspan></text>
+</g>
+<g class="outcome4"><text x="18" y="183" class="marker" font-size="40" xml:space="preserve">•</text><text x="64" y="183" class="reply" font-size="40" xml:space="preserve">Added a cone as a child.</text></g>
+<g class="delta4"><text x="64" y="243" class="result" font-size="30" xml:space="preserve">Checkpoint → Pointer</text></g>
+</g><g class="frame f5" aria-hidden="true">
+<g class="question5">
+<rect x="0" y="12" width="720" height="119" fill="#424750"/>
+<text x="18" y="59" class="marker" font-size="40" xml:space="preserve">&gt;</text><text x="64" y="59" class="prompt" font-size="40" xml:space="preserve"><tspan class="type5-1">V</tspan><tspan class="type5-2">e</tspan><tspan class="type5-3">r</tspan><tspan class="type5-4">i</tspan><tspan class="type5-5">f</tspan><tspan class="type5-6">y</tspan><tspan class="type5-7"> </tspan><tspan class="type5-8">t</tspan><tspan class="type5-9">h</tspan><tspan class="type5-10">e</tspan><tspan class="type5-11"> </tspan><tspan class="type5-12">p</tspan><tspan class="type5-13">o</tspan><tspan class="type5-14">s</tspan><tspan class="type5-15">i</tspan><tspan class="type5-16">t</tspan><tspan class="type5-17">i</tspan><tspan class="type5-18">o</tspan><tspan class="type5-19">n</tspan><tspan class="type5-20">,</tspan><tspan class="type5-21"> </tspan><tspan class="type5-22">c</tspan><tspan class="type5-23">o</tspan><tspan class="type5-24">l</tspan><tspan class="type5-25">o</tspan><tspan class="type5-26">r</tspan><tspan class="type5-27">,</tspan></text><text x="64" y="110" class="prompt" font-size="40" xml:space="preserve"><tspan class="type5-29">a</tspan><tspan class="type5-30">n</tspan><tspan class="type5-31">d</tspan> <tspan class="type5-32">c</tspan><tspan class="type5-33">h</tspan><tspan class="type5-34">i</tspan><tspan class="type5-35">l</tspan><tspan class="type5-36">d</tspan><tspan class="type5-37">.</tspan></text>
+</g>
+<g class="outcome5"><text x="18" y="183" class="marker" font-size="40" xml:space="preserve">•</text><text x="64" y="183" class="reply" font-size="40" xml:space="preserve">Position, color, and child</text><text x="64" y="234" class="reply" font-size="40" xml:space="preserve">all match.</text></g>
+<g class="delta5"><text x="64" y="294" class="result" font-size="30" xml:space="preserve">(2, 1, −3) · teal · Pointer</text></g>
 </g>
 </svg>
