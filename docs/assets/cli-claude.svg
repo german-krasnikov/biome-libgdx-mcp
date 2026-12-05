@@ -37,76 +37,76 @@
  <g class="question1">
  <rect x="39" y="48" width="361" height="72" rx="17" fill="#f0dbc8"/>
  <text x="51" y="67" fill="#654d3c" class="role" font-size="12" font-weight="750">You</text>
- <text x="51" y="88" fill="#503527" class="u1" font-size="19" font-weight="500">Add a marker box to the world.</text>
+ <text x="51" y="88" fill="#503527" class="u1" font-size="19" font-weight="500">Create a sphere named Checkpoint.</text>
  </g>
  <g class="outcome1">
  <rect x="16" y="126" width="384" height="102" rx="12" fill="#fff9f3"/>
  <text x="27" y="147" fill="#654d3c" class="role" font-size="12" font-weight="700">Assistant · verified result</text>
- <text x="27" y="171" fill="#3b281d" class="answer1" font-size="19" font-weight="500">Created a managed box named</text><text x="27" y="195" fill="#3b281d" class="answer1" font-size="19" font-weight="500">MarkerBox.</text>
+ <text x="27" y="171" fill="#3b281d" class="answer1" font-size="19" font-weight="500">Created a managed sphere.</text>
  </g>
  <g class="delta1">
  <path d="M27 205h362" stroke="#d3baa4" stroke-opacity=".44"/>
- <text x="27" y="222" fill="#ad6540" class="delta" font-size="15" font-weight="700">Added: MarkerBox</text>
+ <text x="27" y="222" fill="#ad6540" class="delta" font-size="15" font-weight="700">Checkpoint · sphere</text>
  </g></g><g class="frame f2">
  <text x="366" y="25" fill="#654d3c" class="counter" font-size="13" font-weight="650">2/5</text>
  <g class="question2">
  <rect x="39" y="48" width="361" height="72" rx="17" fill="#f0dbc8"/>
  <text x="51" y="67" fill="#654d3c" class="role" font-size="12" font-weight="750">You</text>
- <text x="51" y="88" fill="#503527" class="u2" font-size="19" font-weight="500">Check that it appears in the tree.</text>
+ <text x="51" y="88" fill="#503527" class="u2" font-size="19" font-weight="500">Move Checkpoint to (2, 1, -3).</text>
  </g>
  <g class="outcome2">
  <rect x="16" y="126" width="384" height="102" rx="12" fill="#fff9f3"/>
  <text x="27" y="147" fill="#654d3c" class="role" font-size="12" font-weight="700">Assistant · verified result</text>
- <text x="27" y="171" fill="#3b281d" class="answer2" font-size="19" font-weight="500">MarkerBox now appears among seven</text><text x="27" y="195" fill="#3b281d" class="answer2" font-size="19" font-weight="500">live objects.</text>
+ <text x="27" y="171" fill="#3b281d" class="answer2" font-size="19" font-weight="500">Moved Checkpoint in local space.</text>
  </g>
  <g class="delta2">
  <path d="M27 205h362" stroke="#d3baa4" stroke-opacity=".44"/>
- <text x="27" y="222" fill="#ad6540" class="delta" font-size="15" font-weight="700">World objects: 6 → 7</text>
+ <text x="27" y="222" fill="#ad6540" class="delta" font-size="15" font-weight="700">Position: (2, 1, −3)</text>
  </g></g><g class="frame f3">
  <text x="366" y="25" fill="#654d3c" class="counter" font-size="13" font-weight="650">3/5</text>
  <g class="question3">
  <rect x="39" y="48" width="361" height="72" rx="17" fill="#f0dbc8"/>
  <text x="51" y="67" fill="#654d3c" class="role" font-size="12" font-weight="750">You</text>
- <text x="51" y="88" fill="#503527" class="u3" font-size="19" font-weight="500">How tall are Tower’s bounds?</text>
+ <text x="51" y="88" fill="#503527" class="u3" font-size="19" font-weight="500">Make Checkpoint teal.</text>
  </g>
  <g class="outcome3">
  <rect x="16" y="126" width="384" height="102" rx="12" fill="#fff9f3"/>
  <text x="27" y="147" fill="#654d3c" class="role" font-size="12" font-weight="700">Assistant · verified result</text>
- <text x="27" y="171" fill="#3b281d" class="answer3" font-size="19" font-weight="500">Its vertical bounds run from 0 to</text><text x="27" y="195" fill="#3b281d" class="answer3" font-size="19" font-weight="500">4.12.</text>
+ <text x="27" y="171" fill="#3b281d" class="answer3" font-size="19" font-weight="500">Checkpoint’s diffuse color is teal.</text>
  </g>
  <g class="delta3">
  <path d="M27 205h362" stroke="#d3baa4" stroke-opacity=".44"/>
- <text x="27" y="222" fill="#ad6540" class="delta" font-size="15" font-weight="700">Tower height: 4.12</text>
+ <text x="27" y="222" fill="#ad6540" class="delta" font-size="15" font-weight="700">RGBA: 0, 0.5, 0.5, 1</text>
  </g></g><g class="frame f4">
  <text x="366" y="25" fill="#654d3c" class="counter" font-size="13" font-weight="650">4/5</text>
  <g class="question4">
  <rect x="39" y="48" width="361" height="72" rx="17" fill="#f0dbc8"/>
  <text x="51" y="67" fill="#654d3c" class="role" font-size="12" font-weight="750">You</text>
- <text x="51" y="88" fill="#503527" class="u4" font-size="19" font-weight="500">Where is Rotor relative to Tower?</text>
+ <text x="51" y="88" fill="#503527" class="u4" font-size="19" font-weight="500">Add a cone named Pointer under</text><text x="51" y="112" fill="#503527" class="u4" font-size="19" font-weight="500">Checkpoint.</text>
  </g>
  <g class="outcome4">
  <rect x="16" y="126" width="384" height="102" rx="12" fill="#fff9f3"/>
  <text x="27" y="147" fill="#654d3c" class="role" font-size="12" font-weight="700">Assistant · verified result</text>
- <text x="27" y="171" fill="#3b281d" class="answer4" font-size="19" font-weight="500">Rotor sits 1.76 units up in local</text><text x="27" y="195" fill="#3b281d" class="answer4" font-size="19" font-weight="500">space.</text>
+ <text x="27" y="171" fill="#3b281d" class="answer4" font-size="19" font-weight="500">Added a cone as a child.</text>
  </g>
  <g class="delta4">
  <path d="M27 205h362" stroke="#d3baa4" stroke-opacity=".44"/>
- <text x="27" y="222" fill="#ad6540" class="delta" font-size="15" font-weight="700">Rotor: Y = 1.76</text>
+ <text x="27" y="222" fill="#ad6540" class="delta" font-size="15" font-weight="700">Checkpoint → Pointer</text>
  </g></g><g class="frame f5">
  <text x="366" y="25" fill="#654d3c" class="counter" font-size="13" font-weight="650">5/5</text>
  <g class="question5">
  <rect x="39" y="48" width="361" height="72" rx="17" fill="#f0dbc8"/>
  <text x="51" y="67" fill="#654d3c" class="role" font-size="12" font-weight="750">You</text>
- <text x="51" y="88" fill="#503527" class="u5" font-size="19" font-weight="500">What else hangs from Tower?</text>
+ <text x="51" y="88" fill="#503527" class="u5" font-size="19" font-weight="500">Verify the position, color, and</text><text x="51" y="112" fill="#503527" class="u5" font-size="19" font-weight="500">child.</text>
  </g>
  <g class="outcome5">
  <rect x="16" y="126" width="384" height="102" rx="12" fill="#fff9f3"/>
  <text x="27" y="147" fill="#654d3c" class="role" font-size="12" font-weight="700">Assistant · verified result</text>
- <text x="27" y="171" fill="#3b281d" class="answer5" font-size="19" font-weight="500">The hierarchy shows Rotor and</text><text x="27" y="195" fill="#3b281d" class="answer5" font-size="19" font-weight="500">Beacon.</text>
+ <text x="27" y="171" fill="#3b281d" class="answer5" font-size="19" font-weight="500">Position, color, and child all</text><text x="27" y="195" fill="#3b281d" class="answer5" font-size="19" font-weight="500">match.</text>
  </g>
  <g class="delta5">
  <path d="M27 205h362" stroke="#d3baa4" stroke-opacity=".44"/>
- <text x="27" y="222" fill="#ad6540" class="delta" font-size="15" font-weight="700">Tower → Rotor, Beacon</text>
+ <text x="27" y="222" fill="#ad6540" class="delta" font-size="15" font-weight="700">(2, 1, −3) · teal · Pointer</text>
  </g></g>
 </g>
 </svg>
