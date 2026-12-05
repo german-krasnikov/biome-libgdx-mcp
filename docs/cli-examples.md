@@ -1,5 +1,7 @@
 # LWJGL3 desktop CLI examples
 
+The terminal replay uses the installed `lbiome` launcher. Captured transcripts retain the original `libgdx-mcp` spelling. Both names invoke the same CLI.
+
 Launch the [bundled 3D fixture](../README.md#quickstart) and export `LIBGDX_MCP_PROJECT_PATH` from a second shell at the repository root. Leave its window open. The capture used the default 900×620 viewport on native macOS LWJGL3. Window dimensions affect projection and picking results.
 
 ## Claude Code via Bash
