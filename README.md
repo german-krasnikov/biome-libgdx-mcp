@@ -55,21 +55,15 @@ If the CLI cannot connect, run `server/.venv/bin/libgdx-mcp doctor` and check fo
 
 The demos are standalone browser games. They do not connect to the MCP bridge or demonstrate native runtime compatibility with web exports.
 
-<details>
-<summary>Watch five CLI tasks in the terminal</summary>
+### Terminal replay
 
 ![Animated terminal replay of five verified tasks](docs/assets/cli-terminal.svg)
 
-</details>
-
-<details>
-<summary>Watch the illustrative Claude Desktop-style replay</summary>
+### Claude Desktop-style replay
 
 Illustrative conversation using captured MCP tool results, not a screenshot or a recorded Claude conversation.
 
 ![Illustrative Claude Desktop-style replay](docs/assets/cli-claude.svg)
-
-</details>
 
 [Five tasks with copyable commands and actual output](docs/cli-examples.md)
 
