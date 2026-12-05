@@ -4,7 +4,7 @@ The runtime pins libGDX 1.14.2, corresponding to upstream commit `6b164672625ff2
 
 ## Reproduce the checks
 
-Set up the sibling checkouts and Python environment as shown in the [README](../README.md). Run from the repository root. Set `JAVA_HOME` to a native JDK 21 and use a graphical macOS desktop session for the live lanes.
+Install the locked Python environment as shown in the [quickstart](../README.md#quickstart). The live harness launches its own fixture, so close any fixture started for the quickstart before running it. Run from the repository root. Set `JAVA_HOME` to a native JDK 21 and use a graphical macOS desktop session for the live lanes. The locked install fetches the shared Python dependencies at their pinned Git revisions.
 
 ```sh
 uv run --project server --locked pytest server/tests -q
@@ -15,7 +15,7 @@ uv run --project server --locked python tests/run_3d.py --lane both
 
 `run_live.py` accepts `--lane wire`, `--lane stdio`, and `--lane isolation` for the original fixture. `run_3d.py` accepts `--lane wire` and `--lane stdio` for the separate 3D fixture.
 
-For generated-output drift checks, also place the `biome-dsl` checkout alongside this repository and install Node.js 22 or later. The compiler and shared DSL constructs are pinned in [dsl/biome.project](../dsl/biome.project). Use those revisions when reproducing generation.
+For generated-output drift checks, place `biome-dsl` and `biome-game-engine-core-mcp` checkouts alongside this repository and install Node.js 22 or later. The compiler and shared DSL constructs are pinned in [dsl/biome.project](../dsl/biome.project). Use those revisions when reproducing generation.
 
 ```sh
 python3 dsl/generate.py --check
@@ -39,7 +39,7 @@ These live results apply to the native macOS LWJGL3 desktop fixture. Android, iO
 
 ## Compact output audit
 
-The audit in the sibling `biome-mcp` checkout measures UTF-8 bytes and `o200k_base` tokens from live MCP JSON-RPC response lines and CLI stdout.
+For the audit, check out `biome-mcp` alongside this repository at the revision in [server/uv.lock](../server/uv.lock). The audit measures UTF-8 bytes and `o200k_base` tokens from live MCP JSON-RPC response lines and CLI stdout.
 
 | Output | Full profile or JSON | Compact default |
 | --- | ---: | ---: |
