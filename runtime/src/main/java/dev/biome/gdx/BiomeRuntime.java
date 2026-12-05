@@ -332,7 +332,7 @@ public final class BiomeRuntime implements AutoCloseable {
 
     private JsonObject status(boolean detailed) {
         var status = new JsonObject();
-        status.addProperty("protocol_version", 1);
+        status.addProperty("protocol_version", 2);
         status.addProperty("project_path", project.toString());
         status.addProperty("generation", generation);
         status.addProperty("engine_version", Version.VERSION);

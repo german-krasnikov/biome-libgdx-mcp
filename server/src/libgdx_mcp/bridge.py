@@ -25,7 +25,7 @@ from biome_mcp.transport.framing import (
 from .discovery import Endpoint, discover
 from .tools._generated_catalog import TOOL_SPECS
 
-PROTOCOL_VERSION = 1
+PROTOCOL_VERSION = 2
 COMMAND_TIMEOUT = 30.0
 HANDSHAKE_TIMEOUT = 3.0
 TRANSPORT_ERRORS = (OSError, EOFError, ProtocolError)

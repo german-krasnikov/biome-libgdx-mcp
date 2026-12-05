@@ -8,6 +8,8 @@ The desktop runtime uses libGDX **1.14.2** and was verified with the native LWJG
 
 The server requires `biome-editor-core`, which installs the shared `biome-mcp` runtime. CI uses the revisions from `server/uv.lock` for its source-based checks.
 
+The Python server and Java runtime use TCP protocol version 2. Upgrade both together. The server checks the runtime version during the handshake before it sends an editor command.
+
 ## Install from source
 
 Use Git, Python 3.11 or later, [uv](https://docs.astral.sh/uv/), and a native JDK 21. You also need a graphical desktop session for the LWJGL3 fixture. The repository includes the Gradle wrapper.

@@ -40,7 +40,7 @@ async def peer(project, generation, /, *, answer=None, **identity_overrides):
                 result = {"ok": True}
                 if command == "hello":
                     result = {
-                        "protocol_version": 1, "project_path": str(project), "generation": generation,
+                        "protocol_version": 2, "project_path": str(project), "generation": generation,
                         "engine_version": "1.14.2", "build_id": "main",
                         "stage_ready": True, **identity_overrides,
                     }
@@ -70,6 +70,7 @@ async def peer(project, generation, /, *, answer=None, **identity_overrides):
 
 @pytest.mark.parametrize("overrides, reason", [
     ({"protocol_version": True}, "protocol"),
+    ({"protocol_version": 1}, "protocol"),  # Previous TCP command vocabulary.
     ({"project_path": "/neighbour/project"}, "project mismatch"),
     ({"generation": "other"}, "generation mismatch"),
 ])

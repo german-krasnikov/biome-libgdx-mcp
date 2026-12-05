@@ -3,7 +3,7 @@
   "sources": {
     "dsl/access.contract": "sha256:9d30ea5b037143e85016964cace662ba66be0f2db290969bbeaf7dfc3cd34b8b",
     "dsl/access.logic": "sha256:2fd3691cd15ee2b4bb15eedfff6a9600752e8b403f2f635292741d74225b432d",
-    "dsl/biome.project": "sha256:8d36999f0fe2d34aa8c74a3a132c3020a89a885965376d73710cb323d7e0ab37",
+    "dsl/biome.project": "sha256:fcfd96d58336cdc15fd781b56dddb513f3fe9a7658ccabc7c28652cfac2271fa",
     "dsl/emit-access.mjs": "sha256:ed78236804dff67fb74cb351d5b7d7328354b0e741edf6749881744ba84b4516",
     "dsl/generate.py": "sha256:2a0592377739fafb34aadca7d617471540538c613378e218e719ec07277d5e8e",
     "dsl/host-expectations.core-data": "sha256:fb06bb1036148f8128643f2bddb410f50f797b6149f4753bac90a485dca8174c",

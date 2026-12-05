@@ -1,5 +1,5 @@
 TOOLCHAIN 3f74e7c491fd988029e712ba03f0ee6e3186adbe
-CONSTRUCTS EXT ../../biome-game-engine-core-mcp/dsl/constructs AT 58205115a5029a3a35aae7c90d4fb3168dfe388e
+CONSTRUCTS EXT ../../biome-game-engine-core-mcp/dsl/constructs AT 4177cc79f4856c602c782f27f34c222ebd924a8d
 
 GENERATE access logic generate --source {dir}/access.logic --contract {dir}/access.contract --out {dir}/generated --standalone --compact
 GENERATE py-access logic generate --source {dir}/access.logic --contract {dir}/access.contract --target "py {dir}/../server/src/libgdx_mcp/generated/access_policy.py" --standalone

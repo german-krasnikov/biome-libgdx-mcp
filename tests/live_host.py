@@ -8,7 +8,7 @@ import uuid
 async def exercise(call):
     status = await call("get_editor_status")
     assert status["stage_ready"] and status["state"] == "Up"
-    assert status["protocol_version"] == 1
+    assert status["protocol_version"] == 2
     assert status["engine_version"] == "1.14.2"
     assert status["generation"] and len(status["build_id"]) >= 20
     graphics = await call("get_runtime_info")
