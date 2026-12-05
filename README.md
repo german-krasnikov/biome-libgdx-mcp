@@ -1,10 +1,30 @@
 # Biome libGDX MCP
 
-Inspect and edit a running libGDX desktop game from an MCP client. Start with the 3D fixture below and read its live scene hierarchy. No MCP client is needed for this first check.
+Read a running libGDX desktop game’s scene hierarchy from the terminal. Start
+with the bundled 3D fixture below. No MCP client is needed.
 
 [Published documentation](https://german-krasnikov.github.io/biome-libgdx-mcp/)
 
 ## Quickstart
+
+With the bundled 3D fixture running and its project selected (see setup below), read its live hierarchy.
+
+```sh
+server/.venv/bin/libgdx-mcp tree --world --no-ids
+```
+
+```text
+3D world [6 objects]
+"Floor"
+"Tower"
+  "Rotor"
+  "Beacon"
+```
+
+Excerpt from the bundled fixture. The command reads the registered objects without editing them.
+
+<details>
+<summary>Setup and prerequisites</summary>
 
 Install Git, Python 3.11 or later, [uv](https://docs.astral.sh/uv/), and a native JDK 21. Use a graphical macOS session for the tested LWJGL3 desktop path. The repository includes the Gradle wrapper.
 
@@ -18,19 +38,40 @@ export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
 ./gradlew :test-project-3d:run
 ```
 
-Leave the fixture window open. In a second terminal at the same repository root, check the connection and inspect the live world.
+Leave the fixture window open. In a second terminal at the same repository root, select the running project, then run the tree command above.
 
 ```sh
 export LIBGDX_MCP_PROJECT_PATH="$(pwd -P)/test-project-3d"
-server/.venv/bin/libgdx-mcp doctor
-server/.venv/bin/libgdx-mcp tree --world --depth 2 --limit 20 --ids
 ```
 
-`doctor` should report `"state": "Up"`, engine version `1.14.2`, and the selected project path. The tree shows registered objects in the running fixture, including `Tower` and its child `Rotor`. For Scene2D instead, launch `./gradlew :test-project:run`, point `LIBGDX_MCP_PROJECT_PATH` at that fixture, and omit `--world`.
+For Scene2D, launch `./gradlew :test-project:run`, point
+`LIBGDX_MCP_PROJECT_PATH` at that fixture, and omit `--world`.
+If the CLI cannot connect, run `server/.venv/bin/libgdx-mcp doctor` and check for
+`"state": "Up"` and the selected project path.
+
+</details>
 
 [Integrate your own desktop game](docs/integration.md) · [Tool catalog](docs/tools.md) · [Verification guide](docs/verification.md) · [Browser demo gallery](https://german-krasnikov.github.io/biome-html/libgdx/)
 
 The demos are standalone browser games. They do not connect to the MCP bridge or demonstrate native runtime compatibility with web exports.
+
+<details>
+<summary>Watch five CLI tasks in the terminal</summary>
+
+![Animated terminal replay of five verified tasks](docs/assets/cli-terminal.svg)
+
+</details>
+
+<details>
+<summary>Watch the illustrative Claude Desktop-style replay</summary>
+
+Illustrative conversation using captured MCP tool results, not a screenshot or a recorded Claude conversation.
+
+![Illustrative Claude Desktop-style replay](docs/assets/cli-claude.svg)
+
+</details>
+
+[Five tasks with copyable commands and actual output](docs/cli-examples.md)
 
 ## Configure an MCP client
 

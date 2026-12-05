@@ -16,6 +16,7 @@ theme:
 nav:
   - Home: index.md
   - Get started: getting-started.md
+  - Verified CLI examples: cli-examples.md
   - Integrate your game: integration.md
   - Tool catalog: tools.md
   - Verification: verification.md
