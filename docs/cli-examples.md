@@ -4,21 +4,176 @@ Launch the [bundled 3D fixture](../README.md#quickstart) and export `LIBGDX_MCP_
 
 ## Claude Code via Bash
 
-![Claude Code running the CLI through Bash](assets/cli-claude-code.svg)
+![Claude Code-style workflow replay](assets/cli-claude-code.svg)
 
-Captured from actual Claude Code Bash calls to the installed CLI on a disposable fixture.
+Illustrated from an actual Claude Code session. The prompts are verbatim and the replies summarize verified CLI results.
 
 ## Claude Desktop-style replay
 
 ![Illustrative Claude Desktop-style replay](assets/cli-claude.svg)
 
-Illustrative conversation using captured MCP tool results, not a screenshot or a recorded Claude conversation.
+Illustrated Claude Desktop-style conversation showing the same CLI-verified workflow. This is not a recording of an MCP session.
 
 ## System-shell walkthrough
 
 ![Verified system-shell walkthrough](assets/cli-terminal.svg)
 
 A system-shell walkthrough. The installed CLI has no built-in interactive prompt.
+
+## Recorded workflow
+
+The five requests below were sent in English to one Claude Code 2.1.337
+print-mode session per project. The display is illustrated, not a screen
+recording. Each collapsed turn includes the actual Bash calls and their
+tool results, with trailing whitespace trimmed. No MCP servers were loaded
+for this capture.
+
+<details>
+<summary>Prepare this workflow fixture</summary>
+
+Follow the [libGDX setup](../README.md#quickstart) to start the bundled 3D
+fixture and select its live world. Run from the isolated workspace described
+below. Managed object IDs are generated at runtime and must be replaced with
+the IDs from your own create results. The changes are in memory. Restart the
+fixture to discard them.
+
+</details>
+
+<details>
+<summary>1. Create a sphere named Checkpoint.</summary>
+
+```sh
+./libgdx-mcp call create_world_primitive '{"name":"Checkpoint","primitive":"sphere"}' --json
+```
+
+```text
+{"id":"world-e6dc1ed9-117a-4edf-bfdd-310de2cd8feb","name":"Checkpoint","parent_id":null,"primitive":"sphere","managed":true,"children_count":0}
+```
+
+```sh
+./libgdx-mcp tree --world --no-ids
+```
+
+```text
+3D world [7 objects]
+"Floor"
+"Tower"
+  "Rotor"
+  "Beacon"
+"Boulder"
+"Pylon"
+"Checkpoint"
+```
+
+</details>
+
+<details>
+<summary>2. Move Checkpoint to (2, 1, -3).</summary>
+
+```sh
+./libgdx-mcp call set_world_transform '{"id":"world-e6dc1ed9-117a-4edf-bfdd-310de2cd8feb","position":[2,1,-3]}' --json
+```
+
+```text
+{"position":[2.0,1.0,-3.0],"rotation":[0.0,-0.0,0.0],"scale":[1.0,1.0,1.0],"sheared":false,"matrix":[1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,2.0,1.0,-3.0,1.0],"space":"local"}
+```
+
+```sh
+./libgdx-mcp call get_world_transform '{"id":"world-e6dc1ed9-117a-4edf-bfdd-310de2cd8feb"}' --json
+```
+
+```text
+{"position":[2.0,1.0,-3.0],"rotation":[0.0,-0.0,0.0],"scale":[1.0,1.0,1.0],"sheared":false,"matrix":[1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,2.0,1.0,-3.0,1.0],"space":"local"}
+```
+
+</details>
+
+<details>
+<summary>3. Make Checkpoint teal.</summary>
+
+```sh
+./libgdx-mcp call set_world_material '{"id":"world-e6dc1ed9-117a-4edf-bfdd-310de2cd8feb","color":[0,0.5,0.5,1]}' --json
+```
+
+```text
+{"id":"world-e6dc1ed9-117a-4edf-bfdd-310de2cd8feb","materials":[{"slot":0,"id":"diffuse","color":[0.0,0.5,0.5,1.0]}]}
+```
+
+```sh
+./libgdx-mcp call get_world_material '{"id":"world-e6dc1ed9-117a-4edf-bfdd-310de2cd8feb"}' --json
+```
+
+```text
+{"id":"world-e6dc1ed9-117a-4edf-bfdd-310de2cd8feb","materials":[{"slot":0,"id":"diffuse","color":[0.0,0.5,0.5,1.0]}]}
+```
+
+</details>
+
+<details>
+<summary>4. Add a cone named Pointer under Checkpoint.</summary>
+
+```sh
+./libgdx-mcp call create_world_primitive '{"name":"Pointer","primitive":"cone","parent_id":"world-e6dc1ed9-117a-4edf-bfdd-310de2cd8feb"}' --json
+```
+
+```text
+{"id":"world-971b2717-485a-48eb-9181-2d235053f3f4","name":"Pointer","parent_id":"world-e6dc1ed9-117a-4edf-bfdd-310de2cd8feb","primitive":"cone","managed":true,"children_count":0}
+```
+
+```sh
+./libgdx-mcp tree --world --no-ids
+```
+
+```text
+3D world [8 objects]
+"Floor"
+"Tower"
+  "Rotor"
+  "Beacon"
+"Boulder"
+"Pylon"
+"Checkpoint"
+  "Pointer"
+```
+
+</details>
+
+<details>
+<summary>5. Verify the position, color, and child.</summary>
+
+```sh
+./libgdx-mcp call get_world_transform '{"id":"world-e6dc1ed9-117a-4edf-bfdd-310de2cd8feb"}' --json
+```
+
+```text
+{"position":[2.0,1.0,-3.0],"rotation":[0.0,-0.0,0.0],"scale":[1.0,1.0,1.0],"sheared":false,"matrix":[1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,2.0,1.0,-3.0,1.0],"space":"local"}
+```
+
+```sh
+./libgdx-mcp call get_world_material '{"id":"world-e6dc1ed9-117a-4edf-bfdd-310de2cd8feb"}' --json
+```
+
+```text
+{"id":"world-e6dc1ed9-117a-4edf-bfdd-310de2cd8feb","materials":[{"slot":0,"id":"diffuse","color":[0.0,0.5,0.5,1.0]}]}
+```
+
+```sh
+./libgdx-mcp tree --world --no-ids
+```
+
+```text
+3D world [8 objects]
+"Floor"
+"Tower"
+  "Rotor"
+  "Beacon"
+"Boulder"
+"Pylon"
+"Checkpoint"
+  "Pointer"
+```
+
+</details>
 
 ## Captured Claude Code Bash calls
 
