@@ -1,7 +1,12 @@
 # Biome libGDX MCP
 
-Read a running libGDX desktop game’s scene hierarchy from the terminal. Start
-with the bundled 3D fixture below. No MCP client is needed.
+Read the live hierarchy of a running libGDX desktop game from the terminal.
+
+![Animated terminal replay of five verified tasks](docs/assets/cli-terminal.svg)
+
+![Illustrative Claude Desktop-style replay](docs/assets/cli-claude.svg)
+
+Illustrative conversation using captured MCP tool results, not a screenshot or a recorded Claude conversation.
 
 [Published documentation](https://german-krasnikov.github.io/biome-libgdx-mcp/)
 
@@ -54,16 +59,6 @@ If the CLI cannot connect, run `server/.venv/bin/libgdx-mcp doctor` and check fo
 [Integrate your own desktop game](docs/integration.md) · [Tool catalog](docs/tools.md) · [Verification guide](docs/verification.md) · [Browser demo gallery](https://german-krasnikov.github.io/biome-html/libgdx/)
 
 The demos are standalone browser games. They do not connect to the MCP bridge or demonstrate native runtime compatibility with web exports.
-
-### Terminal replay
-
-![Animated terminal replay of five verified tasks](docs/assets/cli-terminal.svg)
-
-### Claude Desktop-style replay
-
-Illustrative conversation using captured MCP tool results, not a screenshot or a recorded Claude conversation.
-
-![Illustrative Claude Desktop-style replay](docs/assets/cli-claude.svg)
 
 [Five tasks with copyable commands and actual output](docs/cli-examples.md)
 
