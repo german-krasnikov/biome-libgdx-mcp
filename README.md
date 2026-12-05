@@ -1,14 +1,14 @@
 # Biome libGDX MCP
 
-Read the live hierarchy of a running libGDX desktop game from the terminal.
+Add an object to a running libGDX world and verify it in the scene tree.
 
-![Claude Code running the CLI through Bash](docs/assets/cli-claude-code.svg)
+![Claude Code-style workflow replay](docs/assets/cli-claude-code.svg)
 
-Captured from actual Claude Code Bash calls to the installed CLI on a disposable fixture.
+Illustrated Claude Code workflow based on verified CLI results. Prompts are paraphrased. The [captured commands and output](docs/cli-examples.md#captured-claude-code-bash-calls) are below the previews.
 
 ![Illustrative Claude Desktop-style replay](docs/assets/cli-claude.svg)
 
-Illustrative conversation using captured MCP tool results, not a screenshot or a recorded Claude conversation.
+Illustrated Claude Desktop-style conversation showing the same CLI-verified workflow. This is not a recording of an MCP session.
 
 ![Verified system-shell walkthrough](docs/assets/cli-terminal.svg)
 

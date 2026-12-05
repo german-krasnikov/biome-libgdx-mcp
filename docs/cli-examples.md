@@ -4,15 +4,15 @@ Launch the [bundled 3D fixture](../README.md#quickstart) and export `LIBGDX_MCP_
 
 ## Claude Code via Bash
 
-![Claude Code running the CLI through Bash](assets/cli-claude-code.svg)
+![Claude Code-style workflow replay](assets/cli-claude-code.svg)
 
-Captured from actual Claude Code Bash calls to the installed CLI on a disposable fixture.
+Illustrated Claude Code workflow based on verified CLI results. Prompts are paraphrased.
 
 ## Claude Desktop-style replay
 
 ![Illustrative Claude Desktop-style replay](assets/cli-claude.svg)
 
-Illustrative conversation using captured MCP tool results, not a screenshot or a recorded Claude conversation.
+Illustrated Claude Desktop-style conversation showing the same CLI-verified workflow. This is not a recording of an MCP session.
 
 ## System-shell walkthrough
 

@@ -1,477 +1,112 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="421" viewBox="0 0 760 421" role="img" aria-labelledby="title description" xml:space="preserve">
-<title id="title">Biome libGDX MCP · Claude Desktop-style illustration</title>
-<desc id="description">Five verified workflows loop in sequence. The text transcripts are linked from the README. Illustrative chat, not a screenshot. Uses captured MCP results.</desc>
-<style>.frame:not(.f1), .clear { display:none }
-.mono { font-family: Menlo, Consolas, monospace; white-space: pre }
-.sans { font-family: system-ui, sans-serif }
-@media (prefers-reduced-motion: no-preference) {
-.frame:not(.f1),.clear{display:inline}
-@keyframes a-f1{0%{opacity:1}0.0000000%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.f1{animation:a-f1 20689ms step-end infinite}
-@keyframes a-c1-0-0-0{0%{opacity:0}0.7733578%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-0{animation:a-c1-0-0-0 20689ms step-end infinite}
-@keyframes a-c1-0-0-1{0%{opacity:0}0.8845280%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-1{animation:a-c1-0-0-1 20689ms step-end infinite}
-@keyframes a-c1-0-0-2{0%{opacity:0}0.9956982%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-2{animation:a-c1-0-0-2 20689ms step-end infinite}
-@keyframes a-c1-0-0-3{0%{opacity:0}1.1068684%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-3{animation:a-c1-0-0-3 20689ms step-end infinite}
-@keyframes a-c1-0-0-4{0%{opacity:0}1.2180386%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-4{animation:a-c1-0-0-4 20689ms step-end infinite}
-@keyframes a-c1-0-0-5{0%{opacity:0}1.3292088%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-5{animation:a-c1-0-0-5 20689ms step-end infinite}
-@keyframes a-c1-0-0-6{0%{opacity:0}1.4403789%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-6{animation:a-c1-0-0-6 20689ms step-end infinite}
-@keyframes a-c1-0-0-7{0%{opacity:0}1.5515491%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-7{animation:a-c1-0-0-7 20689ms step-end infinite}
-@keyframes a-c1-0-0-8{0%{opacity:0}1.6627193%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-8{animation:a-c1-0-0-8 20689ms step-end infinite}
-@keyframes a-c1-0-0-9{0%{opacity:0}1.7738895%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-9{animation:a-c1-0-0-9 20689ms step-end infinite}
-@keyframes a-c1-0-0-10{0%{opacity:0}1.8850597%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-10{animation:a-c1-0-0-10 20689ms step-end infinite}
-@keyframes a-c1-0-0-11{0%{opacity:0}1.9962299%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-11{animation:a-c1-0-0-11 20689ms step-end infinite}
-@keyframes a-c1-0-0-12{0%{opacity:0}2.1074001%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-12{animation:a-c1-0-0-12 20689ms step-end infinite}
-@keyframes a-c1-0-0-13{0%{opacity:0}2.2185703%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-13{animation:a-c1-0-0-13 20689ms step-end infinite}
-@keyframes a-c1-0-0-14{0%{opacity:0}2.3297404%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-14{animation:a-c1-0-0-14 20689ms step-end infinite}
-@keyframes a-c1-0-0-15{0%{opacity:0}2.4409106%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-15{animation:a-c1-0-0-15 20689ms step-end infinite}
-@keyframes a-c1-0-0-16{0%{opacity:0}2.5520808%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-16{animation:a-c1-0-0-16 20689ms step-end infinite}
-@keyframes a-c1-0-0-17{0%{opacity:0}2.6632510%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-17{animation:a-c1-0-0-17 20689ms step-end infinite}
-@keyframes a-c1-0-0-18{0%{opacity:0}2.7744212%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-18{animation:a-c1-0-0-18 20689ms step-end infinite}
-@keyframes a-c1-0-0-19{0%{opacity:0}2.8855914%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-19{animation:a-c1-0-0-19 20689ms step-end infinite}
-@keyframes a-c1-0-0-20{0%{opacity:0}2.9967616%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-20{animation:a-c1-0-0-20 20689ms step-end infinite}
-@keyframes a-c1-0-0-21{0%{opacity:0}3.1079318%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-21{animation:a-c1-0-0-21 20689ms step-end infinite}
-@keyframes a-c1-0-0-22{0%{opacity:0}3.2191019%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-22{animation:a-c1-0-0-22 20689ms step-end infinite}
-@keyframes a-c1-0-0-23{0%{opacity:0}3.3302721%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-23{animation:a-c1-0-0-23 20689ms step-end infinite}
-@keyframes a-c1-0-0-24{0%{opacity:0}3.4414423%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-24{animation:a-c1-0-0-24 20689ms step-end infinite}
-@keyframes a-c1-0-0-25{0%{opacity:0}3.5526125%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-25{animation:a-c1-0-0-25 20689ms step-end infinite}
-@keyframes a-c1-0-0-26{0%{opacity:0}3.6637827%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-26{animation:a-c1-0-0-26 20689ms step-end infinite}
-@keyframes a-c1-0-0-27{0%{opacity:0}3.7749529%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-27{animation:a-c1-0-0-27 20689ms step-end infinite}
-@keyframes a-c1-0-0-28{0%{opacity:0}3.8861231%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-28{animation:a-c1-0-0-28 20689ms step-end infinite}
-@keyframes a-c1-0-0-29{0%{opacity:0}3.9972932%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-29{animation:a-c1-0-0-29 20689ms step-end infinite}
-@keyframes a-c1-0-0-30{0%{opacity:0}4.1084634%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-30{animation:a-c1-0-0-30 20689ms step-end infinite}
-@keyframes a-c1-0-0-31{0%{opacity:0}4.2196336%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-31{animation:a-c1-0-0-31 20689ms step-end infinite}
-@keyframes a-c1-0-0-32{0%{opacity:0}4.3308038%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-32{animation:a-c1-0-0-32 20689ms step-end infinite}
-@keyframes a-c1-0-0-33{0%{opacity:0}4.4419740%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-33{animation:a-c1-0-0-33 20689ms step-end infinite}
-@keyframes a-c1-0-0-34{0%{opacity:0}4.5531442%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-34{animation:a-c1-0-0-34 20689ms step-end infinite}
-@keyframes a-c1-0-0-35{0%{opacity:0}4.6643144%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-35{animation:a-c1-0-0-35 20689ms step-end infinite}
-@keyframes a-c1-0-0-36{0%{opacity:0}4.7754846%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-36{animation:a-c1-0-0-36 20689ms step-end infinite}
-@keyframes a-c1-0-0-37{0%{opacity:0}4.8866547%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-37{animation:a-c1-0-0-37 20689ms step-end infinite}
-@keyframes a-c1-0-0-38{0%{opacity:0}4.9978249%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-38{animation:a-c1-0-0-38 20689ms step-end infinite}
-@keyframes a-c1-0-0-39{0%{opacity:0}5.1089951%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-39{animation:a-c1-0-0-39 20689ms step-end infinite}
-@keyframes a-c1-0-0-40{0%{opacity:0}5.2201653%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-40{animation:a-c1-0-0-40 20689ms step-end infinite}
-@keyframes a-c1-0-0-41{0%{opacity:0}5.3313355%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.c1-0-0-41{animation:a-c1-0-0-41 20689ms step-end infinite}
-@keyframes a-l1{0%{opacity:0}6.3125332%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.l1{animation:a-l1 20689ms step-end infinite}
-@keyframes a-r1-0{0%{opacity:0}6.3125332%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.r1-0{animation:a-r1-0 20689ms step-end infinite}
-@keyframes a-r1-1{0%{opacity:0}6.8442167%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.r1-1{animation:a-r1-1 20689ms step-end infinite}
-@keyframes a-r1-2{0%{opacity:0}7.3759002%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.r1-2{animation:a-r1-2 20689ms step-end infinite}
-@keyframes a-r1-3{0%{opacity:0}7.9075837%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.r1-3{animation:a-r1-3 20689ms step-end infinite}
-@keyframes a-r1-4{0%{opacity:0}8.4392672%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.r1-4{animation:a-r1-4 20689ms step-end infinite}
-@keyframes a-r1-5{0%{opacity:0}8.9709507%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.r1-5{animation:a-r1-5 20689ms step-end infinite}
-@keyframes a-r1-6{0%{opacity:0}9.5026343%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.r1-6{animation:a-r1-6 20689ms step-end infinite}
-@keyframes a-s1-0{0%{opacity:0}11.4843637%{opacity:1}21.7796897%{opacity:0}100%{opacity:0}}
-.s1-0{animation:a-s1-0 20689ms step-end infinite}
-@keyframes a-f2{0%{opacity:0}22.6013824%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.f2{animation:a-f2 20689ms step-end infinite}
-@keyframes a-c2-0-0-0{0%{opacity:0}23.3747402%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-0{animation:a-c2-0-0-0 20689ms step-end infinite}
-@keyframes a-c2-0-0-1{0%{opacity:0}23.4859104%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-1{animation:a-c2-0-0-1 20689ms step-end infinite}
-@keyframes a-c2-0-0-2{0%{opacity:0}23.5970806%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-2{animation:a-c2-0-0-2 20689ms step-end infinite}
-@keyframes a-c2-0-0-3{0%{opacity:0}23.7082508%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-3{animation:a-c2-0-0-3 20689ms step-end infinite}
-@keyframes a-c2-0-0-4{0%{opacity:0}23.8194209%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-4{animation:a-c2-0-0-4 20689ms step-end infinite}
-@keyframes a-c2-0-0-5{0%{opacity:0}23.9305911%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-5{animation:a-c2-0-0-5 20689ms step-end infinite}
-@keyframes a-c2-0-0-6{0%{opacity:0}24.0417613%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-6{animation:a-c2-0-0-6 20689ms step-end infinite}
-@keyframes a-c2-0-0-7{0%{opacity:0}24.1529315%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-7{animation:a-c2-0-0-7 20689ms step-end infinite}
-@keyframes a-c2-0-0-8{0%{opacity:0}24.2641017%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-8{animation:a-c2-0-0-8 20689ms step-end infinite}
-@keyframes a-c2-0-0-9{0%{opacity:0}24.3752719%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-9{animation:a-c2-0-0-9 20689ms step-end infinite}
-@keyframes a-c2-0-0-10{0%{opacity:0}24.4864421%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-10{animation:a-c2-0-0-10 20689ms step-end infinite}
-@keyframes a-c2-0-0-11{0%{opacity:0}24.5976123%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-11{animation:a-c2-0-0-11 20689ms step-end infinite}
-@keyframes a-c2-0-0-12{0%{opacity:0}24.7087824%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-12{animation:a-c2-0-0-12 20689ms step-end infinite}
-@keyframes a-c2-0-0-13{0%{opacity:0}24.8199526%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-13{animation:a-c2-0-0-13 20689ms step-end infinite}
-@keyframes a-c2-0-0-14{0%{opacity:0}24.9311228%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-14{animation:a-c2-0-0-14 20689ms step-end infinite}
-@keyframes a-c2-0-0-15{0%{opacity:0}25.0422930%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-15{animation:a-c2-0-0-15 20689ms step-end infinite}
-@keyframes a-c2-0-0-16{0%{opacity:0}25.1534632%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-16{animation:a-c2-0-0-16 20689ms step-end infinite}
-@keyframes a-c2-0-0-17{0%{opacity:0}25.2646334%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-17{animation:a-c2-0-0-17 20689ms step-end infinite}
-@keyframes a-c2-0-0-18{0%{opacity:0}25.3758036%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-18{animation:a-c2-0-0-18 20689ms step-end infinite}
-@keyframes a-c2-0-0-19{0%{opacity:0}25.4869738%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-19{animation:a-c2-0-0-19 20689ms step-end infinite}
-@keyframes a-c2-0-0-20{0%{opacity:0}25.5981439%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-20{animation:a-c2-0-0-20 20689ms step-end infinite}
-@keyframes a-c2-0-0-21{0%{opacity:0}25.7093141%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-21{animation:a-c2-0-0-21 20689ms step-end infinite}
-@keyframes a-c2-0-0-22{0%{opacity:0}25.8204843%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-22{animation:a-c2-0-0-22 20689ms step-end infinite}
-@keyframes a-c2-0-0-23{0%{opacity:0}25.9316545%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-23{animation:a-c2-0-0-23 20689ms step-end infinite}
-@keyframes a-c2-0-0-24{0%{opacity:0}26.0428247%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-24{animation:a-c2-0-0-24 20689ms step-end infinite}
-@keyframes a-c2-0-0-25{0%{opacity:0}26.1539949%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-25{animation:a-c2-0-0-25 20689ms step-end infinite}
-@keyframes a-c2-0-0-26{0%{opacity:0}26.2651651%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-26{animation:a-c2-0-0-26 20689ms step-end infinite}
-@keyframes a-c2-0-0-27{0%{opacity:0}26.3763353%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-27{animation:a-c2-0-0-27 20689ms step-end infinite}
-@keyframes a-c2-0-0-28{0%{opacity:0}26.4875054%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-28{animation:a-c2-0-0-28 20689ms step-end infinite}
-@keyframes a-c2-0-0-29{0%{opacity:0}26.5986756%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-29{animation:a-c2-0-0-29 20689ms step-end infinite}
-@keyframes a-c2-0-0-30{0%{opacity:0}26.7098458%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-30{animation:a-c2-0-0-30 20689ms step-end infinite}
-@keyframes a-c2-0-0-31{0%{opacity:0}26.8210160%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-31{animation:a-c2-0-0-31 20689ms step-end infinite}
-@keyframes a-c2-0-0-32{0%{opacity:0}26.9321862%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-32{animation:a-c2-0-0-32 20689ms step-end infinite}
-@keyframes a-c2-0-0-33{0%{opacity:0}27.0433564%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-33{animation:a-c2-0-0-33 20689ms step-end infinite}
-@keyframes a-c2-0-0-34{0%{opacity:0}27.1545266%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-34{animation:a-c2-0-0-34 20689ms step-end infinite}
-@keyframes a-c2-0-0-35{0%{opacity:0}27.2656967%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-35{animation:a-c2-0-0-35 20689ms step-end infinite}
-@keyframes a-c2-0-0-36{0%{opacity:0}27.3768669%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-36{animation:a-c2-0-0-36 20689ms step-end infinite}
-@keyframes a-c2-0-0-37{0%{opacity:0}27.4880371%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-37{animation:a-c2-0-0-37 20689ms step-end infinite}
-@keyframes a-c2-0-0-38{0%{opacity:0}27.5992073%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.c2-0-0-38{animation:a-c2-0-0-38 20689ms step-end infinite}
-@keyframes a-l2{0%{opacity:0}28.5804050%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.l2{animation:a-l2 20689ms step-end infinite}
-@keyframes a-r2-0{0%{opacity:0}28.5804050%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.r2-0{animation:a-r2-0 20689ms step-end infinite}
-@keyframes a-s2-0{0%{opacity:0}30.5621345%{opacity:1}40.8574605%{opacity:0}100%{opacity:0}}
-.s2-0{animation:a-s2-0 20689ms step-end infinite}
-@keyframes a-f3{0%{opacity:0}41.6791532%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.f3{animation:a-f3 20689ms step-end infinite}
-@keyframes a-c3-0-0-0{0%{opacity:0}42.4525110%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-0{animation:a-c3-0-0-0 20689ms step-end infinite}
-@keyframes a-c3-0-0-1{0%{opacity:0}42.5636812%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-1{animation:a-c3-0-0-1 20689ms step-end infinite}
-@keyframes a-c3-0-0-2{0%{opacity:0}42.6748514%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-2{animation:a-c3-0-0-2 20689ms step-end infinite}
-@keyframes a-c3-0-0-3{0%{opacity:0}42.7860216%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-3{animation:a-c3-0-0-3 20689ms step-end infinite}
-@keyframes a-c3-0-0-4{0%{opacity:0}42.8971917%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-4{animation:a-c3-0-0-4 20689ms step-end infinite}
-@keyframes a-c3-0-0-5{0%{opacity:0}43.0083619%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-5{animation:a-c3-0-0-5 20689ms step-end infinite}
-@keyframes a-c3-0-0-6{0%{opacity:0}43.1195321%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-6{animation:a-c3-0-0-6 20689ms step-end infinite}
-@keyframes a-c3-0-0-7{0%{opacity:0}43.2307023%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-7{animation:a-c3-0-0-7 20689ms step-end infinite}
-@keyframes a-c3-0-0-8{0%{opacity:0}43.3418725%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-8{animation:a-c3-0-0-8 20689ms step-end infinite}
-@keyframes a-c3-0-0-9{0%{opacity:0}43.4530427%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-9{animation:a-c3-0-0-9 20689ms step-end infinite}
-@keyframes a-c3-0-0-10{0%{opacity:0}43.5642129%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-10{animation:a-c3-0-0-10 20689ms step-end infinite}
-@keyframes a-c3-0-0-11{0%{opacity:0}43.6753831%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-11{animation:a-c3-0-0-11 20689ms step-end infinite}
-@keyframes a-c3-0-0-12{0%{opacity:0}43.7865532%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-12{animation:a-c3-0-0-12 20689ms step-end infinite}
-@keyframes a-c3-0-0-13{0%{opacity:0}43.8977234%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-13{animation:a-c3-0-0-13 20689ms step-end infinite}
-@keyframes a-c3-0-0-14{0%{opacity:0}44.0088936%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-14{animation:a-c3-0-0-14 20689ms step-end infinite}
-@keyframes a-c3-0-0-15{0%{opacity:0}44.1200638%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-15{animation:a-c3-0-0-15 20689ms step-end infinite}
-@keyframes a-c3-0-0-16{0%{opacity:0}44.2312340%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-16{animation:a-c3-0-0-16 20689ms step-end infinite}
-@keyframes a-c3-0-0-17{0%{opacity:0}44.3424042%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-17{animation:a-c3-0-0-17 20689ms step-end infinite}
-@keyframes a-c3-0-0-18{0%{opacity:0}44.4535744%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-18{animation:a-c3-0-0-18 20689ms step-end infinite}
-@keyframes a-c3-0-0-19{0%{opacity:0}44.5647446%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-19{animation:a-c3-0-0-19 20689ms step-end infinite}
-@keyframes a-c3-0-0-20{0%{opacity:0}44.6759147%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-20{animation:a-c3-0-0-20 20689ms step-end infinite}
-@keyframes a-c3-0-0-21{0%{opacity:0}44.7870849%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-21{animation:a-c3-0-0-21 20689ms step-end infinite}
-@keyframes a-c3-0-0-22{0%{opacity:0}44.8982551%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-22{animation:a-c3-0-0-22 20689ms step-end infinite}
-@keyframes a-c3-0-0-23{0%{opacity:0}45.0094253%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-23{animation:a-c3-0-0-23 20689ms step-end infinite}
-@keyframes a-c3-0-0-24{0%{opacity:0}45.1205955%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-24{animation:a-c3-0-0-24 20689ms step-end infinite}
-@keyframes a-c3-0-0-25{0%{opacity:0}45.2317657%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-25{animation:a-c3-0-0-25 20689ms step-end infinite}
-@keyframes a-c3-0-0-26{0%{opacity:0}45.3429359%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-26{animation:a-c3-0-0-26 20689ms step-end infinite}
-@keyframes a-c3-0-0-27{0%{opacity:0}45.4541060%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-27{animation:a-c3-0-0-27 20689ms step-end infinite}
-@keyframes a-c3-0-0-28{0%{opacity:0}45.5652762%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-28{animation:a-c3-0-0-28 20689ms step-end infinite}
-@keyframes a-c3-0-0-29{0%{opacity:0}45.6764464%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-29{animation:a-c3-0-0-29 20689ms step-end infinite}
-@keyframes a-c3-0-0-30{0%{opacity:0}45.7876166%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.c3-0-0-30{animation:a-c3-0-0-30 20689ms step-end infinite}
-@keyframes a-l3{0%{opacity:0}46.7688143%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.l3{animation:a-l3 20689ms step-end infinite}
-@keyframes a-r3-0{0%{opacity:0}46.7688143%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.r3-0{animation:a-r3-0 20689ms step-end infinite}
-@keyframes a-s3-0{0%{opacity:0}48.7505438%{opacity:1}59.0458698%{opacity:0}100%{opacity:0}}
-.s3-0{animation:a-s3-0 20689ms step-end infinite}
-@keyframes a-f4{0%{opacity:0}59.8675625%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.f4{animation:a-f4 20689ms step-end infinite}
-@keyframes a-c4-0-0-0{0%{opacity:0}60.6409203%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-0{animation:a-c4-0-0-0 20689ms step-end infinite}
-@keyframes a-c4-0-0-1{0%{opacity:0}60.7520905%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-1{animation:a-c4-0-0-1 20689ms step-end infinite}
-@keyframes a-c4-0-0-2{0%{opacity:0}60.8632607%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-2{animation:a-c4-0-0-2 20689ms step-end infinite}
-@keyframes a-c4-0-0-3{0%{opacity:0}60.9744309%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-3{animation:a-c4-0-0-3 20689ms step-end infinite}
-@keyframes a-c4-0-0-4{0%{opacity:0}61.0856010%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-4{animation:a-c4-0-0-4 20689ms step-end infinite}
-@keyframes a-c4-0-0-5{0%{opacity:0}61.1967712%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-5{animation:a-c4-0-0-5 20689ms step-end infinite}
-@keyframes a-c4-0-0-6{0%{opacity:0}61.3079414%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-6{animation:a-c4-0-0-6 20689ms step-end infinite}
-@keyframes a-c4-0-0-7{0%{opacity:0}61.4191116%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-7{animation:a-c4-0-0-7 20689ms step-end infinite}
-@keyframes a-c4-0-0-8{0%{opacity:0}61.5302818%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-8{animation:a-c4-0-0-8 20689ms step-end infinite}
-@keyframes a-c4-0-0-9{0%{opacity:0}61.6414520%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-9{animation:a-c4-0-0-9 20689ms step-end infinite}
-@keyframes a-c4-0-0-10{0%{opacity:0}61.7526222%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-10{animation:a-c4-0-0-10 20689ms step-end infinite}
-@keyframes a-c4-0-0-11{0%{opacity:0}61.8637924%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-11{animation:a-c4-0-0-11 20689ms step-end infinite}
-@keyframes a-c4-0-0-12{0%{opacity:0}61.9749625%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-12{animation:a-c4-0-0-12 20689ms step-end infinite}
-@keyframes a-c4-0-0-13{0%{opacity:0}62.0861327%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-13{animation:a-c4-0-0-13 20689ms step-end infinite}
-@keyframes a-c4-0-0-14{0%{opacity:0}62.1973029%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-14{animation:a-c4-0-0-14 20689ms step-end infinite}
-@keyframes a-c4-0-0-15{0%{opacity:0}62.3084731%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-15{animation:a-c4-0-0-15 20689ms step-end infinite}
-@keyframes a-c4-0-0-16{0%{opacity:0}62.4196433%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-16{animation:a-c4-0-0-16 20689ms step-end infinite}
-@keyframes a-c4-0-0-17{0%{opacity:0}62.5308135%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-17{animation:a-c4-0-0-17 20689ms step-end infinite}
-@keyframes a-c4-0-0-18{0%{opacity:0}62.6419837%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-18{animation:a-c4-0-0-18 20689ms step-end infinite}
-@keyframes a-c4-0-0-19{0%{opacity:0}62.7531538%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-19{animation:a-c4-0-0-19 20689ms step-end infinite}
-@keyframes a-c4-0-0-20{0%{opacity:0}62.8643240%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-20{animation:a-c4-0-0-20 20689ms step-end infinite}
-@keyframes a-c4-0-0-21{0%{opacity:0}62.9754942%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-21{animation:a-c4-0-0-21 20689ms step-end infinite}
-@keyframes a-c4-0-0-22{0%{opacity:0}63.0866644%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-22{animation:a-c4-0-0-22 20689ms step-end infinite}
-@keyframes a-c4-0-0-23{0%{opacity:0}63.1978346%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-23{animation:a-c4-0-0-23 20689ms step-end infinite}
-@keyframes a-c4-0-0-24{0%{opacity:0}63.3090048%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-24{animation:a-c4-0-0-24 20689ms step-end infinite}
-@keyframes a-c4-0-0-25{0%{opacity:0}63.4201750%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-25{animation:a-c4-0-0-25 20689ms step-end infinite}
-@keyframes a-c4-0-0-26{0%{opacity:0}63.5313452%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-26{animation:a-c4-0-0-26 20689ms step-end infinite}
-@keyframes a-c4-0-0-27{0%{opacity:0}63.6425153%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-27{animation:a-c4-0-0-27 20689ms step-end infinite}
-@keyframes a-c4-0-0-28{0%{opacity:0}63.7536855%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-28{animation:a-c4-0-0-28 20689ms step-end infinite}
-@keyframes a-c4-0-0-29{0%{opacity:0}63.8648557%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-29{animation:a-c4-0-0-29 20689ms step-end infinite}
-@keyframes a-c4-0-0-30{0%{opacity:0}63.9760259%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-30{animation:a-c4-0-0-30 20689ms step-end infinite}
-@keyframes a-c4-0-0-31{0%{opacity:0}64.0871961%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-31{animation:a-c4-0-0-31 20689ms step-end infinite}
-@keyframes a-c4-0-0-32{0%{opacity:0}64.1983663%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-32{animation:a-c4-0-0-32 20689ms step-end infinite}
-@keyframes a-c4-0-0-33{0%{opacity:0}64.3095365%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-33{animation:a-c4-0-0-33 20689ms step-end infinite}
-@keyframes a-c4-0-0-34{0%{opacity:0}64.4207067%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-34{animation:a-c4-0-0-34 20689ms step-end infinite}
-@keyframes a-c4-0-0-35{0%{opacity:0}64.5318768%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-35{animation:a-c4-0-0-35 20689ms step-end infinite}
-@keyframes a-c4-0-0-36{0%{opacity:0}64.6430470%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-36{animation:a-c4-0-0-36 20689ms step-end infinite}
-@keyframes a-c4-0-0-37{0%{opacity:0}64.7542172%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-37{animation:a-c4-0-0-37 20689ms step-end infinite}
-@keyframes a-c4-0-0-38{0%{opacity:0}64.8653874%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-38{animation:a-c4-0-0-38 20689ms step-end infinite}
-@keyframes a-c4-0-0-39{0%{opacity:0}64.9765576%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-39{animation:a-c4-0-0-39 20689ms step-end infinite}
-@keyframes a-c4-0-0-40{0%{opacity:0}65.0877278%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-40{animation:a-c4-0-0-40 20689ms step-end infinite}
-@keyframes a-c4-0-0-41{0%{opacity:0}65.1988980%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-41{animation:a-c4-0-0-41 20689ms step-end infinite}
-@keyframes a-c4-0-0-42{0%{opacity:0}65.3100682%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-42{animation:a-c4-0-0-42 20689ms step-end infinite}
-@keyframes a-c4-0-0-43{0%{opacity:0}65.4212383%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-43{animation:a-c4-0-0-43 20689ms step-end infinite}
-@keyframes a-c4-0-0-44{0%{opacity:0}65.5324085%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-44{animation:a-c4-0-0-44 20689ms step-end infinite}
-@keyframes a-c4-0-0-45{0%{opacity:0}65.6435787%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-45{animation:a-c4-0-0-45 20689ms step-end infinite}
-@keyframes a-c4-0-0-46{0%{opacity:0}65.7547489%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-46{animation:a-c4-0-0-46 20689ms step-end infinite}
-@keyframes a-c4-0-0-47{0%{opacity:0}65.8659191%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-47{animation:a-c4-0-0-47 20689ms step-end infinite}
-@keyframes a-c4-0-0-48{0%{opacity:0}65.9770893%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.c4-0-0-48{animation:a-c4-0-0-48 20689ms step-end infinite}
-@keyframes a-l4{0%{opacity:0}66.9582870%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.l4{animation:a-l4 20689ms step-end infinite}
-@keyframes a-r4-0{0%{opacity:0}66.9582870%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.r4-0{animation:a-r4-0 20689ms step-end infinite}
-@keyframes a-s4-0{0%{opacity:0}68.9400164%{opacity:1}79.2353425%{opacity:0}100%{opacity:0}}
-.s4-0{animation:a-s4-0 20689ms step-end infinite}
-@keyframes a-f5{0%{opacity:0}80.0570351%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.f5{animation:a-f5 20689ms step-end infinite}
-@keyframes a-c5-0-0-0{0%{opacity:0}80.8303930%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-0{animation:a-c5-0-0-0 20689ms step-end infinite}
-@keyframes a-c5-0-0-1{0%{opacity:0}80.9415631%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-1{animation:a-c5-0-0-1 20689ms step-end infinite}
-@keyframes a-c5-0-0-2{0%{opacity:0}81.0527333%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-2{animation:a-c5-0-0-2 20689ms step-end infinite}
-@keyframes a-c5-0-0-3{0%{opacity:0}81.1639035%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-3{animation:a-c5-0-0-3 20689ms step-end infinite}
-@keyframes a-c5-0-0-4{0%{opacity:0}81.2750737%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-4{animation:a-c5-0-0-4 20689ms step-end infinite}
-@keyframes a-c5-0-0-5{0%{opacity:0}81.3862439%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-5{animation:a-c5-0-0-5 20689ms step-end infinite}
-@keyframes a-c5-0-0-6{0%{opacity:0}81.4974141%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-6{animation:a-c5-0-0-6 20689ms step-end infinite}
-@keyframes a-c5-0-0-7{0%{opacity:0}81.6085843%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-7{animation:a-c5-0-0-7 20689ms step-end infinite}
-@keyframes a-c5-0-0-8{0%{opacity:0}81.7197545%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-8{animation:a-c5-0-0-8 20689ms step-end infinite}
-@keyframes a-c5-0-0-9{0%{opacity:0}81.8309246%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-9{animation:a-c5-0-0-9 20689ms step-end infinite}
-@keyframes a-c5-0-0-10{0%{opacity:0}81.9420948%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-10{animation:a-c5-0-0-10 20689ms step-end infinite}
-@keyframes a-c5-0-0-11{0%{opacity:0}82.0532650%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-11{animation:a-c5-0-0-11 20689ms step-end infinite}
-@keyframes a-c5-0-0-12{0%{opacity:0}82.1644352%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-12{animation:a-c5-0-0-12 20689ms step-end infinite}
-@keyframes a-c5-0-0-13{0%{opacity:0}82.2756054%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-13{animation:a-c5-0-0-13 20689ms step-end infinite}
-@keyframes a-c5-0-0-14{0%{opacity:0}82.3867756%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-14{animation:a-c5-0-0-14 20689ms step-end infinite}
-@keyframes a-c5-0-0-15{0%{opacity:0}82.4979458%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-15{animation:a-c5-0-0-15 20689ms step-end infinite}
-@keyframes a-c5-0-0-16{0%{opacity:0}82.6091160%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-16{animation:a-c5-0-0-16 20689ms step-end infinite}
-@keyframes a-c5-0-0-17{0%{opacity:0}82.7202861%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-17{animation:a-c5-0-0-17 20689ms step-end infinite}
-@keyframes a-c5-0-0-18{0%{opacity:0}82.8314563%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-18{animation:a-c5-0-0-18 20689ms step-end infinite}
-@keyframes a-c5-0-0-19{0%{opacity:0}82.9426265%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-19{animation:a-c5-0-0-19 20689ms step-end infinite}
-@keyframes a-c5-0-0-20{0%{opacity:0}83.0537967%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-20{animation:a-c5-0-0-20 20689ms step-end infinite}
-@keyframes a-c5-0-0-21{0%{opacity:0}83.1649669%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-21{animation:a-c5-0-0-21 20689ms step-end infinite}
-@keyframes a-c5-0-0-22{0%{opacity:0}83.2761371%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-22{animation:a-c5-0-0-22 20689ms step-end infinite}
-@keyframes a-c5-0-0-23{0%{opacity:0}83.3873073%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-23{animation:a-c5-0-0-23 20689ms step-end infinite}
-@keyframes a-c5-0-0-24{0%{opacity:0}83.4984775%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-24{animation:a-c5-0-0-24 20689ms step-end infinite}
-@keyframes a-c5-0-0-25{0%{opacity:0}83.6096476%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-25{animation:a-c5-0-0-25 20689ms step-end infinite}
-@keyframes a-c5-0-0-26{0%{opacity:0}83.7208178%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-26{animation:a-c5-0-0-26 20689ms step-end infinite}
-@keyframes a-c5-0-0-27{0%{opacity:0}83.8319880%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-27{animation:a-c5-0-0-27 20689ms step-end infinite}
-@keyframes a-c5-0-0-28{0%{opacity:0}83.9431582%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-28{animation:a-c5-0-0-28 20689ms step-end infinite}
-@keyframes a-c5-0-0-29{0%{opacity:0}84.0543284%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-29{animation:a-c5-0-0-29 20689ms step-end infinite}
-@keyframes a-c5-0-0-30{0%{opacity:0}84.1654986%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-30{animation:a-c5-0-0-30 20689ms step-end infinite}
-@keyframes a-c5-0-0-31{0%{opacity:0}84.2766688%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-31{animation:a-c5-0-0-31 20689ms step-end infinite}
-@keyframes a-c5-0-0-32{0%{opacity:0}84.3878389%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-32{animation:a-c5-0-0-32 20689ms step-end infinite}
-@keyframes a-c5-0-0-33{0%{opacity:0}84.4990091%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-33{animation:a-c5-0-0-33 20689ms step-end infinite}
-@keyframes a-c5-0-0-34{0%{opacity:0}84.6101793%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-34{animation:a-c5-0-0-34 20689ms step-end infinite}
-@keyframes a-c5-0-0-35{0%{opacity:0}84.7213495%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-35{animation:a-c5-0-0-35 20689ms step-end infinite}
-@keyframes a-c5-0-0-36{0%{opacity:0}84.8325197%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-36{animation:a-c5-0-0-36 20689ms step-end infinite}
-@keyframes a-c5-0-0-37{0%{opacity:0}84.9436899%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-37{animation:a-c5-0-0-37 20689ms step-end infinite}
-@keyframes a-c5-0-0-38{0%{opacity:0}85.0548601%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-38{animation:a-c5-0-0-38 20689ms step-end infinite}
-@keyframes a-c5-0-0-39{0%{opacity:0}85.1660303%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-39{animation:a-c5-0-0-39 20689ms step-end infinite}
-@keyframes a-c5-0-0-40{0%{opacity:0}85.2772004%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-40{animation:a-c5-0-0-40 20689ms step-end infinite}
-@keyframes a-c5-0-0-41{0%{opacity:0}85.3883706%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.c5-0-0-41{animation:a-c5-0-0-41 20689ms step-end infinite}
-@keyframes a-l5{0%{opacity:0}86.3695684%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.l5{animation:a-l5 20689ms step-end infinite}
-@keyframes a-r5-0{0%{opacity:0}86.3695684%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.r5-0{animation:a-r5-0 20689ms step-end infinite}
-@keyframes a-r5-1{0%{opacity:0}86.9012519%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.r5-1{animation:a-r5-1 20689ms step-end infinite}
-@keyframes a-s5-0{0%{opacity:0}88.8829813%{opacity:1}99.1783073%{opacity:0}100%{opacity:0}}
-.s5-0{animation:a-s5-0 20689ms step-end infinite}
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="243" viewBox="0 0 416 243" role="img" aria-labelledby="title description">
+<title id="title">libGDX 3D world · Claude Desktop-style workflow replay</title>
+<desc id="description">Illustrative conversation based on verified adapter results, not a recording. The full command and result evidence appears in collapsed transcript sections.</desc>
+<style>text{font-family:system-ui, -apple-system, sans-serif}
+.frame:not(.f1){display:none}
+@media (prefers-reduced-motion: no-preference){
+.frame:not(.f1){display:inline}
+@keyframes show-f1{0%{opacity:1}0.000000%{opacity:1}19.354839%{opacity:0}100%{opacity:0}}
+.f1{animation:show-f1 17050ms step-end infinite}@keyframes show-question1{0%{opacity:0}0.997067%{opacity:1}19.354839%{opacity:0}100%{opacity:0}}
+.question1{animation:show-question1 17050ms step-end infinite}@keyframes show-outcome1{0%{opacity:0}4.222874%{opacity:1}19.354839%{opacity:0}100%{opacity:0}}
+.outcome1{animation:show-outcome1 17050ms step-end infinite}@keyframes show-delta1{0%{opacity:0}6.099707%{opacity:1}19.354839%{opacity:0}100%{opacity:0}}
+.delta1{animation:show-delta1 17050ms step-end infinite}@keyframes show-f2{0%{opacity:0}20.000000%{opacity:1}39.354839%{opacity:0}100%{opacity:0}}
+.f2{animation:show-f2 17050ms step-end infinite}@keyframes show-question2{0%{opacity:0}20.997067%{opacity:1}39.354839%{opacity:0}100%{opacity:0}}
+.question2{animation:show-question2 17050ms step-end infinite}@keyframes show-outcome2{0%{opacity:0}24.222874%{opacity:1}39.354839%{opacity:0}100%{opacity:0}}
+.outcome2{animation:show-outcome2 17050ms step-end infinite}@keyframes show-delta2{0%{opacity:0}26.099707%{opacity:1}39.354839%{opacity:0}100%{opacity:0}}
+.delta2{animation:show-delta2 17050ms step-end infinite}@keyframes show-f3{0%{opacity:0}40.000000%{opacity:1}59.354839%{opacity:0}100%{opacity:0}}
+.f3{animation:show-f3 17050ms step-end infinite}@keyframes show-question3{0%{opacity:0}40.997067%{opacity:1}59.354839%{opacity:0}100%{opacity:0}}
+.question3{animation:show-question3 17050ms step-end infinite}@keyframes show-outcome3{0%{opacity:0}44.222874%{opacity:1}59.354839%{opacity:0}100%{opacity:0}}
+.outcome3{animation:show-outcome3 17050ms step-end infinite}@keyframes show-delta3{0%{opacity:0}46.099707%{opacity:1}59.354839%{opacity:0}100%{opacity:0}}
+.delta3{animation:show-delta3 17050ms step-end infinite}@keyframes show-f4{0%{opacity:0}60.000000%{opacity:1}79.354839%{opacity:0}100%{opacity:0}}
+.f4{animation:show-f4 17050ms step-end infinite}@keyframes show-question4{0%{opacity:0}60.997067%{opacity:1}79.354839%{opacity:0}100%{opacity:0}}
+.question4{animation:show-question4 17050ms step-end infinite}@keyframes show-outcome4{0%{opacity:0}64.222874%{opacity:1}79.354839%{opacity:0}100%{opacity:0}}
+.outcome4{animation:show-outcome4 17050ms step-end infinite}@keyframes show-delta4{0%{opacity:0}66.099707%{opacity:1}79.354839%{opacity:0}100%{opacity:0}}
+.delta4{animation:show-delta4 17050ms step-end infinite}@keyframes show-f5{0%{opacity:0}80.000000%{opacity:1}99.354839%{opacity:0}100%{opacity:0}}
+.f5{animation:show-f5 17050ms step-end infinite}@keyframes show-question5{0%{opacity:0}80.997067%{opacity:1}99.354839%{opacity:0}100%{opacity:0}}
+.question5{animation:show-question5 17050ms step-end infinite}@keyframes show-outcome5{0%{opacity:0}84.222874%{opacity:1}99.354839%{opacity:0}100%{opacity:0}}
+.outcome5{animation:show-outcome5 17050ms step-end infinite}@keyframes show-delta5{0%{opacity:0}86.099707%{opacity:1}99.354839%{opacity:0}100%{opacity:0}}
+.delta5{animation:show-delta5 17050ms step-end infinite}
 }</style>
-<rect x="1" y="1" width="758" height="419" rx="16" fill="#f7eee3" stroke="#d3baa4" stroke-width="2"/>
-<path d="M17 2h726a15 15 0 0 1 15 15v23H2V17A15 15 0 0 1 17 2z" fill="#eedcc9"/>
-<path d="M2 40h756" stroke="#d3baa4"/>
-<text x="25" y="27" fill="#3b281d" class="sans" font-size="15" >Biome libGDX MCP · Claude Desktop-style illustration</text>
+<rect x="1" y="1" width="414" height="241" rx="15" fill="#f7eee3" stroke="#d3baa4" stroke-width="2"/>
+<path d="M16 2h384a14 14 0 0 1 14 14v20H2V16A14 14 0 0 1 16 2z" fill="#eedcc9"/>
+<path d="M2 36h412" stroke="#d3baa4"/>
+<text x="16" y="25" fill="#3b281d" class="banner" font-size="14" font-weight="700">Claude Desktop-style · libGDX 3D world</text>
 <g aria-hidden="true">
-<g class="frame f1"><text x="24" y="68" fill="#5a4637" class="sans" font-size="15" >Read registered objects and their parents</text><text x="695" y="68" fill="#5a4637" class="sans" font-size="14" >1/5</text><text x="27" y="104" fill="#624836" class="sans" font-size="13" >You</text><text x="27" y="132" class="mono" font-size="15" fill="#2c1e19"><tspan class="c1-0-0-0">R</tspan><tspan class="c1-0-0-1">e</tspan><tspan class="c1-0-0-2">a</tspan><tspan class="c1-0-0-3">d</tspan><tspan class="c1-0-0-4"> </tspan><tspan class="c1-0-0-5">r</tspan><tspan class="c1-0-0-6">e</tspan><tspan class="c1-0-0-7">g</tspan><tspan class="c1-0-0-8">i</tspan><tspan class="c1-0-0-9">s</tspan><tspan class="c1-0-0-10">t</tspan><tspan class="c1-0-0-11">e</tspan><tspan class="c1-0-0-12">r</tspan><tspan class="c1-0-0-13">e</tspan><tspan class="c1-0-0-14">d</tspan><tspan class="c1-0-0-15"> </tspan><tspan class="c1-0-0-16">o</tspan><tspan class="c1-0-0-17">b</tspan><tspan class="c1-0-0-18">j</tspan><tspan class="c1-0-0-19">e</tspan><tspan class="c1-0-0-20">c</tspan><tspan class="c1-0-0-21">t</tspan><tspan class="c1-0-0-22">s</tspan><tspan class="c1-0-0-23"> </tspan><tspan class="c1-0-0-24">a</tspan><tspan class="c1-0-0-25">n</tspan><tspan class="c1-0-0-26">d</tspan><tspan class="c1-0-0-27"> </tspan><tspan class="c1-0-0-28">t</tspan><tspan class="c1-0-0-29">h</tspan><tspan class="c1-0-0-30">e</tspan><tspan class="c1-0-0-31">i</tspan><tspan class="c1-0-0-32">r</tspan><tspan class="c1-0-0-33"> </tspan><tspan class="c1-0-0-34">p</tspan><tspan class="c1-0-0-35">a</tspan><tspan class="c1-0-0-36">r</tspan><tspan class="c1-0-0-37">e</tspan><tspan class="c1-0-0-38">n</tspan><tspan class="c1-0-0-39">t</tspan><tspan class="c1-0-0-40">s</tspan><tspan class="c1-0-0-41">?</tspan></text><text x="27" y="179" fill="#624836" font-size="13" class="sans label l1">MCP tool result</text><text x="25.0" y="203" fill="#372b23" class="mono r1-0" font-size="15" data-line="r1-0">3D world [6 objects]</text><text x="25.0" y="225" fill="#372b23" class="mono r1-1" font-size="15" data-line="r1-1">"Floor"</text><text x="25.0" y="247" fill="#372b23" class="mono r1-2" font-size="15" data-line="r1-2">"Tower"</text><text x="43.0" y="269" fill="#372b23" class="mono r1-3" font-size="15" data-line="r1-3">"Rotor"</text><text x="43.0" y="291" fill="#372b23" class="mono r1-4" font-size="15" data-line="r1-4">"Beacon"</text><text x="25.0" y="313" fill="#372b23" class="mono r1-5" font-size="15" data-line="r1-5">"Boulder"</text><text x="25.0" y="335" fill="#372b23" class="mono r1-6" font-size="15" data-line="r1-6">"Pylon"</text><text x="25.0" y="369" fill="#834623" class="sans s1-0" font-size="15" data-line="s1-0">The world contains six objects. Rotor and Beacon are children of Tower.</text></g><g class="frame f2"><text x="24" y="68" fill="#5a4637" class="sans" font-size="15" >Read the Rotor position in local space</text><text x="695" y="68" fill="#5a4637" class="sans" font-size="14" >2/5</text><text x="27" y="104" fill="#624836" class="sans" font-size="13" >You</text><text x="27" y="132" class="mono" font-size="15" fill="#2c1e19"><tspan class="c2-0-0-0">R</tspan><tspan class="c2-0-0-1">e</tspan><tspan class="c2-0-0-2">a</tspan><tspan class="c2-0-0-3">d</tspan><tspan class="c2-0-0-4"> </tspan><tspan class="c2-0-0-5">t</tspan><tspan class="c2-0-0-6">h</tspan><tspan class="c2-0-0-7">e</tspan><tspan class="c2-0-0-8"> </tspan><tspan class="c2-0-0-9">R</tspan><tspan class="c2-0-0-10">o</tspan><tspan class="c2-0-0-11">t</tspan><tspan class="c2-0-0-12">o</tspan><tspan class="c2-0-0-13">r</tspan><tspan class="c2-0-0-14"> </tspan><tspan class="c2-0-0-15">p</tspan><tspan class="c2-0-0-16">o</tspan><tspan class="c2-0-0-17">s</tspan><tspan class="c2-0-0-18">i</tspan><tspan class="c2-0-0-19">t</tspan><tspan class="c2-0-0-20">i</tspan><tspan class="c2-0-0-21">o</tspan><tspan class="c2-0-0-22">n</tspan><tspan class="c2-0-0-23"> </tspan><tspan class="c2-0-0-24">i</tspan><tspan class="c2-0-0-25">n</tspan><tspan class="c2-0-0-26"> </tspan><tspan class="c2-0-0-27">l</tspan><tspan class="c2-0-0-28">o</tspan><tspan class="c2-0-0-29">c</tspan><tspan class="c2-0-0-30">a</tspan><tspan class="c2-0-0-31">l</tspan><tspan class="c2-0-0-32"> </tspan><tspan class="c2-0-0-33">s</tspan><tspan class="c2-0-0-34">p</tspan><tspan class="c2-0-0-35">a</tspan><tspan class="c2-0-0-36">c</tspan><tspan class="c2-0-0-37">e</tspan><tspan class="c2-0-0-38">?</tspan></text><text x="27" y="179" fill="#624836" font-size="13" class="sans label l2">MCP tool result</text><text x="25.0" y="203" fill="#372b23" class="mono r2-0" font-size="15" data-line="r2-0">{"position":[0.0,1.76,0.0],"space":"local"}</text><text x="25.0" y="237" fill="#834623" class="sans s2-0" font-size="15" data-line="s2-0">The Rotor position is (0, 1.76, 0) in local space.</text></g><g class="frame f3"><text x="24" y="68" fill="#5a4637" class="sans" font-size="15" >Measure the Tower world bounds</text><text x="695" y="68" fill="#5a4637" class="sans" font-size="14" >3/5</text><text x="27" y="104" fill="#624836" class="sans" font-size="13" >You</text><text x="27" y="132" class="mono" font-size="15" fill="#2c1e19"><tspan class="c3-0-0-0">M</tspan><tspan class="c3-0-0-1">e</tspan><tspan class="c3-0-0-2">a</tspan><tspan class="c3-0-0-3">s</tspan><tspan class="c3-0-0-4">u</tspan><tspan class="c3-0-0-5">r</tspan><tspan class="c3-0-0-6">e</tspan><tspan class="c3-0-0-7"> </tspan><tspan class="c3-0-0-8">t</tspan><tspan class="c3-0-0-9">h</tspan><tspan class="c3-0-0-10">e</tspan><tspan class="c3-0-0-11"> </tspan><tspan class="c3-0-0-12">T</tspan><tspan class="c3-0-0-13">o</tspan><tspan class="c3-0-0-14">w</tspan><tspan class="c3-0-0-15">e</tspan><tspan class="c3-0-0-16">r</tspan><tspan class="c3-0-0-17"> </tspan><tspan class="c3-0-0-18">w</tspan><tspan class="c3-0-0-19">o</tspan><tspan class="c3-0-0-20">r</tspan><tspan class="c3-0-0-21">l</tspan><tspan class="c3-0-0-22">d</tspan><tspan class="c3-0-0-23"> </tspan><tspan class="c3-0-0-24">b</tspan><tspan class="c3-0-0-25">o</tspan><tspan class="c3-0-0-26">u</tspan><tspan class="c3-0-0-27">n</tspan><tspan class="c3-0-0-28">d</tspan><tspan class="c3-0-0-29">s</tspan><tspan class="c3-0-0-30">?</tspan></text><text x="27" y="179" fill="#624836" font-size="13" class="sans label l3">MCP tool result</text><text x="25.0" y="203" fill="#372b23" class="mono r3-0" font-size="15" data-line="r3-0">{"min":[-1.3,0.0,-1.3],"max":[1.3,4.12,1.3]}</text><text x="25.0" y="237" fill="#834623" class="sans s3-0" font-size="15" data-line="s3-0">The Tower bounds extend from (-1.3, 0, -1.3) to (1.3, 4.12, 1.3).</text></g><g class="frame f4"><text x="24" y="68" fill="#5a4637" class="sans" font-size="15" >Project the world origin through the main camera</text><text x="695" y="68" fill="#5a4637" class="sans" font-size="14" >4/5</text><text x="27" y="104" fill="#624836" class="sans" font-size="13" >You</text><text x="27" y="132" class="mono" font-size="15" fill="#2c1e19"><tspan class="c4-0-0-0">P</tspan><tspan class="c4-0-0-1">r</tspan><tspan class="c4-0-0-2">o</tspan><tspan class="c4-0-0-3">j</tspan><tspan class="c4-0-0-4">e</tspan><tspan class="c4-0-0-5">c</tspan><tspan class="c4-0-0-6">t</tspan><tspan class="c4-0-0-7"> </tspan><tspan class="c4-0-0-8">t</tspan><tspan class="c4-0-0-9">h</tspan><tspan class="c4-0-0-10">e</tspan><tspan class="c4-0-0-11"> </tspan><tspan class="c4-0-0-12">w</tspan><tspan class="c4-0-0-13">o</tspan><tspan class="c4-0-0-14">r</tspan><tspan class="c4-0-0-15">l</tspan><tspan class="c4-0-0-16">d</tspan><tspan class="c4-0-0-17"> </tspan><tspan class="c4-0-0-18">o</tspan><tspan class="c4-0-0-19">r</tspan><tspan class="c4-0-0-20">i</tspan><tspan class="c4-0-0-21">g</tspan><tspan class="c4-0-0-22">i</tspan><tspan class="c4-0-0-23">n</tspan><tspan class="c4-0-0-24"> </tspan><tspan class="c4-0-0-25">t</tspan><tspan class="c4-0-0-26">h</tspan><tspan class="c4-0-0-27">r</tspan><tspan class="c4-0-0-28">o</tspan><tspan class="c4-0-0-29">u</tspan><tspan class="c4-0-0-30">g</tspan><tspan class="c4-0-0-31">h</tspan><tspan class="c4-0-0-32"> </tspan><tspan class="c4-0-0-33">t</tspan><tspan class="c4-0-0-34">h</tspan><tspan class="c4-0-0-35">e</tspan><tspan class="c4-0-0-36"> </tspan><tspan class="c4-0-0-37">m</tspan><tspan class="c4-0-0-38">a</tspan><tspan class="c4-0-0-39">i</tspan><tspan class="c4-0-0-40">n</tspan><tspan class="c4-0-0-41"> </tspan><tspan class="c4-0-0-42">c</tspan><tspan class="c4-0-0-43">a</tspan><tspan class="c4-0-0-44">m</tspan><tspan class="c4-0-0-45">e</tspan><tspan class="c4-0-0-46">r</tspan><tspan class="c4-0-0-47">a</tspan><tspan class="c4-0-0-48">?</tspan></text><text x="27" y="179" fill="#624836" font-size="13" class="sans label l4">MCP tool result</text><text x="25.0" y="203" fill="#372b23" class="mono r4-0" font-size="15" data-line="r4-0">{"camera_id":"main","screen":[450.0,350.28503,0.9952451],"visible":true}</text><text x="25.0" y="237" fill="#834623" class="sans s4-0" font-size="15" data-line="s4-0">The world origin projects to visible screen pixels near (450, 350).</text></g><g class="frame f5"><text x="24" y="68" fill="#5a4637" class="sans" font-size="15" >Identify the model under the center pixel</text><text x="695" y="68" fill="#5a4637" class="sans" font-size="14" >5/5</text><text x="27" y="104" fill="#624836" class="sans" font-size="13" >You</text><text x="27" y="132" class="mono" font-size="15" fill="#2c1e19"><tspan class="c5-0-0-0">I</tspan><tspan class="c5-0-0-1">d</tspan><tspan class="c5-0-0-2">e</tspan><tspan class="c5-0-0-3">n</tspan><tspan class="c5-0-0-4">t</tspan><tspan class="c5-0-0-5">i</tspan><tspan class="c5-0-0-6">f</tspan><tspan class="c5-0-0-7">y</tspan><tspan class="c5-0-0-8"> </tspan><tspan class="c5-0-0-9">t</tspan><tspan class="c5-0-0-10">h</tspan><tspan class="c5-0-0-11">e</tspan><tspan class="c5-0-0-12"> </tspan><tspan class="c5-0-0-13">m</tspan><tspan class="c5-0-0-14">o</tspan><tspan class="c5-0-0-15">d</tspan><tspan class="c5-0-0-16">e</tspan><tspan class="c5-0-0-17">l</tspan><tspan class="c5-0-0-18"> </tspan><tspan class="c5-0-0-19">u</tspan><tspan class="c5-0-0-20">n</tspan><tspan class="c5-0-0-21">d</tspan><tspan class="c5-0-0-22">e</tspan><tspan class="c5-0-0-23">r</tspan><tspan class="c5-0-0-24"> </tspan><tspan class="c5-0-0-25">t</tspan><tspan class="c5-0-0-26">h</tspan><tspan class="c5-0-0-27">e</tspan><tspan class="c5-0-0-28"> </tspan><tspan class="c5-0-0-29">c</tspan><tspan class="c5-0-0-30">e</tspan><tspan class="c5-0-0-31">n</tspan><tspan class="c5-0-0-32">t</tspan><tspan class="c5-0-0-33">e</tspan><tspan class="c5-0-0-34">r</tspan><tspan class="c5-0-0-35"> </tspan><tspan class="c5-0-0-36">p</tspan><tspan class="c5-0-0-37">i</tspan><tspan class="c5-0-0-38">x</tspan><tspan class="c5-0-0-39">e</tspan><tspan class="c5-0-0-40">l</tspan><tspan class="c5-0-0-41">?</tspan></text><text x="27" y="179" fill="#624836" font-size="13" class="sans label l5">MCP tool result</text><text x="25.0" y="203" fill="#372b23" class="mono r5-0" font-size="15" data-line="r5-0">{"camera_id":"main","id":"tower","point":[0.56664944,1.3541899,0.85],"di</text><text x="25.0" y="225" fill="#372b23" class="mono r5-1" font-size="15" data-line="r5-1">stance":14.183114}</text><text x="25.0" y="259" fill="#834623" class="sans s5-0" font-size="15" data-line="s5-0">The center ray hit the Tower bounding box.</text></g>
+<g class="frame f1">
+ <text x="366" y="25" fill="#654d3c" class="counter" font-size="13" font-weight="650">1/5</text>
+ <g class="question1">
+ <rect x="39" y="48" width="361" height="72" rx="17" fill="#f0dbc8"/>
+ <text x="51" y="67" fill="#654d3c" class="role" font-size="12" font-weight="750">You</text>
+ <text x="51" y="88" fill="#503527" class="u1" font-size="19" font-weight="500">Add a marker box to the world.</text>
+ </g>
+ <g class="outcome1">
+ <rect x="16" y="126" width="384" height="102" rx="12" fill="#fff9f3"/>
+ <text x="27" y="147" fill="#654d3c" class="role" font-size="12" font-weight="700">Assistant · verified result</text>
+ <text x="27" y="171" fill="#3b281d" class="answer1" font-size="19" font-weight="500">Created a managed box named</text><text x="27" y="195" fill="#3b281d" class="answer1" font-size="19" font-weight="500">MarkerBox.</text>
+ </g>
+ <g class="delta1">
+ <path d="M27 205h362" stroke="#d3baa4" stroke-opacity=".44"/>
+ <text x="27" y="222" fill="#ad6540" class="delta" font-size="15" font-weight="700">Added: MarkerBox</text>
+ </g></g><g class="frame f2">
+ <text x="366" y="25" fill="#654d3c" class="counter" font-size="13" font-weight="650">2/5</text>
+ <g class="question2">
+ <rect x="39" y="48" width="361" height="72" rx="17" fill="#f0dbc8"/>
+ <text x="51" y="67" fill="#654d3c" class="role" font-size="12" font-weight="750">You</text>
+ <text x="51" y="88" fill="#503527" class="u2" font-size="19" font-weight="500">Check that it appears in the tree.</text>
+ </g>
+ <g class="outcome2">
+ <rect x="16" y="126" width="384" height="102" rx="12" fill="#fff9f3"/>
+ <text x="27" y="147" fill="#654d3c" class="role" font-size="12" font-weight="700">Assistant · verified result</text>
+ <text x="27" y="171" fill="#3b281d" class="answer2" font-size="19" font-weight="500">MarkerBox now appears among seven</text><text x="27" y="195" fill="#3b281d" class="answer2" font-size="19" font-weight="500">live objects.</text>
+ </g>
+ <g class="delta2">
+ <path d="M27 205h362" stroke="#d3baa4" stroke-opacity=".44"/>
+ <text x="27" y="222" fill="#ad6540" class="delta" font-size="15" font-weight="700">World objects: 6 → 7</text>
+ </g></g><g class="frame f3">
+ <text x="366" y="25" fill="#654d3c" class="counter" font-size="13" font-weight="650">3/5</text>
+ <g class="question3">
+ <rect x="39" y="48" width="361" height="72" rx="17" fill="#f0dbc8"/>
+ <text x="51" y="67" fill="#654d3c" class="role" font-size="12" font-weight="750">You</text>
+ <text x="51" y="88" fill="#503527" class="u3" font-size="19" font-weight="500">How tall are Tower’s bounds?</text>
+ </g>
+ <g class="outcome3">
+ <rect x="16" y="126" width="384" height="102" rx="12" fill="#fff9f3"/>
+ <text x="27" y="147" fill="#654d3c" class="role" font-size="12" font-weight="700">Assistant · verified result</text>
+ <text x="27" y="171" fill="#3b281d" class="answer3" font-size="19" font-weight="500">Its vertical bounds run from 0 to</text><text x="27" y="195" fill="#3b281d" class="answer3" font-size="19" font-weight="500">4.12.</text>
+ </g>
+ <g class="delta3">
+ <path d="M27 205h362" stroke="#d3baa4" stroke-opacity=".44"/>
+ <text x="27" y="222" fill="#ad6540" class="delta" font-size="15" font-weight="700">Tower height: 4.12</text>
+ </g></g><g class="frame f4">
+ <text x="366" y="25" fill="#654d3c" class="counter" font-size="13" font-weight="650">4/5</text>
+ <g class="question4">
+ <rect x="39" y="48" width="361" height="72" rx="17" fill="#f0dbc8"/>
+ <text x="51" y="67" fill="#654d3c" class="role" font-size="12" font-weight="750">You</text>
+ <text x="51" y="88" fill="#503527" class="u4" font-size="19" font-weight="500">Where is Rotor relative to Tower?</text>
+ </g>
+ <g class="outcome4">
+ <rect x="16" y="126" width="384" height="102" rx="12" fill="#fff9f3"/>
+ <text x="27" y="147" fill="#654d3c" class="role" font-size="12" font-weight="700">Assistant · verified result</text>
+ <text x="27" y="171" fill="#3b281d" class="answer4" font-size="19" font-weight="500">Rotor sits 1.76 units up in local</text><text x="27" y="195" fill="#3b281d" class="answer4" font-size="19" font-weight="500">space.</text>
+ </g>
+ <g class="delta4">
+ <path d="M27 205h362" stroke="#d3baa4" stroke-opacity=".44"/>
+ <text x="27" y="222" fill="#ad6540" class="delta" font-size="15" font-weight="700">Rotor: Y = 1.76</text>
+ </g></g><g class="frame f5">
+ <text x="366" y="25" fill="#654d3c" class="counter" font-size="13" font-weight="650">5/5</text>
+ <g class="question5">
+ <rect x="39" y="48" width="361" height="72" rx="17" fill="#f0dbc8"/>
+ <text x="51" y="67" fill="#654d3c" class="role" font-size="12" font-weight="750">You</text>
+ <text x="51" y="88" fill="#503527" class="u5" font-size="19" font-weight="500">What else hangs from Tower?</text>
+ </g>
+ <g class="outcome5">
+ <rect x="16" y="126" width="384" height="102" rx="12" fill="#fff9f3"/>
+ <text x="27" y="147" fill="#654d3c" class="role" font-size="12" font-weight="700">Assistant · verified result</text>
+ <text x="27" y="171" fill="#3b281d" class="answer5" font-size="19" font-weight="500">The hierarchy shows Rotor and</text><text x="27" y="195" fill="#3b281d" class="answer5" font-size="19" font-weight="500">Beacon.</text>
+ </g>
+ <g class="delta5">
+ <path d="M27 205h362" stroke="#d3baa4" stroke-opacity=".44"/>
+ <text x="27" y="222" fill="#ad6540" class="delta" font-size="15" font-weight="700">Tower → Rotor, Beacon</text>
+ </g></g>
 </g>
 </svg>
