@@ -6,7 +6,7 @@ Launch the [bundled 3D fixture](../README.md#quickstart) and export `LIBGDX_MCP_
 
 ## Claude Code via Bash
 
-![Claude Code-style workflow replay](assets/cli-claude-code.svg)
+![Claude Code-style workflow replay](assets/claude-code-terminal.svg)
 
 Illustrated from an actual Claude Code session. The prompts are verbatim and the replies summarize verified CLI results.
 
