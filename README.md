@@ -83,3 +83,9 @@ Read calls can select top-level result keys with `--fields` or MCP's `fields`. T
 - **Bridge settings** cover tool access, presets, and discovery. Keep the bridge in your local development build and point the client at a project you intend to inspect or edit.
 
 Live verification covers macOS LWJGL3 desktop. Android, iOS, web, and desktop on other operating systems are outside the verified scope.
+
+## License
+
+The first-party code and documentation are licensed under the [MIT License](LICENSE).
+
+The Gradle Wrapper remains under the [Apache License 2.0](gradle/wrapper/LICENSE).
