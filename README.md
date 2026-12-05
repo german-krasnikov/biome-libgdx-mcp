@@ -18,10 +18,12 @@ A system-shell walkthrough. The installed CLI has no built-in interactive prompt
 
 ## Quickstart
 
+Use the installed `lbiome` command. The original `libgdx-mcp` launcher remains available.
+
 With the bundled 3D fixture running and its project selected (see setup below), read its live hierarchy.
 
 ```sh
-server/.venv/bin/libgdx-mcp tree --world --no-ids
+server/.venv/bin/lbiome tree --world --no-ids
 ```
 
 ```text
@@ -57,7 +59,7 @@ export LIBGDX_MCP_PROJECT_PATH="$(pwd -P)/test-project-3d"
 
 For Scene2D, launch `./gradlew :test-project:run`, point
 `LIBGDX_MCP_PROJECT_PATH` at that fixture, and omit `--world`.
-If the CLI cannot connect, run `server/.venv/bin/libgdx-mcp doctor` and check for
+If the CLI cannot connect, run `server/.venv/bin/lbiome doctor` and check for
 `"state": "Up"` and the selected project path.
 
 </details>
@@ -76,7 +78,7 @@ Use the installed executable as a local stdio server. Replace both path placehol
 {
   "mcpServers": {
     "libgdx": {
-      "command": "/path/to/biome-libgdx-mcp/server/.venv/bin/libgdx-mcp",
+      "command": "/path/to/biome-libgdx-mcp/server/.venv/bin/lbiome",
       "args": ["serve"],
       "env": {
         "LIBGDX_MCP_PROJECT_PATH": "/path/to/libgdx-project"

@@ -1,5 +1,7 @@
 # libGDX contributor guide
 
+Use `server/.venv/bin/lbiome` after setup. It runs the same CLI as `libgdx-mcp`.
+
 The [Java runtime](../runtime/src/main) serves loopback commands inside the game. The [Python CLI and MCP server](../server/src/libgdx_mcp) handle project discovery and the client protocol. Runtime editor calls run on the render thread. Keep tests for Scene2D and the native world separate because they use different registries and fixture projects.
 
 Start tool changes in the [DSL definitions](../dsl), then review the matching Java operation and Python binding. Use the pinned compiler and constructs in the [DSL manifest](../dsl/biome.project) and run the generation check. Do not hand-edit the generated catalog.
