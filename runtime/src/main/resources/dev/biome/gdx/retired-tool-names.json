@@ -1,0 +1,11 @@
+{
+  "play_enter": "enter_play_mode",
+  "play_exit": "exit_play_mode",
+  "compile_errors": "get_compile_errors",
+  "get_logs": "get_console_logs",
+  "get_logs_since": "get_console_logs_since",
+  "compile_status": "is_compiling",
+  "mark_logs": "mark_console",
+  "play_pause": "pause_play_mode",
+  "compile_sync": "sync_compilation"
+}

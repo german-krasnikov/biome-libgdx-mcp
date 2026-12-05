@@ -75,7 +75,7 @@
     },
     "contract": null
   },
-  "get_logs": {
+  "get_console_logs": {
     "category": "EDITOR",
     "effect": "RO",
     "tags": [],
@@ -94,7 +94,7 @@
     },
     "contract": "console_log.get_logs"
   },
-  "mark_logs": {
+  "mark_console": {
     "category": "EDITOR",
     "effect": "RO",
     "tags": [],
@@ -102,7 +102,7 @@
     "args": {},
     "contract": "console_log.mark"
   },
-  "get_logs_since": {
+  "get_console_logs_since": {
     "category": "EDITOR",
     "effect": "RO",
     "tags": [],
@@ -115,7 +115,7 @@
     },
     "contract": "console_log.get_since"
   },
-  "play_enter": {
+  "enter_play_mode": {
     "category": "PLAY",
     "effect": "RW_IDEM",
     "tags": [],
@@ -123,7 +123,7 @@
     "args": {},
     "contract": "play_mode.enter"
   },
-  "play_exit": {
+  "exit_play_mode": {
     "category": "PLAY",
     "effect": "RW_IDEM",
     "tags": [],
@@ -147,7 +147,7 @@
     "args": {},
     "contract": "play_mode.is_playing"
   },
-  "play_pause": {
+  "pause_play_mode": {
     "category": "PLAY",
     "effect": "RW_IDEM",
     "tags": [],
@@ -286,7 +286,7 @@
     },
     "contract": "project_settings.set_setting"
   },
-  "compile_errors": {
+  "get_compile_errors": {
     "category": "COMPILE",
     "effect": "RO",
     "tags": [],
@@ -294,7 +294,7 @@
     "args": {},
     "contract": "compile_system.get_errors"
   },
-  "compile_status": {
+  "is_compiling": {
     "category": "COMPILE",
     "effect": "RO",
     "tags": [],
@@ -302,7 +302,7 @@
     "args": {},
     "contract": "compile_system.is_compiling"
   },
-  "compile_sync": {
+  "sync_compilation": {
     "category": "COMPILE",
     "effect": "RW",
     "tags": [

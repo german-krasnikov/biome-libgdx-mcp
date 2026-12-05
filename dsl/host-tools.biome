@@ -40,7 +40,7 @@ TOOL unload_asset ASSETS RW "Release one bridge-held libGDX Texture reference."
   ARG path str "Path of a loaded project texture"
 END
 
-TOOL get_logs EDITOR RO "Read recent entries from the libGDX application logger."
+TOOL get_console_logs EDITOR RO "Read recent entries from the libGDX application logger."
   FORWARD
   LEVEL ALWAYS
   IFACE console_log
@@ -49,29 +49,29 @@ TOOL get_logs EDITOR RO "Read recent entries from the libGDX application logger.
   ARG level str DEFAULT 'all' "all, info, error or debug"
 END
 
-TOOL mark_logs EDITOR RO "Capture the current position in the libGDX application log."
+TOOL mark_console EDITOR RO "Capture the current position in the libGDX application log."
   FORWARD
   LEVEL ALWAYS
   IFACE console_log
   FUNC mark
 END
 
-TOOL get_logs_since EDITOR RO "Read libGDX application log entries newer than a mark."
+TOOL get_console_logs_since EDITOR RO "Read libGDX application log entries newer than a mark."
   FORWARD
   LEVEL ALWAYS
   IFACE console_log
   FUNC get_since
-  ARG mark_id str "A mark returned by mark_logs"
+  ARG mark_id str "A mark returned by mark_console"
 END
 
-TOOL play_enter PLAY RW_IDEM "Start or resume the simulation in the bound libGDX application."
+TOOL enter_play_mode PLAY RW_IDEM "Start or resume the simulation in the bound libGDX application."
   FORWARD
   LEVEL ALWAYS
   IFACE play_mode
   FUNC enter
 END
 
-TOOL play_exit PLAY RW_IDEM "Stop the bound libGDX application's simulation."
+TOOL exit_play_mode PLAY RW_IDEM "Stop the bound libGDX application's simulation."
   FORWARD
   LEVEL ALWAYS
   IFACE play_mode
@@ -92,7 +92,7 @@ TOOL is_playing PLAY RO "Check whether the bound application is simulating."
   FUNC is_playing
 END
 
-TOOL play_pause PLAY RW_IDEM "Pause the bound libGDX application's running simulation."
+TOOL pause_play_mode PLAY RW_IDEM "Pause the bound libGDX application's running simulation."
   FORWARD
   LEVEL ALWAYS
 END
@@ -169,21 +169,21 @@ TOOL set_project_setting EDITOR RW_IDEM "Persist and apply a supported libGDX ap
   ARG value Any "Text for the window title, or Boolean for continuous rendering"
 END
 
-TOOL compile_errors COMPILE RO "Read errors reported by the last javac diagnostics pass."
+TOOL get_compile_errors COMPILE RO "Read errors reported by the last javac diagnostics pass."
   FORWARD
   LEVEL ALWAYS
   IFACE compile_system
   FUNC get_errors
 END
 
-TOOL compile_status COMPILE RO "Read whether the Java diagnostics pass is currently compiling."
+TOOL is_compiling COMPILE RO "Read whether the Java diagnostics pass is currently compiling."
   FORWARD
   LEVEL ALWAYS
   IFACE compile_system
   FUNC is_compiling
 END
 
-TOOL compile_sync COMPILE RW "Wait for a compile-only javac diagnostics pass over src/main/java."
+TOOL sync_compilation COMPILE RW "Wait for a compile-only javac diagnostics pass over src/main/java."
   FORWARD
   TAG async_wait
   LEVEL ALWAYS

@@ -65,7 +65,7 @@ wheels = [
 [[package]]
 name = "biome-editor-core"
 version = "0.1.0"
-source = { git = "https://github.com/german-krasnikov/biome-game-engine-core-mcp.git?rev=8eabd986fb9fe2818153b8f929fd494c5a5d89cc#8eabd986fb9fe2818153b8f929fd494c5a5d89cc" }
+source = { git = "https://github.com/german-krasnikov/biome-game-engine-core-mcp.git?rev=8ad3834898f1f82297425d0a5b3718f85db77362#8ad3834898f1f82297425d0a5b3718f85db77362" }
 dependencies = [
     { name = "biome-mcp" },
 ]
@@ -86,7 +86,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "biome-editor-core", git = "https://github.com/german-krasnikov/biome-game-engine-core-mcp.git?rev=8eabd986fb9fe2818153b8f929fd494c5a5d89cc" }]
+requires-dist = [{ name = "biome-editor-core", git = "https://github.com/german-krasnikov/biome-game-engine-core-mcp.git?rev=8ad3834898f1f82297425d0a5b3718f85db77362" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -98,7 +98,7 @@ dev = [
 [[package]]
 name = "biome-mcp"
 version = "0.2.0"
-source = { git = "https://github.com/german-krasnikov/biome-mcp.git?rev=6f4c46a2821036ea3d131996a5fd65381215bae3#6f4c46a2821036ea3d131996a5fd65381215bae3" }
+source = { git = "https://github.com/german-krasnikov/biome-mcp.git?rev=d1849dc5a5ee8bdbd2b1974a37c1c747bc9bf906#d1849dc5a5ee8bdbd2b1974a37c1c747bc9bf906" }
 dependencies = [
     { name = "fastmcp" },
 ]

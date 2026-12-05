@@ -56,7 +56,7 @@ final class HostCompiler implements Operation, AutoCloseable {
                 .exceptionally(error -> {
                     if (error instanceof TimeoutException) {
                         throw new ToolException("timeout", "Stopped waiting for javac run " + run.id()
-                                + "; check compile_status for its outcome");
+                                + "; check is_compiling for its outcome");
                     }
                     throw new CompletionException(error);
                 });

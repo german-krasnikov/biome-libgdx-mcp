@@ -90,8 +90,8 @@ def register_host(mcp, bridge) -> None:
             openWorldHint=False,
         ),
     )
-    async def get_logs(*, count: Annotated[StrictInt, Field(description='Maximum number of entries, from 1 to 256', ge=-2147483648, le=2147483647)] = 50, level: Annotated[StrictStr, Field(description='all, info, error or debug')] = 'all') -> ToolResult:
-        return await call_editor(bridge, 'get_logs', {'count': count, 'level': level})
+    async def get_console_logs(*, count: Annotated[StrictInt, Field(description='Maximum number of entries, from 1 to 256', ge=-2147483648, le=2147483647)] = 50, level: Annotated[StrictStr, Field(description='all, info, error or debug')] = 'all') -> ToolResult:
+        return await call_editor(bridge, 'get_console_logs', {'count': count, 'level': level})
 
     @mcp.tool(
         description='Capture the current position in the libGDX application log.',
@@ -102,8 +102,8 @@ def register_host(mcp, bridge) -> None:
             openWorldHint=False,
         ),
     )
-    async def mark_logs() -> ToolResult:
-        return await call_editor(bridge, 'mark_logs', {})
+    async def mark_console() -> ToolResult:
+        return await call_editor(bridge, 'mark_console', {})
 
     @mcp.tool(
         description='Read libGDX application log entries newer than a mark.',
@@ -114,8 +114,8 @@ def register_host(mcp, bridge) -> None:
             openWorldHint=False,
         ),
     )
-    async def get_logs_since(*, mark_id: Annotated[StrictStr, Field(description='A mark returned by mark_logs')]) -> ToolResult:
-        return await call_editor(bridge, 'get_logs_since', {'mark_id': mark_id})
+    async def get_console_logs_since(*, mark_id: Annotated[StrictStr, Field(description='A mark returned by mark_console')]) -> ToolResult:
+        return await call_editor(bridge, 'get_console_logs_since', {'mark_id': mark_id})
 
     @mcp.tool(
         description='Start or resume the simulation in the bound libGDX application.',
@@ -126,8 +126,8 @@ def register_host(mcp, bridge) -> None:
             openWorldHint=False,
         ),
     )
-    async def play_enter() -> ToolResult:
-        return await call_editor(bridge, 'play_enter', {})
+    async def enter_play_mode() -> ToolResult:
+        return await call_editor(bridge, 'enter_play_mode', {})
 
     @mcp.tool(
         description="Stop the bound libGDX application's simulation.",
@@ -138,8 +138,8 @@ def register_host(mcp, bridge) -> None:
             openWorldHint=False,
         ),
     )
-    async def play_exit() -> ToolResult:
-        return await call_editor(bridge, 'play_exit', {})
+    async def exit_play_mode() -> ToolResult:
+        return await call_editor(bridge, 'exit_play_mode', {})
 
     @mcp.tool(
         description='Read current simulation state.',
@@ -174,8 +174,8 @@ def register_host(mcp, bridge) -> None:
             openWorldHint=False,
         ),
     )
-    async def play_pause() -> ToolResult:
-        return await call_editor(bridge, 'play_pause', {})
+    async def pause_play_mode() -> ToolResult:
+        return await call_editor(bridge, 'pause_play_mode', {})
 
     @mcp.tool(
         description='Capture the painted Stage framebuffer as a base64-encoded PNG.',
@@ -282,8 +282,8 @@ def register_host(mcp, bridge) -> None:
             openWorldHint=False,
         ),
     )
-    async def compile_errors() -> ToolResult:
-        return await call_editor(bridge, 'compile_errors', {})
+    async def get_compile_errors() -> ToolResult:
+        return await call_editor(bridge, 'get_compile_errors', {})
 
     @mcp.tool(
         description='Read whether the Java diagnostics pass is currently compiling.',
@@ -294,8 +294,8 @@ def register_host(mcp, bridge) -> None:
             openWorldHint=False,
         ),
     )
-    async def compile_status() -> ToolResult:
-        return await call_editor(bridge, 'compile_status', {})
+    async def is_compiling() -> ToolResult:
+        return await call_editor(bridge, 'is_compiling', {})
 
     @mcp.tool(
         description='Wait for a compile-only javac diagnostics pass over src/main/java.',
@@ -306,8 +306,8 @@ def register_host(mcp, bridge) -> None:
             openWorldHint=False,
         ),
     )
-    async def compile_sync(*, timeout: Annotated[StrictFloat, Field(description='Maximum seconds to wait, between 0 and 300')] = 60.0) -> ToolResult:
-        return await call_editor(bridge, 'compile_sync', {'timeout': timeout})
+    async def sync_compilation(*, timeout: Annotated[StrictFloat, Field(description='Maximum seconds to wait, between 0 and 300')] = 60.0) -> ToolResult:
+        return await call_editor(bridge, 'sync_compilation', {'timeout': timeout})
 
 
 def register_media(mcp, bridge) -> None:

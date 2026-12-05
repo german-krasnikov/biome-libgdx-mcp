@@ -145,17 +145,17 @@ async def exercise(call):
     assert (await call("get_local_transform", path=second["id"]))["position"] == [0, 0]
     assert first["id"] in (await call("diff_scene_snapshot", snapshot=baseline))["added"]
 
-    await call("play_exit")
+    await call("exit_play_mode")
     await call("add_actor_action", path=second["id"], action="move_to", value=[11, 12], duration=0.05)
     assert (await call("get_actor_actions", path=second["id"]))["actions"] == ["MoveToAction"]
-    await call("play_enter")
+    await call("enter_play_mode")
     try:
         async with asyncio.timeout(5):
             while (await call("get_actor_actions", path=second["id"]))["actions"]:
                 await asyncio.sleep(0.03)
         assert (await call("get_local_transform", path=second["id"]))["position"] == [11, 12]
     finally:
-        await call("play_exit")
+        await call("exit_play_mode")
     await call("add_actor_action", path=second["id"], action="fade_to", value=0, duration=2.0)
     assert (await call("clear_actor_actions", path=second["id"]))["actions"] == []
 

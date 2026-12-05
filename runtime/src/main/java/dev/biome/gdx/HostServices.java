@@ -61,12 +61,12 @@ public final class HostServices implements AutoCloseable {
         routes.put("get_asset_info", args -> assetInfo(assetPath(string(args, "path"))));
         routes.put("load_asset", this::loadAsset);
         routes.put("unload_asset", this::unloadAsset);
-        routes.put("get_logs", log::logs);
-        routes.put("mark_logs", args -> log.mark());
-        routes.put("get_logs_since", log::since);
-        routes.put("play_enter", args -> play("playing"));
-        routes.put("play_exit", args -> play("stopped"));
-        routes.put("play_pause", args -> {
+        routes.put("get_console_logs", log::logs);
+        routes.put("mark_console", args -> log.mark());
+        routes.put("get_console_logs_since", log::since);
+        routes.put("enter_play_mode", args -> play("playing"));
+        routes.put("exit_play_mode", args -> play("stopped"));
+        routes.put("pause_play_mode", args -> {
             if (playState.equals("stopped")) throw new IllegalArgumentException("Start preview before pausing");
             return play("paused");
         });
@@ -80,9 +80,9 @@ public final class HostServices implements AutoCloseable {
         routes.put("search_files", files::search);
         routes.put("get_project_setting", this::getSetting);
         routes.put("set_project_setting", this::setSetting);
-        routes.put("compile_errors", args -> compilation.errors());
-        routes.put("compile_status", args -> compilationStatus());
-        routes.put("compile_sync", compilation);
+        routes.put("get_compile_errors", args -> compilation.errors());
+        routes.put("is_compiling", args -> compilationStatus());
+        routes.put("sync_compilation", compilation);
         routes.put("get_runtime_info", args -> runtimeInfo());
     }
 

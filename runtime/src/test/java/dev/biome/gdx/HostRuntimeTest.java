@@ -39,7 +39,7 @@ final class HostRuntimeTest {
             var catalog = new ToolCatalog(project);
             var operations = stubOperations(catalog);
             var mutations = new AtomicInteger();
-            operations.put("play_enter", args -> {
+            operations.put("enter_play_mode", args -> {
                 mutations.incrementAndGet();
                 return new JsonObject();
             });
@@ -57,7 +57,7 @@ final class HostRuntimeTest {
                     assertEquals(first.get("generation"), client.hello(first.get("token").getAsString())
                             .getAsJsonObject("result").get("generation"));
                     assertEquals("Up", runtime.state());
-                    client.send("play_enter", new JsonObject());
+                    client.send("enter_play_mode", new JsonObject());
                     assertEquals(true, posted.poll(2, TimeUnit.SECONDS));
                     // Simulate stopping render callbacks while a client disconnects.
                 }
@@ -76,7 +76,7 @@ final class HostRuntimeTest {
                 try (var client = new Client(runtime.port())) {
                     assertEquals(second.get("generation"), client.hello(second.get("token").getAsString())
                             .getAsJsonObject("result").get("generation"));
-                    client.send("play_enter", new JsonObject());
+                    client.send("enter_play_mode", new JsonObject());
                     assertEquals(true, posted.poll(2, TimeUnit.SECONDS));
                     runtime.beforeRender();
                     assertTrue(client.response().has("result"));
@@ -98,13 +98,13 @@ final class HostRuntimeTest {
             var catalog = new ToolCatalog(project);
             var operations = stubOperations(catalog);
             var mutations = new AtomicInteger();
-            operations.put("play_enter", args -> {
+            operations.put("enter_play_mode", args -> {
                 mutations.incrementAndGet();
                 return new JsonObject();
             });
             var claimedClient = new Client[1];
             var queuedClient = new Client[1];
-            operations.put("play_pause", args -> {
+            operations.put("pause_play_mode", args -> {
                 assertThrows(EOFException.class, claimedClient[0]::response);
                 var queuedResponse = queuedClient[0].response();
                 assertEquals("timeout", queuedResponse.getAsJsonObject("error").get("code").getAsString());
@@ -121,9 +121,9 @@ final class HostRuntimeTest {
                 queuedClient[0] = queued;
                 claimed.socket.setSoTimeout(12_000);
                 queued.socket.setSoTimeout(12_000);
-                claimed.send("play_pause", new JsonObject());
+                claimed.send("pause_play_mode", new JsonObject());
                 assertEquals(true, posted.poll(2, TimeUnit.SECONDS));
-                queued.send("play_enter", new JsonObject());
+                queued.send("enter_play_mode", new JsonObject());
                 assertEquals(true, posted.poll(2, TimeUnit.SECONDS));
                 runtime.beforeRender();
                 assertEquals(1, mutations.get());
@@ -141,7 +141,7 @@ final class HostRuntimeTest {
         try {
             var catalog = new ToolCatalog(project);
             var operations = stubOperations(catalog);
-            operations.put("play_enter", args -> {
+            operations.put("enter_play_mode", args -> {
                 var response = new JsonObject();
                 response.addProperty("large", "a".repeat(10_000_000));
                 return response;
@@ -149,7 +149,7 @@ final class HostRuntimeTest {
             try (var runtime = BiomeRuntime.start(project, operations, catalog);
                  var client = new Client(runtime.port())) {
                 client.hello(readJson(discovery()).get("token").getAsString());
-                client.send("play_enter", new JsonObject());
+                client.send("enter_play_mode", new JsonObject());
                 assertEquals(true, posted.poll(2, TimeUnit.SECONDS));
                 runtime.beforeRender();
                 var result = client.response().getAsJsonObject("result");

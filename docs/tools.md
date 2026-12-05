@@ -22,17 +22,17 @@ Generated from the Biome TOOL definitions. The CLI lists the same tools with `li
 | `unload_asset(path: string)` | ASSETS | RW | Release one bridge-held libGDX Texture reference. | — |
 | `write_file(path: string, content: string)` | ASSETS | RW_IDEM | Write a project asset text file atomically. | filesystem.write_file |
 | `execute_batch(commands: list)` | BATCH | RW | Run Stage queries and Actor property edits as one transaction. | batch_system.execute_batch |
-| `compile_errors()` | COMPILE | RO | Read errors reported by the last javac diagnostics pass. | compile_system.get_errors |
-| `compile_status()` | COMPILE | RO | Read whether the Java diagnostics pass is currently compiling. | compile_system.is_compiling |
-| `compile_sync(timeout: float = 60.0)` | COMPILE | RW | Wait for a compile-only javac diagnostics pass over src/main/java. | compile_system.sync |
+| `get_compile_errors()` | COMPILE | RO | Read errors reported by the last javac diagnostics pass. | compile_system.get_errors |
+| `is_compiling()` | COMPILE | RO | Read whether the Java diagnostics pass is currently compiling. | compile_system.is_compiling |
+| `sync_compilation(timeout: float = 60.0)` | COMPILE | RW | Wait for a compile-only javac diagnostics pass over src/main/java. | compile_system.sync |
 | `apply_mcp_tool_preset(preset: string)` | EDITOR | RW_IDEM | Apply a project MCP tool preset and reset individual tool overrides. | editor_settings.apply_preset |
 | `clear_selection()` | EDITOR | RW_IDEM | Clear the bridge's Actor selection. | — |
 | `describe_class(class_name: string)` | EDITOR | RO | Describe an allowlisted Scene2D class and its properties. | editor_ops.describe_class |
 | `describe_tool(tool_name: string)` | EDITOR | RO | Inspect the DSL contract for a tool by its public name. | — |
 | `get_capabilities()` | EDITOR | RO | List available tools and their engine-core contract bindings. | — |
+| `get_console_logs(count: int = 50, level: string = "all")` | EDITOR | RO | Read recent entries from the libGDX application logger. | console_log.get_logs |
+| `get_console_logs_since(mark_id: string)` | EDITOR | RO | Read libGDX application log entries newer than a mark. | console_log.get_since |
 | `get_editor_status()` | EDITOR | RO | Check the live libGDX bridge, project and Stage readiness. | — |
-| `get_logs(count: int = 50, level: string = "all")` | EDITOR | RO | Read recent entries from the libGDX application logger. | console_log.get_logs |
-| `get_logs_since(mark_id: string)` | EDITOR | RO | Read libGDX application log entries newer than a mark. | console_log.get_since |
 | `get_mcp_catalog_categories()` | EDITOR | RO | List libGDX MCP tools grouped by category. | editor_settings.get_catalog_categories |
 | `get_mcp_port()` | EDITOR | RO | Read the configured and active project MCP bridge ports. | editor_settings.get_port |
 | `get_mcp_security_level()` | EDITOR | RO | Read the project MCP tool access level. | editor_settings.get_security_level |
@@ -41,7 +41,7 @@ Generated from the Biome TOOL definitions. The CLI lists the same tools with `li
 | `get_runtime_info()` | EDITOR | RO | Inspect the active libGDX graphics backend, dimensions, renderer and preview state. | — |
 | `get_selection()` | EDITOR | RO | Read the bridge's current Actor selection. | editor_ops.get_selection |
 | `is_mcp_tool_enabled(tool_name: string)` | EDITOR | RO | Read effective access for a libGDX MCP tool. | editor_settings.is_tool_enabled |
-| `mark_logs()` | EDITOR | RO | Capture the current position in the libGDX application log. | console_log.mark |
+| `mark_console()` | EDITOR | RO | Capture the current position in the libGDX application log. | console_log.mark |
 | `redo()` | EDITOR | RW | Reapply the most recently undone Stage edit. | — |
 | `select_node(path: string)` | EDITOR | RW_IDEM | Select a live actor by ID or exact stage path. | editor_ops.select_node |
 | `set_mcp_port(port: int)` | EDITOR | RW_IDEM | Persist the port for the next libGDX bridge restart. | editor_settings.set_port |
@@ -57,11 +57,11 @@ Generated from the Biome TOOL definitions. The CLI lists the same tools with `li
 | `list_model_materials(object_path: string)` | MATERIALS | RO | Inspect all native material slots on a bound model. | — |
 | `remove_material_property(path: string, prop: string)` | MATERIALS | DEL | Remove an attribute from the recipe and refresh assigned slots. | — |
 | `set_material_property(path: string, prop: string, value: any)` | MATERIALS | RW_IDEM | Set a libGDX material attribute in a recipe and refresh assigned model slots. | material_system.set_material_property |
+| `enter_play_mode()` | PLAY | RW_IDEM | Start or resume the simulation in the bound libGDX application. | play_mode.enter |
+| `exit_play_mode()` | PLAY | RW_IDEM | Stop the bound libGDX application's simulation. | play_mode.exit |
 | `get_play_state()` | PLAY | RO | Read current simulation state. | play_mode.get_state |
 | `is_playing()` | PLAY | RO | Check whether the bound application is simulating. | play_mode.is_playing |
-| `play_enter()` | PLAY | RW_IDEM | Start or resume the simulation in the bound libGDX application. | play_mode.enter |
-| `play_exit()` | PLAY | RW_IDEM | Stop the bound libGDX application's simulation. | play_mode.exit |
-| `play_pause()` | PLAY | RW_IDEM | Pause the bound libGDX application's running simulation. | — |
+| `pause_play_mode()` | PLAY | RW_IDEM | Pause the bound libGDX application's running simulation. | — |
 | `get_node_properties(path: string)` | PROPERTIES | RO | Read allowlisted native Actor properties. | property_system.get_properties |
 | `get_node_property(path: string, prop: string)` | PROPERTIES | RO | Read a single allowlisted Actor property. | — |
 | `set_node_property(path: string, prop: string, value: any)` | PROPERTIES | RW_IDEM | Set one allowlisted property through its Scene2D setter. | property_system.set_property |

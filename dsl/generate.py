@@ -18,7 +18,7 @@ NODE = os.environ.get("BIOME_NODE", "node")
 PYTHON = ROOT / "server/src/libgdx_mcp/tools"
 RESOURCES = ROOT / "runtime/src/main/resources/dev/biome/gdx"
 sys.path.insert(0, str(ROOT.parent / "biome-game-engine-core-mcp/dsl"))
-from product_codegen import content_lock, emit, read_tool_catalog, run_project
+from product_codegen import content_lock, emit, read_tool_catalog, retired_public_names, run_project
 
 NO_DEFAULT = object()
 HEADER = "Generated from the Biome TOOL catalogs. Do not edit."
@@ -147,6 +147,7 @@ def main() -> int:
     outputs = {
         PYTHON / "_generated_catalog.py": f"# {HEADER}\n\nTOOL_SPECS = {pformat(specs, sort_dicts=False)}\n",
         PYTHON / "_generated_server.py": generate_server(tools),
+        RESOURCES / "retired-tool-names.json": json.dumps(retired_public_names("libgdx"), indent=2) + "\n",
         RESOURCES / "tool-specs.json": json.dumps(specs, indent=2) + "\n",
         RESOURCES / "access-allow.json": subprocess.check_output(
             [NODE, str(DSL / "emit-access.mjs"), str(CLI.resolve())], text=True,

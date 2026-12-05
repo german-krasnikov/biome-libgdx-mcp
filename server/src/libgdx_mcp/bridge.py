@@ -143,7 +143,7 @@ class LibGdxBridge(IEditorBridge):
     async def send(self, cmd: str, args: dict[str, Any], timeout: float = COMMAND_TIMEOUT) -> dict:
         if cmd not in TOOL_SPECS:
             raise ValueError(f"Unknown libGDX command: {cmd}")
-        if cmd == "compile_sync":
+        if cmd == "sync_compilation":
             requested = args.get("timeout", 60.0)
             if type(requested) in (int, float) and 0 < requested <= 300:
                 timeout = max(timeout, float(requested) + 10)

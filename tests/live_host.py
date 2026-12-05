@@ -26,17 +26,17 @@ async def exercise(call):
     assert (await call("unload_asset", path=asset))["loaded"]
     assert not (await call("unload_asset", path=asset))["loaded"]
 
-    assert (await call("get_logs"))["entries"]
-    mark = (await call("mark_logs"))["mark_id"]
-    assert (await call("get_logs_since", mark_id=mark))["message"] == "(no entries since mark)"
-    await call("play_exit")
+    assert (await call("get_console_logs"))["entries"]
+    mark = (await call("mark_console"))["mark_id"]
+    assert (await call("get_console_logs_since", mark_id=mark))["message"] == "(no entries since mark)"
+    await call("exit_play_mode")
     assert (await call("get_play_state"))["state"] == "stopped"
-    assert (await call("play_enter"))["state"] == "playing"
+    assert (await call("enter_play_mode"))["state"] == "playing"
     assert (await call("is_playing"))["is_playing"]
-    assert (await call("play_pause"))["state"] == "paused"
+    assert (await call("pause_play_mode"))["state"] == "paused"
     assert not (await call("is_playing"))["is_playing"]
-    assert (await call("play_exit"))["state"] == "stopped"
-    assert "playing" in {line["message"] for line in (await call("get_logs_since", mark_id=mark))["entries"]}
+    assert (await call("exit_play_mode"))["state"] == "stopped"
+    assert "playing" in {line["message"] for line in (await call("get_console_logs_since", mark_id=mark))["entries"]}
 
     for capture in ("screenshot", "screenshot_game"):
         result = await call(capture)
@@ -60,10 +60,10 @@ async def exercise(call):
     assert (await call("get_project_setting", key="window.title"))["value"] == "Biome | verified libGDX Runtime"
     await call("set_project_setting", key="window.title", value="Biome | libGDX Runtime")
 
-    state = await call("compile_sync")
+    state = await call("sync_compilation")
     run_id = state["run_id"]
     assert run_id and not state["compiling"]
-    assert (await call("compile_status"))["run_id"] == run_id
-    errors = await call("compile_errors")
+    assert (await call("is_compiling"))["run_id"] == run_id
+    errors = await call("get_compile_errors")
     assert state["state"] == "succeeded", errors
     assert state["sources"] > 0 and errors["run_id"] == run_id and not errors["errors"]

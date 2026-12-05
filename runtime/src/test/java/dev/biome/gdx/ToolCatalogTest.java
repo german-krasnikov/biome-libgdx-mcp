@@ -2,6 +2,7 @@ package dev.biome.gdx;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
 import org.junit.jupiter.api.Test;
@@ -29,6 +30,16 @@ final class ToolCatalogTest {
         assertFalse(new ToolCatalog(project).enabled("screenshot"));
         assertTrue(catalog.enabled("get_scene_tree"));
         assertThrows(IllegalStateException.class, () -> catalog.verifyRoutes(ops));
+    }
+
+    @Test void preservedOverridesApplyOnlyToCanonicalCommands() throws Exception {
+        Path settings = Files.createDirectory(project.resolve(".biome")).resolve("settings.json");
+        Files.writeString(settings, "{\"overrides\":{\"compile_sync\":false}}");
+        var catalog = new ToolCatalog(project);
+        assertFalse(catalog.enabled("sync_compilation"));
+        assertEquals("unknown_command", assertThrows(ToolException.class, () -> catalog.enabled("compile_sync")).code());
+        Files.writeString(settings, "{\"overrides\":{\"sync_compilation\":true,\"compile_sync\":false}}");
+        assertTrue(new ToolCatalog(project).enabled("sync_compilation"));
     }
 
     @Test void rejectsInvalidArgumentsAndAppliesDeclaredDefaults() throws Exception {

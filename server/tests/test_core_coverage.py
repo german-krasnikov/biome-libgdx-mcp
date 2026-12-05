@@ -3,6 +3,7 @@ import inspect
 import re
 
 from biome_editor import interfaces
+from biome_editor.public_names import validate_public_catalog
 from libgdx_mcp.bridge import LibGdxBridge
 from libgdx_mcp.plugins import CatalogPlugin, PluginConfig, PluginHost
 from libgdx_mcp.tools._generated_catalog import TOOL_SPECS
@@ -28,3 +29,7 @@ def test_all_abstract_core_members_have_one_owner():
     claims = [spec["contract"] for spec in TOOL_SPECS.values() if spec["contract"]]
     assert len(claims) == len(set(claims))
     assert set(claims) == expected
+
+
+def test_public_catalog_uses_shared_names():
+    validate_public_catalog("libgdx", TOOL_SPECS)

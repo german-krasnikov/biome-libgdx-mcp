@@ -4,14 +4,14 @@ TOOL {id: list_assets effect: RO args: [{name: path type: string default: "asset
 TOOL {id: get_asset_info effect: RO args: [{name: path type: string}]}
 TOOL {id: load_asset effect: RW args: [{name: path type: string}]}
 TOOL {id: unload_asset effect: RW args: [{name: path type: string}]}
-TOOL {id: get_logs effect: RO args: [{name: count type: int default: 50} {name: level type: string default: "all"}]}
-TOOL {id: mark_logs effect: RO args: []}
-TOOL {id: get_logs_since effect: RO args: [{name: mark_id type: string}]}
-TOOL {id: play_enter effect: RW_IDEM args: []}
-TOOL {id: play_exit effect: RW_IDEM args: []}
+TOOL {id: get_console_logs effect: RO args: [{name: count type: int default: 50} {name: level type: string default: "all"}]}
+TOOL {id: mark_console effect: RO args: []}
+TOOL {id: get_console_logs_since effect: RO args: [{name: mark_id type: string}]}
+TOOL {id: enter_play_mode effect: RW_IDEM args: []}
+TOOL {id: exit_play_mode effect: RW_IDEM args: []}
 TOOL {id: get_play_state effect: RO args: []}
 TOOL {id: is_playing effect: RO args: []}
-TOOL {id: play_pause effect: RW_IDEM args: []}
+TOOL {id: pause_play_mode effect: RW_IDEM args: []}
 TOOL {id: screenshot effect: RO args: [{name: camera type: string default: "scene"}]}
 TOOL {id: screenshot_game effect: RO args: [{name: camera type: string default: "game"}]}
 TOOL {id: read_file effect: RO args: [{name: path type: string}]}
@@ -20,6 +20,6 @@ TOOL {id: list_dir effect: RO args: [{name: path type: string default: "."}]}
 TOOL {id: search_files effect: RO args: [{name: pattern type: string} {name: in_path type: string default: "."}]}
 TOOL {id: get_project_setting effect: RO args: [{name: key type: string} {name: default type: any default: null}]}
 TOOL {id: set_project_setting effect: RW_IDEM args: [{name: key type: string} {name: value type: any}]}
-TOOL {id: compile_errors effect: RO args: []}
-TOOL {id: compile_status effect: RO args: []}
-TOOL {id: compile_sync effect: RW args: [{name: timeout type: float default: 60.0}]}
+TOOL {id: get_compile_errors effect: RO args: []}
+TOOL {id: is_compiling effect: RO args: []}
+TOOL {id: sync_compilation effect: RW args: [{name: timeout type: float default: 60.0}]}

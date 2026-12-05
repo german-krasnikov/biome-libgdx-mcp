@@ -16,6 +16,7 @@ public final class ToolCatalog {
     }
 
     private static final JsonObject SPECS = JsonParser.parseString(resource("tool-specs.json")).getAsJsonObject();
+    private static final JsonObject RETIRED_NAMES = JsonParser.parseString(resource("retired-tool-names.json")).getAsJsonObject();
     private static final JsonObject POLICY = JsonParser.parseString(resource("access-allow.json")).getAsJsonObject();
     private static final Set<String> ALLOWED = new HashSet<>();
     static { for (JsonElement row : POLICY.getAsJsonArray("allow")) ALLOWED.add(row.getAsString()); }
@@ -30,6 +31,16 @@ public final class ToolCatalog {
                 throw new IOException("Invalid project settings file");
             settings = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
             validateSettings(settings);
+            migrateStoredOverrides(settings.getAsJsonObject("overrides"));
+        }
+    }
+
+    private static void migrateStoredOverrides(JsonObject overrides) {
+        if (overrides == null) return;
+        for (var entry : RETIRED_NAMES.entrySet()) {
+            JsonElement previous = overrides.remove(entry.getKey());
+            String canonical = entry.getValue().getAsString();
+            if (previous != null && !overrides.has(canonical)) overrides.add(canonical, previous);
         }
     }
 
