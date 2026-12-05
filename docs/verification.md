@@ -25,11 +25,11 @@ python3 dsl/generate.py --check
 
 | Check | Result |
 | --- | --- |
-| Python suite | 20 tests passed |
-| JVM runtime suite | 19 tests passed, including six world runtime tests |
+| Python suite | 26 tests passed on December 5, 2026 |
+| JVM runtime suite | 21 tests passed on December 5, 2026 |
 | Generated-output drift | Pinned DSL generation check passed |
 | Original desktop fixture | 135 original tools exercised over native loopback and full-profile MCP stdio |
-| 3D desktop fixture | 21 world tools exercised over native loopback and full-profile MCP stdio |
+| 3D desktop fixture | 21 world tools exercised over native loopback and full-profile MCP stdio on December 5, 2026 |
 | Project isolation and reconnect | Two simultaneous desktop games use distinct project identities, generations and endpoints. Cross-project port and incompatible build selections are rejected. The same client reconnects after one game restarts and the other game retains its state. |
 | Shared engine core | 25 abstract base classes and 104 abstract members covered. DSL tool contracts cover 80 domain members, and concrete Python bridge/plugin implementations cover 24 infrastructure members. |
 

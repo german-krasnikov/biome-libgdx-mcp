@@ -2,6 +2,8 @@
 
 Inspect and edit a running libGDX desktop game from an MCP client. Start with the 3D fixture below and read its live scene hierarchy. No MCP client is needed for this first check.
 
+[Published documentation](https://german-krasnikov.github.io/biome-libgdx-mcp/)
+
 ## Quickstart
 
 Install Git, Python 3.11 or later, [uv](https://docs.astral.sh/uv/), and a native JDK 21. Use a graphical macOS session for the tested LWJGL3 desktop path. The repository includes the Gradle wrapper.
