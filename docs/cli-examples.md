@@ -2,9 +2,15 @@
 
 Launch the [bundled 3D fixture](../README.md#quickstart) and export `LIBGDX_MCP_PROJECT_PATH` from a second shell at the repository root. Leave its window open. The capture used the default 900×620 viewport on native macOS LWJGL3. Window dimensions affect projection and picking results.
 
-[Watch the terminal replay](assets/cli-terminal.svg) · [Watch the illustrative Claude Desktop-style replay](assets/cli-claude.svg)
+## Terminal replay
+
+![Animated terminal replay of five verified tasks](assets/cli-terminal.svg)
+
+## Claude Desktop-style replay
 
 The chat replay is illustrative, not a screenshot or a recorded Claude conversation. The tool results were captured through the same adapter over MCP stdio. The example assistant text shows one way to summarize those results.
+
+![Illustrative Claude Desktop-style replay](assets/cli-claude.svg)
 
 <details>
 <summary>1. Read registered objects and their parents</summary>
