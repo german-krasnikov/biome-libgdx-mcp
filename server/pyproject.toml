@@ -3,6 +3,8 @@ name = "biome-libgdx-mcp"
 version = "0.1.0"
 description = "MCP server for libGDX runtime editor automation"
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
   "biome-editor-core @ git+https://github.com/german-krasnikov/biome-game-engine-core-mcp.git@4177cc79f4856c602c782f27f34c222ebd924a8d",
 ]
@@ -17,7 +19,7 @@ allow-direct-references = true
 dev = ["pytest>=8", "pytest-asyncio>=0.26", "ruff>=0.8"]
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]

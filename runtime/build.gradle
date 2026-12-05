@@ -25,3 +25,6 @@ tasks.register('runtimeIdentity') {
     }
 }
 tasks.named('processResources') { dependsOn 'runtimeIdentity'; from(layout.buildDirectory.dir('generated/identity')) }
+tasks.named('jar') {
+    from(rootProject.file('LICENSE')) { into 'META-INF' }
+}
