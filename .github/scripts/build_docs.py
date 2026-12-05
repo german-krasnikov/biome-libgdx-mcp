@@ -1,6 +1,7 @@
 """Stage published guides, then build the strict MkDocs site."""
 import os
 import re
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -21,6 +22,7 @@ browser_guide = ROOT / "tests/engine-runtime/README.md"
 if browser_guide.is_file():
     PUBLISHED[browser_guide] = Path("browser-acceptance.md")
 PUBLISHED.update({source: source.relative_to(DOCS) for source in DOCS.rglob("*.md")})
+STATIC = {source: source.relative_to(DOCS) for source in (DOCS / "assets").rglob("*.svg") if source.is_file()}
 
 
 def render_page(source, destination, repo_url, branch, site_url):
@@ -35,8 +37,8 @@ def render_page(source, destination, repo_url, branch, site_url):
             raise ValueError(f"{source.relative_to(ROOT)}: use a project-relative link: {link}")
         target = (source.parent / parts.path).resolve()
         suffix = ("?" + parts.query if parts.query else "") + ("#" + parts.fragment if parts.fragment else "")
-        if target in PUBLISHED:
-            url = os.path.relpath(PUBLISHED[target], destination.parent)
+        if target in PUBLISHED or target in STATIC:
+            url = os.path.relpath((PUBLISHED | STATIC)[target], destination.parent)
         else:
             if not target.is_relative_to(ROOT) or not target.exists():
                 raise ValueError(f"{source.relative_to(ROOT)}: missing link target: {link}")
@@ -59,6 +61,10 @@ def main():
                 render_page(source, destination, config.repo_url, DEFAULT_BRANCH, config.site_url),
                 encoding="utf-8",
             )
+        for source, destination in STATIC.items():
+            output = staged / destination
+            output.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, output)
         build.build(config)
 
 
