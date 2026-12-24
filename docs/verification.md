@@ -7,7 +7,7 @@ The runtime pins libGDX 1.14.2, corresponding to upstream commit `6b164672625ff2
 Install the locked Python environment as shown in the [quickstart](../README.md#quickstart). The live harness launches its own fixture, so close any fixture started for the quickstart before running it. Run from the repository root. Set `JAVA_HOME` to a native JDK 21 and use a graphical macOS desktop session for the live lanes. The locked install fetches the shared Python dependencies at their pinned Git revisions.
 
 ```sh
-uv run --project server --locked pytest server/tests -q
+uv run --project server --locked pytest server/tests -q -n 3 --dist load
 ./gradlew :runtime:test :test-project:installDist :test-project-3d:installDist
 uv run --project server --locked python tests/run_live.py --lane all
 uv run --project server --locked python tests/run_3d.py --lane both

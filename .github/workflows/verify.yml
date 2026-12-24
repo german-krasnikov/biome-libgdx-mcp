@@ -43,7 +43,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/uv-env"
           "$RUNNER_TEMP/uv-env/bin/pip" install uv==0.12.1
-          "$RUNNER_TEMP/uv-env/bin/uv" run --project server --locked pytest server/tests -m 'not live' -q
+          "$RUNNER_TEMP/uv-env/bin/uv" run --project server --locked pytest server/tests -m 'not live' -q -n 3 --dist load
       - name: Verify the compact catalog token budget
         working-directory: biome-libgdx-mcp
         run: |
