@@ -188,7 +188,7 @@ Start with the [developer guide](AI/README.md). It lists the setup and the check
 | Repository | What it does |
 |---|---|
 | [unity-biome-mcp](https://github.com/german-krasnikov/unity-biome-mcp) | Edit and playtest an open Unity project from an AI client, a terminal or a chat in the editor |
-| [biome-godot-mcp](https://github.com/german-krasnikov/biome-godot-mcp) | Inspect and edit an open Godot .NET scene from a terminal |
+| [biome-godot-mcp](https://github.com/german-krasnikov/biome-godot-mcp) | Read and edit an open Godot .NET scene from an AI client or a terminal |
 | [biome-cocos-mcp](https://github.com/german-krasnikov/biome-cocos-mcp) | Edit Cocos Creator scenes and assets from an MCP client or a terminal |
 | [biome-html](https://github.com/german-krasnikov/biome-html) | Play the browser games built with these engines (they do not connect to Biome) |
 
