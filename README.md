@@ -1,47 +1,22 @@
 # Biome libGDX MCP
 
-Build a colored checkpoint in a running libGDX world and verify the result.
+**Change objects in your running libGDX game, then read the new values back.**
 
-![Claude Code-style workflow replay](docs/assets/claude-code-terminal.svg)
+libGDX MCP server and CLI: inspect and edit Scene2D UI and 3D from Claude Code, other MCP clients or a terminal. You add a Java library to your game. It sees your Scene2D stage and registered 3D models, not sprites you draw yourself.
 
-Illustrated from an actual Claude Code session. The [recorded requests and CLI results](docs/cli-examples.md#recorded-workflow) are below the previews.
+libGDX 1.14.2 desktop games · tested live on macOS · runs on your computer · free, MIT license
 
-![Illustrative Claude Desktop-style replay](docs/assets/cli-claude.svg)
+[![Stop restarting the game to move one object. A libGDX game window with a tower, a boulder and a cone. A dotted path leads from a dashed circle inside the tower, marked "started here", to a teal ball with a white collar. A card lists what the game returned for the ball: position 2, 1, -3, color 0, 0.5, 0.5, 1 and a child named Pointer.](docs/assets/film.svg)](docs/cli-examples.md#recorded-workflow)
 
-Illustrated Claude Desktop-style conversation showing the same CLI-verified workflow. This is not a recording of an MCP session.
+Illustration of a recorded Claude Code run that used Biome's command line. The new sphere started hidden inside the tower. Camera and colors differ from the real window. [See the requests, commands and replies](docs/cli-examples.md#recorded-workflow).
 
-![Verified system-shell walkthrough](docs/assets/cli-terminal.svg)
-
-A system-shell walkthrough. The installed CLI has no built-in interactive prompt.
-
-[Published documentation](https://german-krasnikov.github.io/biome-libgdx-mcp/)
+[Quickstart](#quickstart) · [Use it in your game](docs/integration.md) · [Docs](https://german-krasnikov.github.io/biome-libgdx-mcp/) · [Play libGDX browser games](https://german-krasnikov.github.io/biome-html/libgdx/)
 
 ## Quickstart
 
-Use the installed `lbiome` command. The original `libgdx-mcp` launcher remains available.
+Try the bundled 3D game, not your own project. You need a Mac, Git, JDK 21 and [uv](https://docs.astral.sh/uv/) (it installs Python).
 
-With the bundled 3D fixture running and its project selected (see setup below), read its live hierarchy.
-
-```sh
-server/.venv/bin/lbiome tree --world --no-ids
-```
-
-```text
-3D world [6 objects]
-"Floor"
-"Tower"
-  "Rotor"
-  "Beacon"
-```
-
-Excerpt from the bundled fixture. The command reads the registered objects without editing them.
-
-<details>
-<summary>Setup and prerequisites</summary>
-
-Install Git, Python 3.11 or later, [uv](https://docs.astral.sh/uv/), and a native JDK 21. Use a graphical macOS session for the tested LWJGL3 desktop path. The repository includes the Gradle wrapper.
-
-From a shell, clone the repository, install the locked Python server, and launch the fixture.
+**1. Start the game.** In a terminal:
 
 ```sh
 git clone https://github.com/german-krasnikov/biome-libgdx-mcp.git
@@ -51,28 +26,48 @@ export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
 ./gradlew :test-project-3d:run
 ```
 
-Leave the fixture window open. In a second terminal at the same repository root, select the running project, then run the tree command above.
+A window opens with a tower, a red-orange boulder and a purple cone. The first run downloads Python packages, Gradle and libGDX, so give it a few minutes. Leave the window open. This terminal stays busy while the game runs.
+
+**If Gradle stops** with a message about `languageVersion=21`, install a JDK 21 and run the last two lines again.
+
+**2. Recolor the boulder.** Open a second terminal in the folder where you ran `git clone`:
 
 ```sh
+cd biome-libgdx-mcp
 export LIBGDX_MCP_PROJECT_PATH="$(pwd -P)/test-project-3d"
+server/.venv/bin/lbiome call set_world_material '{"id":"boulder","color":[0,0.5,0.5,1]}' --json
 ```
 
-For Scene2D, launch `./gradlew :test-project:run`, point
-`LIBGDX_MCP_PROJECT_PATH` at that fixture, and omit `--world`.
-If the CLI cannot connect, run `server/.venv/bin/lbiome doctor` and check for
-`"state": "Up"` and the selected project path.
+The boulder turns teal while the game keeps running. 3D edits have no undo, so restart the game to get the old color back. The reply ends with the new color:
 
-</details>
+```text
+{"id":"boulder","materials":[{"slot":0,"id":"mtl6","color":[0.0,0.5,0.5,1.0]}]}
+```
 
-[Integrate your own desktop game](docs/integration.md) · [Tool catalog](docs/tools.md) · [Verification guide](docs/verification.md) · [Browser demo gallery](https://german-krasnikov.github.io/biome-html/libgdx/)
+**If you see `No live libGDX runtime discovery record`**, the game is not running or `LIBGDX_MCP_PROJECT_PATH` points to the wrong folder. For other errors, run `server/.venv/bin/lbiome doctor` and read `last_error`.
 
-The demos are standalone browser games. They do not connect to the MCP bridge or demonstrate native runtime compatibility with web exports.
+### Connect your AI client
 
-[Five tasks with copyable commands and actual output](docs/cli-examples.md)
+Keep the game running. From the `biome-libgdx-mcp` folder, add the server to Claude Code:
 
-## Configure an MCP client
+```sh
+claude mcp add libgdx \
+  --env LIBGDX_MCP_PROJECT_PATH="$(pwd -P)/test-project-3d" \
+  -- "$(pwd -P)/server/.venv/bin/lbiome" serve
+```
 
-Use the installed executable as a local stdio server. Replace both path placeholders with absolute paths for your machine. Set the project path to the exact directory passed to the Java runtime. Use the directory for the fixture you launched, either `test-project-3d` or `test-project`.
+Start Claude Code in the same folder and ask: "Turn the boulder blue, then read its color back."
+
+<details>
+<summary>Other MCP clients, or Claude Code without MCP</summary>
+
+The recorded run used no MCP server. To work that way, start Claude Code in the terminal from step 2 and paste:
+
+```text
+Use server/.venv/bin/lbiome to turn the boulder blue, then read its color back.
+```
+
+For another MCP client, add this local stdio server to your client's configuration. Replace both paths with absolute paths on your computer. The project path is the folder of the game you started.
 
 ```json
 {
@@ -81,49 +76,122 @@ Use the installed executable as a local stdio server. Replace both path placehol
       "command": "/path/to/biome-libgdx-mcp/server/.venv/bin/lbiome",
       "args": ["serve"],
       "env": {
-        "LIBGDX_MCP_PROJECT_PATH": "/path/to/libgdx-project"
+        "LIBGDX_MCP_PROJECT_PATH": "/path/to/biome-libgdx-mcp/test-project-3d"
       }
     }
   }
 }
 ```
 
-The runtime publishes a discovery record in the project's `temp/biome-mcp/` directory and listens on `127.0.0.1`. The default port is chosen automatically. If you have configured a fixed port, `LIBGDX_MCP_PORT` can select an existing discovery record on that port. `set_mcp_port` takes effect at the next bridge restart.
+</details>
 
-The Python stdio server and Java runtime use TCP protocol version 2. Upgrade them together. The server checks the protocol and command vocabulary at the handshake before it sends an engine command. Java operations run on the game’s render thread.
+## What you can ask for
 
-## CLI and MCP profiles
+Paste these into your client while the bundled 3D game runs. The [tool catalog](docs/tools.md) lists the rest.
 
-The [generated catalog](docs/tools.md) describes 156 engine tools, including 21 for the 3D world. By default, `libgdx-mcp serve` advertises four MCP tools. Search the catalog with `discover_tools`, inspect a signature with `tool_help`, and dispatch by effect with `read_game_tool` or `edit_game_tool`. Set the client's arguments to `["serve", "--profile", "full"]` to advertise the individual typed engine tools used by existing clients.
+- **Tune the camera.** "Set the main camera's field of view to 61." It starts at 50.
+- **Find what is under a pixel.** "Which object is at pixel 450, 310?" In the default window the answer is `"id":"tower"`. Picking uses bounding boxes, not exact shapes.
+- **Try a shape in the world.** "Create a box named Crate, move it to (2, 1, 0) and make it orange."
+- **See what the player sees.** "Take a screenshot of the game."
+- **Play an animation.** "Play the rotor's spin animation."
 
-Run `libgdx-mcp skills` to list installed skills and `libgdx-mcp skills libgdx-batch` to read the batch guide offline. Both MCP profiles publish the guide as the native skill `skill://libgdx-batch/SKILL.md`, the `batch_guide` prompt, and the `biome://skills/libgdx-batch` resource.
+**Scene2D UI, with undo.** "Move the marker 40 units right, then undo it." This needs the 2D sample: run `./gradlew :test-project:run` instead of the 3D game. In Claude Code, run `claude mcp remove libgdx`, then add it again with `test-project` as the folder.
 
-```sh
-libgdx-mcp list world
-libgdx-mcp describe get_world_tree
-libgdx-mcp tree --world --depth 2 --limit 20 --ids
-libgdx-mcp call get_editor_status '{}' --fields state --etag
-libgdx-mcp call screenshot_game '{}' --image ./capture.png
+## Tune it live, then keep the values
+
+Try values while the game runs. When one looks right, copy what the game returned into your Java code:
+
+```java
+// "position":[2.0,1.0,-3.0]
+checkpoint.transform.setToTranslation(2, 1, -3);
+// "color":[0.0,0.5,0.5,1.0]
+checkpoint.materials.get(0).set(
+    ColorAttribute.createDiffuse(0, 0.5f, 0.5f, 1));
 ```
 
-`list` and `describe` work offline. `tree` and `call` use the configured live project. Use `tree --world` for the native 3D hierarchy and `tree` for Scene2D. Tree output defaults to bounded text with native IDs. For labels only, use `--no-ids` or `include_ids: false`. Use `--root`, `--depth`, and `--limit` to narrow the tree, `--summary` for counts, or `--json` for structured output.
+The comments are replies from the recorded run. You or your coding agent writes the Java. Until then, a 3D edit lasts only while the game runs. Only 3D shapes that Biome created can be saved (`save_world_scene`) and reopened (`open_world_scene`).
 
-Use `tree --children --root ID --limit 50 --json` to page a wide branch. Pass the returned `next_cursor` to `--cursor` with the same root. If sibling membership or order changes, start again with an empty cursor. With `--world`, omit `--root` to page the world roots. For Scene2D, omit `--root` to page Stage root actors.
+## Use it in your own game
 
-Read calls can select top-level result keys with `--fields` or MCP's `fields`. Text row limits default to 50. To check for changes, repeat the same read and options with the returned ETag as `--if-none-match` or MCP's `if_none_match`. The bridge performs the read and returns a short `not_modified` result when the selected output matches. For transactional Stage edits, pass `execute_batch` a list of supported Stage queries and Actor property edits. Supported writes are `rename_node`, `set_node_z_index`, `set_node_visible`, `set_node_property`, `set_transform`, and `reset_node_transform`. Screenshots arrive as MCP image content. With the CLI, `--image` writes to a new file and stdout reports image metadata.
+1. Copy the Gradle and Java code from the [integration guide](docs/integration.md). It adds the runtime from your clone and calls it in `create()`, `render()` and `dispose()`.
+2. Choose what Biome can see: the Scene2D `Stage` you pass in, and the 3D models, cameras and lights you register. Objects drawn only with a `SpriteBatch` are not listed.
 
-## Supported scope
+## How it works
 
-- **Scene2D** supports hierarchy queries, allowlisted properties and queries, transforms, focus and hit tests, selection, managed edits, undo/redo, and transactional property batches. Saved `.scene2d.json` documents cover bridge-managed plain Actor and Group content. Creating a new scene document requires a filesystem that supports hard links. Updates to existing scene documents check the last known revision optimistically. An external writer can race that check, so coordinate writers to the same scene file. The game owns its existing actors, widgets, custom resources, and application state.
-- **3D world** supports registered models, managed primitives, a live hierarchy, transforms, diffuse material color, registered cameras and lights, and project-relative `.scene3d.json` documents. Projection and picking use top-left-origin viewport pixels. Picking intersects world bounding boxes. Save and reopen preserve managed primitives and their hierarchy, including their links to registered host objects. Host models, cameras, and lights remain part of the game.
-- **Media** supports bound `ModelInstance` animations, DefaultShader material recipes and slots, bound 2D `ParticleEffect` controls, live keyframe tracks, and Scene2D signals with explicitly registered callbacks.
-- **Host** supports the current framebuffer as PNG, libGDX application logs, scene assertions, project-local file operations, a bridge-owned texture AssetManager for PNG and JPEG, preview play state, and supported graphics settings. Text writes are limited to `.txt`, `.json`, `.md`, and `.csv` under `assets/`. Java diagnostics use a compile-only javac pass over `src/main/java`. Use the game's normal build and restart workflow to load code changes.
-- **Bridge settings** cover tool access, presets, and discovery. Keep the bridge in your local development build and point the client at a project you intend to inspect or edit.
+[![You ask for a teal Checkpoint. Biome changes it between two frames of your running game, reads the color back and returns 0, 0.5, 0.5.](docs/assets/how-it-works.svg)](docs/integration.md)
 
-Live verification covers macOS LWJGL3 desktop. Android, iOS, web, and desktop on other operating systems are outside the verified scope.
+1. You ask in an MCP client, or type an `lbiome` command yourself.
+2. Biome finds the running game through a small file in the project folder and connects to it on your computer.
+3. A Java library inside your game applies the change on the render thread, between two frames.
+4. The game replies with the new values. If the reply to a change is lost, Biome reports the result as unknown and tells the client to read the state before it tries again.
+
+## Limits and safety
+
+- **Your code stays as it is.** Biome edits objects in memory. To hot reload Java, use [HotswapAgent](https://github.com/HotswapProjects/HotswapAgent).
+- **Undo.** Scene2D node edits: up to 64 steps. 3D edits, timelines and actor actions: none.
+- **What can be edited.** Shapes Biome creates, registered 3D models (transform, diffuse color), cameras and lights, plain Scene2D actors and groups, some `Image` and `Label` properties. Timelines can change any `Stage` actor.
+- **3D objects your code moves.** Biome does not notice these moves. It reports the position from registration or its own last edit. If your code keeps setting the transform, the edit is lost.
+- **Deleting.** Five delete tools are off by default. A client can turn them on, so this is not a sandbox.
+- **Network.** The game listens only on `127.0.0.1` and needs a random token, new for each run. Use it only in development builds.
+- **Files.** The text-file tool writes only `.txt`, `.json`, `.md` and `.csv` files under `assets/`. Scene and settings files can go elsewhere in the project.
+- **Tested** live on macOS with LWJGL3 and JDK 21, the 3D tools on December 5, 2026 ([record](docs/verification.md)). The [3D test](tests/live_3d.py) recolors the boulder and checks that the rendered frame changed. Windows, Linux, mobile and web are not verified.
+
+## Command and MCP options
+
+By default your MCP client loads four tools that reach all 156 engine tools: search, help, read and edit.
+
+<details>
+<summary>Commands for finding tools, large scenes, repeated reads and batches</summary>
+
+```sh
+# Work without a running game
+server/.venv/bin/lbiome list world                      # find tools by name
+server/.venv/bin/lbiome describe set_world_transform    # arguments of one tool
+server/.venv/bin/lbiome skills libgdx-batch             # guide: several Scene2D edits in one transaction
+
+# Read the scene (leave out --world for Scene2D)
+server/.venv/bin/lbiome tree --world --depth 2 --limit 20 --ids
+server/.venv/bin/lbiome tree --world --summary          # counts only
+server/.venv/bin/lbiome tree --world --children --root tower --limit 50 --json
+# For the next page, add --cursor with the returned next_cursor.
+# If objects were added, removed or reordered, start again without it.
+
+# Return only some fields, and skip results that did not change
+server/.venv/bin/lbiome call get_world_transform '{"id":"tower"}' --fields position --etag
+# Repeat the same command with --if-none-match and the returned etag.
+
+# Save a screenshot to a new file
+server/.venv/bin/lbiome call screenshot_game '{}' --image ./capture.png
+
+# MCP server that lists all 156 tools one by one
+server/.venv/bin/lbiome serve --profile full
+```
+
+Set LIBGDX_MCP_PORT only if you gave the game a fixed port. By default the port is chosen automatically. The older command name libgdx-mcp still works in place of lbiome.
+
+</details>
+
+## Documentation
+
+| Goal | Page |
+|---|---|
+| Read recorded runs with every command and reply | [CLI examples](docs/cli-examples.md) |
+| Look up one of the 156 tools, 21 of them for the 3D world | [Tool catalog](docs/tools.md) |
+| See what was tested, where and when | [Verification](docs/verification.md) |
+
+## Contributing
+
+Start with the [developer guide](AI/README.md). It lists the setup and the checks that open no game window.
+
+## More from Biome
+
+| Repository | What it does |
+|---|---|
+| [unity-biome-mcp](https://github.com/german-krasnikov/unity-biome-mcp) | Edit and playtest an open Unity project from an AI client, a terminal or a chat in the editor |
+| [biome-godot-mcp](https://github.com/german-krasnikov/biome-godot-mcp) | Inspect and edit an open Godot .NET scene from a terminal |
+| [biome-cocos-mcp](https://github.com/german-krasnikov/biome-cocos-mcp) | Edit Cocos Creator scenes and assets from an MCP client or a terminal |
+| [biome-html](https://github.com/german-krasnikov/biome-html) | Play the browser games built with these engines (they do not connect to Biome) |
 
 ## License
 
-The first-party code and documentation are licensed under the [MIT License](LICENSE).
-
-The Gradle Wrapper remains under the [Apache License 2.0](gradle/wrapper/LICENSE).
+[MIT](LICENSE). The Gradle Wrapper stays under the [Apache License 2.0](gradle/wrapper/LICENSE).
