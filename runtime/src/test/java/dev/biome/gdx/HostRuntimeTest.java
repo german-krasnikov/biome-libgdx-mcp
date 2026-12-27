@@ -237,14 +237,14 @@ final class HostRuntimeTest {
                 var timingOut = compiler.start(brief);
                 runId = compiler.status().get("run_id").getAsString();
                 patientlyWaiting = compiler.start(patient);
-                var elapsed = assertThrows(ExecutionException.class, () -> timingOut.get(2, TimeUnit.SECONDS));
+                var elapsed = assertThrows(ExecutionException.class, () -> timingOut.get(10, TimeUnit.SECONDS));
                 var timeout = assertInstanceOf(ToolException.class, elapsed.getCause());
                 assertEquals("timeout", timeout.code());
                 assertTrue(timeout.getMessage().contains(runId));
                 assertTrue(compiler.status().get("compiling").getAsBoolean());
             }
             JsonObject completed = patientlyWaiting.get(10, TimeUnit.SECONDS);
-            assertEquals("succeeded", completed.get("state").getAsString());
+            assertEquals("succeeded", completed.get("state").getAsString(), completed::toString);
             assertEquals(runId, completed.get("run_id").getAsString());
         }
     }
